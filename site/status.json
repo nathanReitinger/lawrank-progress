@@ -1,6 +1,6 @@
 {
  "schema": "lawrank-progress status 2",
- "generated_at": "2026-12-02T02:41:56Z",
+ "generated_at": "2026-12-02T02:51:56Z",
  "project": {
   "name": "Law review subject tags",
   "tagline": "Every law review paper on our list gets its abstract or first pages; our own model then tags each paper with its subjects, and the tags go paper -> professor -> school on the law school rankings site.",
@@ -27,11 +27,11 @@
   ]
  },
  "headline": {
-  "sentence": "Phase 2 of 5 (Labels) is the focus now: Silver S1 coding at 317 of 317 units; TEST coding at 435 of 861 units. Phase 1 (Collect) and Phase 3 (Model) keep running beside it. 3 of 3 jobs that must keep running are running. Next milestone: the v0.9 beta, estimated 2026-11-22 to 2026-12-02.",
+  "sentence": "Phase 2 of 5 (Labels) is the focus now: Silver S1 coding at 317 of 317 units; TEST coding at 437 of 861 units. Phase 1 (Collect) and Phase 3 (Model) keep running beside it. 3 of 3 jobs that must keep running are running. Next milestone: the v0.9 beta, estimated 2026-11-22 to 2026-12-02.",
   "focus_phase": "p2",
   "must_up": 3,
   "must_total": 3,
-  "critical_alerts": 0,
+  "critical_alerts": 1,
   "coverage": {
    "papers": 583596,
    "without_text": 383403,
@@ -128,17 +128,17 @@
       "state": "running",
       "health": "ok",
       "progress": {
-       "done": 253071,
+       "done": 253151,
        "total": 383403,
        "unit": "papers looked up",
-       "pct": 66.01
+       "pct": 66.03
       },
       "eta": {
-       "seconds": 1954980,
-       "at": "2026-12-24T17:44:56Z",
+       "seconds": 1465335,
+       "at": "2026-12-19T01:54:11Z",
        "basis": "papers in the last 60 minutes"
       },
-      "last_activity": "2026-12-02T02:41:12Z"
+      "last_activity": "2026-12-02T02:50:19Z"
      }
     },
     {
@@ -150,7 +150,7 @@
      "needs": "Keeps running until its gaps queue is empty (the always-on supervisor restarts it).",
      "live": {
       "state": "running",
-      "health": "ok",
+      "health": "critical",
       "progress": null,
       "eta": null,
       "last_activity": "2026-12-02T02:14:15Z"
@@ -253,17 +253,17 @@
       "state": "running",
       "health": "ok",
       "progress": {
-       "done": 435,
+       "done": 437,
        "total": 861,
        "unit": "coding units",
-       "pct": 50.52
+       "pct": 50.75
       },
       "eta": {
-       "seconds": 943753,
-       "at": "2026-12-13T00:51:10Z",
+       "seconds": 893502,
+       "at": "2026-12-12T11:03:38Z",
        "basis": "units finished in the last 24 hours (usage windows decide)"
       },
-      "last_activity": "2026-12-02T02:40:26Z"
+      "last_activity": "2026-12-02T02:51:53Z"
      }
     },
     {
@@ -663,10 +663,10 @@
    "check": "python3 .recovery/tools/progress.py --watch 60",
    "stop": "lawrank stop harvest (nothing restarts it until lawrank start harvest)",
    "state": "running",
-   "health": "ok",
+   "health": "critical",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 43055,
+   "uptime_s": 43655,
    "last_activity": "2026-12-02T02:14:15Z",
    "rate": {
     "unit": "requests a minute",
@@ -702,7 +702,7 @@
    "progress": null,
    "queue": null,
    "eta": null,
-   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 567 requests, 171 records, 19 abstracts; gaps phase: 220 papers done (171 texts), 95,274 left, about 186.2 days left at 168.9 s each (4,106 skipped for now); workers: 1 working of 40; memory 62%, aiming at 90-95%",
+   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 567 requests, 171 records, 19 abstracts; gaps phase: 220 papers done (171 texts), 95,274 left, about 189.3 days left at 171.6 s each (4,106 skipped for now); workers: 1 working of 40; memory 72%, aiming at 90-95%",
    "details": [
     {
      "k": "journal passes",
@@ -710,7 +710,7 @@
     },
     {
      "k": "workers",
-     "v": "1 working of 40 (memory 75.9%, aiming at 90-95%)"
+     "v": "1 working of 40 (memory 69.8%, aiming at 90-95%)"
     },
     {
      "k": "sites paused or left alone",
@@ -735,7 +735,7 @@
     "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
    },
    "now": {
-    "at": "2026-12-02T02:41:52Z",
+    "at": "2026-12-02T02:51:54Z",
     "step": "journal passes 536 of 536 done (0 running, 0 waiting); gaps beside the passes: ? papers left (? asked this run, ? texts); 1 of 40 workers working; archive.org at x4.0 of today's pace",
     "bars": [
      {
@@ -757,10 +757,10 @@
      {
       "id": "memory",
       "label": "memory in use (the pool aims at 90-95%)",
-      "done": 75.9,
+      "done": 69.8,
       "total": 100,
       "unit": "%",
-      "pct": 75.9
+      "pct": 69.8
      }
     ],
     "facts": [
@@ -829,7 +829,7 @@
      "parked": 0,
      "peak": 40,
      "start": 30,
-     "memory_pct": 75.9,
+     "memory_pct": 69.8,
      "aim_low_pct": 90.0,
      "aim_high_pct": 95.0,
      "adaptive": true
@@ -877,13 +877,13 @@
       "running": true,
       "state": "sleeping",
       "next_at": "2026-12-02T14:42:17Z",
-      "detail": "asks the harvest to save and plan again in 12 h 00 min (every 24 h), so new side-store lines are used",
+      "detail": "asks the harvest to save and plan again in 11 h 50 min (every 24 h), so new side-store lines are used",
       "pids": 1,
       "every_s": 86400
      }
     ]
    },
-   "line_at": "2026-12-02T02:34:20Z"
+   "line_at": "2026-12-02T02:44:22Z"
   },
   {
    "id": "core",
@@ -900,44 +900,44 @@
    "health": "ok",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 48041,
-   "last_activity": "2026-12-02T02:41:12Z",
+   "uptime_s": 48641,
+   "last_activity": "2026-12-02T02:50:19Z",
    "rate": {
     "unit": "papers a minute",
-    "last10": 10.0,
-    "last60": 4.0
+    "last10": 8.0,
+    "last60": 5.3
    },
    "rates": [
     {
      "label": "papers (last 10 min)",
-     "value": 100
+     "value": 80
     },
     {
      "label": "papers (last 60 min)",
-     "value": 240
+     "value": 320
     },
     {
      "label": "with a text (last 10 min)",
-     "value": 17
+     "value": 9
     }
    ],
    "progress": {
-    "done": 253071,
+    "done": 253151,
     "total": 383403,
     "unit": "papers looked up",
-    "pct": 66.01
+    "pct": 66.03
    },
    "queue": null,
    "eta": {
-    "seconds": 1954980,
-    "at": "2026-12-24T17:44:56Z",
+    "seconds": 1465335,
+    "at": "2026-12-19T01:54:11Z",
     "basis": "papers in the last 60 minutes"
    },
-   "line": "5,300 papers in 791 min, 5,369 requests (1.01 a paper): matched 1,483 (672 with a text, 257 a link only), review 96, never-source 230, no match 742, no hits 2,743, errors 3; side lines written 929",
+   "line": "5,400 papers in 802 min, 5,469 requests (1.01 a paper): matched 1,513 (688 with a text, 257 a link only), review 101, never-source 231, no match 754, no hits 2,795, errors 3; side lines written 945",
    "details": [
     {
      "k": "requests to CORE",
-     "v": "185,352 in all"
+     "v": "185,443 in all"
     },
     {
      "k": "pace",
@@ -945,11 +945,11 @@
     },
     {
      "k": "matched",
-     "v": "1,483 papers (672 with a text)"
+     "v": "1,513 papers (688 with a text)"
     },
     {
      "k": "side-store lines written",
-     "v": "929"
+     "v": "945"
     }
    ],
    "notes": [],
@@ -962,30 +962,30 @@
     "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
    },
    "now": {
-    "at": "2026-12-02T02:41:12Z",
-    "step": "Looking up papers #253,072 to #253,091 (window 12,654 of 19,171); 253,071 of 383,403 papers done",
+    "at": "2026-12-02T02:50:19Z",
+    "step": "Looking up papers #253,152 to #253,171 (window 12,658 of 19,171); 253,151 of 383,403 papers done",
     "bars": [
      {
       "id": "papers",
       "label": "papers looked up",
-      "done": 253071,
+      "done": 253151,
       "total": 383403,
       "unit": "papers",
-      "pct": 66.01
+      "pct": 66.03
      },
      {
       "id": "windows",
       "label": "windows of 20 papers done",
-      "done": 12653,
+      "done": 12657,
       "total": 19171,
       "unit": "windows",
-      "pct": 66.0
+      "pct": 66.02
      },
      {
       "id": "text",
       "label": "papers looked up that got a text",
-      "done": 84076,
-      "total": 253071,
+      "done": 84085,
+      "total": 253151,
       "unit": "papers",
       "pct": 33.22
      }
@@ -993,19 +993,19 @@
     "facts": [
      {
       "k": "papers a minute (last 10 min)",
-      "v": 10.0
+      "v": 8.0
      },
      {
       "k": "papers a minute (last 60 min)",
-      "v": 4.0
+      "v": 5.3
      },
      {
       "k": "requests a minute (last 10 min)",
-      "v": 9.0
+      "v": 9.1
      },
      {
       "k": "requests in all",
-      "v": 185352
+      "v": 185443
      },
      {
       "k": "seconds between requests",
@@ -1014,7 +1014,7 @@
      },
      {
       "k": "answers 400 or above (last 60 min)",
-      "v": 1
+      "v": 0
      },
      {
       "k": "rate-limit answers 429 (last 60 min)",
@@ -1026,26 +1026,26 @@
      },
      {
       "k": "matched papers",
-      "v": 105209
+      "v": 105231
      }
     ],
     "window": {
-     "n": 12654,
+     "n": 12658,
      "of": 19171,
      "size": 20,
-     "first": 253072,
-     "last": 253091
+     "first": 253152,
+     "last": 253171
     },
     "eta": {
-     "seconds": 1954980,
-     "at": "2026-12-24T17:44:56Z",
+     "seconds": 1465335,
+     "at": "2026-12-19T01:54:11Z",
      "basis": "papers in the last 60 minutes"
     },
     "outcomes": [
      {
       "k": "match_text",
       "label": "matched, with a text",
-      "n": 84076
+      "n": 84085
      },
      {
       "k": "match_link",
@@ -1055,27 +1055,27 @@
      {
       "k": "match_none",
       "label": "matched, nothing to keep",
-      "n": 5258
+      "n": 5271
      },
      {
       "k": "review",
       "label": "held for review (never credited)",
-      "n": 4817
+      "n": 4819
      },
      {
       "k": "never_source",
       "label": "from a source the lane never uses",
-      "n": 8664
+      "n": 8672
      },
      {
       "k": "no_match",
       "label": "records, none the paper",
-      "n": 20686
+      "n": 20693
      },
      {
       "k": "no_hits",
       "label": "no record at all",
-      "n": 113612
+      "n": 113653
      },
      {
       "k": "no_query",
@@ -1090,10 +1090,10 @@
     ],
     "outcomes_other": 0,
     "requests": {
-     "total": 185352,
-     "last10": 90,
-     "last60": 248,
-     "errors60": 1,
+     "total": 185443,
+     "last10": 91,
+     "last60": 338,
+     "errors60": 0,
      "rate_limited60": 0,
      "gap_s": 6.3,
      "limit": 10,
@@ -1112,11 +1112,11 @@
     ]
    },
    "found": {
-    "with_text": 84076,
+    "with_text": 84085,
     "unit": "papers with a text found",
-    "of": 253071
+    "of": 253151
    },
-   "line_at": "2026-12-02T02:32:26Z"
+   "line_at": "2026-12-02T02:43:33Z"
   },
   {
    "id": "s2",
@@ -1530,7 +1530,7 @@
     ],
     "serving": true,
     "port": 8765,
-    "port_checked_at": "2026-12-02T02:41:56Z",
+    "port_checked_at": "2026-12-02T02:51:56Z",
     "metrics_at": "2026-11-15T00:24:02Z",
     "model_card_at": "2026-11-15T05:35:12Z",
     "page_code": true
@@ -1602,7 +1602,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1809,
+      "v": 2409,
       "unit": "s"
      }
     ],
@@ -1620,7 +1620,7 @@
      "unit": "final silver items",
      "note": "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded",
      "at": "2026-12-02T02:11:47Z",
-     "age_s": 1809,
+     "age_s": 2409,
      "started_at": "2026-11-16T11:31:34Z",
      "seq": 440,
      "every_s": 3900,
@@ -1666,7 +1666,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 298999,
+      "v": 299599,
       "unit": "s"
      }
     ],
@@ -1684,7 +1684,7 @@
      "unit": "",
      "note": "",
      "at": "2026-11-28T15:38:37Z",
-     "age_s": 298999,
+     "age_s": 299599,
      "started_at": "2026-11-28T15:28:47Z",
      "seq": 9,
      "every_s": 60,
@@ -1760,7 +1760,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 538148,
+      "v": 538748,
       "unit": "s"
      }
     ],
@@ -1778,7 +1778,7 @@
      "unit": "targets",
      "note": "",
      "at": "2026-11-25T21:12:48Z",
-     "age_s": 538148,
+     "age_s": 538748,
      "started_at": "2026-11-25T21:12:36Z",
      "seq": 2020,
      "every_s": 60,
@@ -1846,7 +1846,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 706820,
+      "v": 707420,
       "unit": "s"
      }
     ],
@@ -1864,7 +1864,7 @@
      "unit": "papers",
      "note": "",
      "at": "2026-11-23T22:21:36Z",
-     "age_s": 706820,
+     "age_s": 707420,
      "started_at": "2026-11-23T08:28:11Z",
      "seq": 5662,
      "every_s": 60,
@@ -1912,7 +1912,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 1030677,
+      "v": 1031277,
       "unit": "s"
      }
     ],
@@ -1930,7 +1930,7 @@
      "unit": "",
      "note": "init_from of configs/ulmfit/o7_ulmfit.json",
      "at": "2026-11-20T04:23:59Z",
-     "age_s": 1030677,
+     "age_s": 1031277,
      "started_at": "2026-11-20T04:23:59Z",
      "seq": null,
      "every_s": 60,
@@ -2008,7 +2008,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1274326,
+      "v": 1274926,
       "unit": "s"
      }
     ],
@@ -2026,7 +2026,7 @@
      "unit": "parts",
      "note": "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged",
      "at": "2026-11-17T08:43:10Z",
-     "age_s": 1274326,
+     "age_s": 1274926,
      "started_at": "2026-11-16T11:19:24Z",
      "seq": 145,
      "every_s": null,
@@ -2096,7 +2096,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1274472,
+      "v": 1275072,
       "unit": "s"
      }
     ],
@@ -2114,7 +2114,7 @@
      "unit": "checks",
      "note": "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only",
      "at": "2026-11-17T08:40:44Z",
-     "age_s": 1274472,
+     "age_s": 1275072,
      "started_at": "2026-11-17T02:55:00Z",
      "seq": null,
      "every_s": 1800,
@@ -2192,7 +2192,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1330517,
+      "v": 1331117,
       "unit": "s"
      }
     ],
@@ -2210,7 +2210,7 @@
      "unit": "checks",
      "note": "attempt 3 (own code); 5 of 5 checks; counts only",
      "at": "2026-11-16T17:06:39Z",
-     "age_s": 1330517,
+     "age_s": 1331117,
      "started_at": "2026-11-16T11:33:07Z",
      "seq": null,
      "every_s": 1800,
@@ -2254,7 +2254,7 @@
    "queue": null,
    "eta": {
     "seconds": 1061,
-    "at": "2026-12-02T02:59:37Z",
+    "at": "2026-12-02T03:09:37Z",
     "basis": "its pace between its last two heartbeats"
    },
    "line": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
@@ -2292,7 +2292,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1332252,
+      "v": 1332852,
       "unit": "s"
      }
     ],
@@ -2310,7 +2310,7 @@
      "unit": "TRAIN rows whose weak labels may train",
      "note": "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT",
      "at": "2026-11-16T16:37:44Z",
-     "age_s": 1332252,
+     "age_s": 1332852,
      "started_at": "2026-11-16T16:19:02Z",
      "seq": 9,
      "every_s": null,
@@ -2318,7 +2318,7 @@
      "rate_per_min": 1450.34,
      "eta": {
       "seconds": 1061,
-      "at": "2026-12-02T02:59:37Z",
+      "at": "2026-12-02T03:09:37Z",
       "basis": "its pace between its last two heartbeats"
      }
     }
@@ -2392,7 +2392,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1416887,
+      "v": 1417487,
       "unit": "s"
      }
     ],
@@ -2410,7 +2410,7 @@
      "unit": "rows",
      "note": "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0",
      "at": "2026-11-15T17:07:09Z",
-     "age_s": 1416887,
+     "age_s": 1417487,
      "started_at": "2026-11-15T10:53:06Z",
      "seq": 377,
      "every_s": 60,
@@ -2480,7 +2480,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1436060,
+      "v": 1436660,
       "unit": "s"
      }
     ],
@@ -2498,7 +2498,7 @@
      "unit": "steps",
      "note": "corpus_v1 and split_v1_ext written",
      "at": "2026-11-15T11:47:36Z",
-     "age_s": 1436060,
+     "age_s": 1436660,
      "started_at": null,
      "seq": null,
      "every_s": null,
@@ -2526,7 +2526,7 @@
    "running": true,
    "watcher_running": true,
    "uptime_s": null,
-   "last_activity": "2026-12-02T02:40:56Z",
+   "last_activity": "2026-12-02T02:50:56Z",
    "rate": null,
    "rates": [],
    "progress": null,
@@ -2536,11 +2536,11 @@
    "details": [
     {
      "k": "last push of the page (main)",
-     "v": "2026-12-02T02:32:05Z (ok)"
+     "v": "2026-12-02T02:42:05Z (ok)"
     },
     {
      "k": "last push of the live data",
-     "v": "2026-12-02T02:40:58Z (ok)"
+     "v": "2026-12-02T02:50:59Z (ok)"
     },
     {
      "k": "last scan",
@@ -2548,20 +2548,20 @@
     },
     {
      "k": "cycles",
-     "v": "21,932"
+     "v": "21,942"
     }
    ],
    "notes": [],
    "spark": null,
    "estimate": null,
    "now": {
-    "at": "2026-12-02T02:40:56Z",
-    "step": "Cycle 21,932; live data pushed 58 s ago (ok); the page (main) pushed 9 min 51 s ago",
+    "at": "2026-12-02T02:50:56Z",
+    "step": "Cycle 21,942; live data pushed 57 s ago (ok); the page (main) pushed 9 min 51 s ago",
     "bars": [],
     "facts": [
      {
       "k": "cycles",
-      "v": 21932
+      "v": 21942
      },
      {
       "k": "seconds between cycles",
@@ -2570,7 +2570,7 @@
      },
      {
       "k": "live pushes so far",
-      "v": 21311
+      "v": 21321
      },
      {
       "k": "live pushes failed in a row",
@@ -2578,7 +2578,7 @@
      },
      {
       "k": "seconds the last live push took",
-      "v": 2,
+      "v": 3,
       "unit": "s"
      },
      {
@@ -2588,21 +2588,21 @@
     ],
     "live": {
      "branch": "live",
-     "at": "2026-12-02T02:40:58Z",
+     "at": "2026-12-02T02:50:59Z",
      "ok": true,
      "failures": 0,
-     "pushes": 21311,
-     "secs": 2,
+     "pushes": 21321,
+     "secs": 3,
      "scan": "ok"
     },
     "main": {
-     "at": "2026-12-02T02:32:05Z",
+     "at": "2026-12-02T02:42:05Z",
      "ok": true,
      "failures": 0,
      "every_s": 600,
-     "next_at": "2026-12-02T02:42:05Z"
+     "next_at": "2026-12-02T02:52:05Z"
     },
-    "notes_read_at": "2026-12-02T02:41:56Z",
+    "notes_read_at": "2026-12-02T02:51:56Z",
     "watchers": [
      {
       "name": "keep_updater.sh",
@@ -2631,37 +2631,39 @@
    "running": null,
    "watcher_running": null,
    "uptime_s": null,
-   "last_activity": "2026-12-02T02:40:26Z",
+   "last_activity": "2026-12-02T02:51:53Z",
    "rate": {
     "unit": "units an hour",
     "last10": null,
-    "last60": 7.0
+    "last60": 9.0
    },
    "rates": [
     {
      "label": "units (last 60 min)",
-     "value": 7
+     "value": 9
     },
     {
      "label": "units (last 24 h)",
-     "value": 39
+     "value": 41
     }
    ],
    "progress": {
-    "done": 435,
+    "done": 437,
     "total": 861,
     "unit": "coding units",
-    "pct": 50.52
+    "pct": 50.75
    },
    "queue": null,
    "eta": {
-    "seconds": 943753,
-    "at": "2026-12-13T00:51:10Z",
+    "seconds": 893502,
+    "at": "2026-12-12T11:03:38Z",
     "basis": "units finished in the last 24 hours (usage windows decide)"
    },
-   "line": "stage test: 435 of 476 units (119 batches, 3 coder(s) + adjudicator)",
+   "line": "stage test: 437 of 476 units (119 batches, 3 coder(s) + adjudicator)",
    "details": [],
-   "notes": [],
+   "notes": [
+    "1 unit(s) partly written (cut off; re-run fresh next time)."
+   ],
    "spark": "te",
    "estimate": {
     "id": "test",
@@ -2671,24 +2673,24 @@
     "assumes": "About 14 more usage windows after S1 (102 of 861 TEST units were done on 11-13)."
    },
    "now": {
-    "at": "2026-12-02T02:40:26Z",
-    "step": "stage test: 435 of 476 units final; 3 unit(s) in flight: b110 c1 (9 min 14 s), b110 c2 (2 min 10 s), b109 adj (1 min 51 s)",
+    "at": "2026-12-02T02:51:53Z",
+    "step": "stage test: 437 of 476 units final; 3 unit(s) in flight: b110 c2 (12 min 9 s), b110 c3 (6 min 26 s), b111 c1 (5 min 57 s)",
     "bars": [
      {
       "id": "units",
       "label": "coding units final",
-      "done": 435,
+      "done": 437,
       "total": 861,
       "unit": "units",
-      "pct": 50.52
+      "pct": 50.75
      },
      {
       "id": "stage_test",
       "label": "stage test",
-      "done": 435,
+      "done": 437,
       "total": 476,
       "unit": "units",
-      "pct": 91.39
+      "pct": 91.81
      },
      {
       "id": "stage_retest",
@@ -2722,44 +2724,58 @@
      },
      {
       "k": "units finished (last 60 min)",
-      "v": 7
+      "v": 9
      },
      {
       "k": "units finished (last 24 h)",
-      "v": 39
+      "v": 41
      }
     ],
     "in_flight": [
-     {
-      "unit": "b110:c1",
-      "batch": "b110",
-      "coder": "c1",
-      "stage": "test",
-      "started_at": "2026-12-02T02:32:42Z",
-      "running_s": 554,
-      "quiet_s": 539
-     },
      {
       "unit": "b110:c2",
       "batch": "b110",
       "coder": "c2",
       "stage": "test",
       "started_at": "2026-12-02T02:39:46Z",
-      "running_s": 130,
-      "quiet_s": 113
+      "running_s": 729,
+      "quiet_s": 2
+     },
+     {
+      "unit": "b110:c3",
+      "batch": "b110",
+      "coder": "c3",
+      "stage": "test",
+      "started_at": "2026-12-02T02:45:29Z",
+      "running_s": 386,
+      "quiet_s": 373
+     },
+     {
+      "unit": "b111:c1",
+      "batch": "b111",
+      "coder": "c1",
+      "stage": "test",
+      "started_at": "2026-12-02T02:45:58Z",
+      "running_s": 357,
+      "quiet_s": 341
+     }
+    ],
+    "finished_last_hour": 9,
+    "recent_units": [
+     {
+      "unit": "b110:c1",
+      "batch": "b110",
+      "coder": "c1",
+      "at": "2026-12-02T02:45:49Z",
+      "items": 27
      },
      {
       "unit": "b109:adj",
       "batch": "b109",
       "coder": "adj",
-      "stage": "test",
-      "started_at": "2026-12-02T02:40:04Z",
-      "running_s": 111,
-      "quiet_s": 89
-     }
-    ],
-    "finished_last_hour": 7,
-    "recent_units": [
+      "at": "2026-12-02T02:45:14Z",
+      "items": 2
+     },
      {
       "unit": "b102:adj",
       "batch": "b102",
@@ -2815,23 +2831,9 @@
       "coder": "c3",
       "at": "2026-12-01T21:26:44Z",
       "items": 27
-     },
-     {
-      "unit": "b108:c2",
-      "batch": "b108",
-      "coder": "c2",
-      "at": "2026-12-01T21:25:17Z",
-      "items": 27
-     },
-     {
-      "unit": "b108:c1",
-      "batch": "b108",
-      "coder": "c1",
-      "at": "2026-12-01T21:24:45Z",
-      "items": 27
      }
     ],
-    "plan_at": "2026-12-02T02:41:56Z"
+    "plan_at": "2026-12-02T02:51:56Z"
    },
    "run": "test_coding",
    "stages": [
@@ -2840,9 +2842,9 @@
      "batches": 119,
      "n_coders": 3,
      "adjudicated": true,
-     "done": 435,
+     "done": 437,
      "total": 476,
-     "pct": 91.39
+     "pct": 91.81
     },
     {
      "stage": "retest",
@@ -2853,7 +2855,7 @@
      "total": 24,
      "pct": 0.0,
      "ready": false,
-     "wait": "11 of 119 batches of test not final (first b109)"
+     "wait": "10 of 119 batches of test not final (first b110)"
     },
     {
      "stage": "test_only",
@@ -3431,13 +3433,20 @@
    "model_card_at": "2026-11-15T05:35:12Z"
   }
  },
- "alerts": [],
+ "alerts": [
+  {
+   "severity": "critical",
+   "job": "harvest",
+   "text": "No harvest request in 37 minutes.",
+   "since": "2026-12-02T02:14:15Z"
+  }
+ ],
  "events": [
   {
-   "t": "2026-12-02T02:39:47Z",
+   "t": "2026-12-02T02:45:49Z",
    "job": "coding_test",
    "kind": "progress",
-   "text": "TEST coding: 39 unit(s) finished on 2026-12-01"
+   "text": "TEST coding: 41 unit(s) finished on 2026-12-01"
   },
   {
    "t": "2026-12-02T01:12:34Z",
@@ -3795,10 +3804,10 @@
   }
  ],
  "machine": {
-  "disk_free_gb": 56.2,
-  "memory_pct": 75.9,
+  "disk_free_gb": 54.9,
+  "memory_pct": 69.8,
   "memory_source": "the harvest's own reading",
-  "swap_used_gb": 7.47,
+  "swap_used_gb": 8.34,
   "load_1m": 7.99
  },
  "links": [
@@ -3883,9 +3892,9 @@
   "version": "2",
   "mode": "full",
   "seconds": 2.32,
-  "max_rss_mb": 55.5,
+  "max_rss_mb": 52.7,
   "errors": [],
-  "history_points": 2703,
+  "history_points": 2704,
   "note": "read-only; a cycle every minute when the updater runs (data on the live branch every minute, the page on GitHub Pages every 10 minutes)"
  },
  "live": {
@@ -3894,7 +3903,7 @@
   "main_every_s": 600,
   "poll_s": 75,
   "notes_every_s": 300,
-  "seq": 21933
+  "seq": 21943
  },
  "team": {
   "agents_in_flight": 6,
@@ -3918,7 +3927,7 @@
   "items": [],
   "count": 0,
   "withheld": 0,
-  "read_at": "2026-12-02T02:41:55Z",
+  "read_at": "2026-12-02T02:51:55Z",
   "read_ok": true,
   "every_s": 300
  },
@@ -3928,8 +3937,8 @@
   "how": "To run a command by hand: open Terminal on the Mac, paste the command, press Return.",
   "supervisor": {
    "state": "running",
-   "at": "2026-12-02T02:40:21Z",
-   "age_s": 95,
+   "at": "2026-12-02T02:50:54Z",
+   "age_s": 62,
    "every_s": 120,
    "restart_within_s": 240,
    "auto_restart": true,
@@ -3953,7 +3962,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-25T17:43:31Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": "2026-12-01T14:44:21Z",
     "next_try_at": null,
     "last_start_by": "double-click",
@@ -3961,7 +3970,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 4,
-    "last_seen_running_at": "2026-12-02T02:41:56Z",
+    "last_seen_running_at": "2026-12-02T02:51:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -3999,7 +4008,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-30T02:43:29Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": "2026-12-01T13:21:15Z",
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4007,7 +4016,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 4,
-    "last_seen_running_at": "2026-12-02T02:41:56Z",
+    "last_seen_running_at": "2026-12-02T02:51:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4045,7 +4054,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-15T15:21:40Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": "2026-11-15T15:21:42Z",
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4053,7 +4062,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 1,
-    "last_seen_running_at": "2026-12-02T02:41:56Z",
+    "last_seen_running_at": "2026-12-02T02:51:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4091,7 +4100,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-15T00:44:56Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": "2026-11-15T11:23:44Z",
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4099,7 +4108,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 2,
-    "last_seen_running_at": "2026-12-02T02:41:56Z",
+    "last_seen_running_at": "2026-12-02T02:51:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4137,7 +4146,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": null,
@@ -4183,7 +4192,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-23T16:59:44Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4191,7 +4200,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 2,
-    "last_seen_running_at": "2026-12-02T02:41:56Z",
+    "last_seen_running_at": "2026-12-02T02:51:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4229,7 +4238,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-20T04:24:41Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4275,7 +4284,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-17T23:46:09Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4283,7 +4292,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 1,
-    "last_seen_running_at": "2026-12-02T02:41:56Z",
+    "last_seen_running_at": "2026-12-02T02:51:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4321,7 +4330,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-18T21:20:58Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4367,7 +4376,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-12-01T16:16:01Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4413,7 +4422,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-21T16:42:56Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4459,7 +4468,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-25T00:43:19Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4505,7 +4514,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-11-28T15:44:32Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-02T02:40:21Z",
+    "last_check_at": "2026-12-02T02:50:54Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4605,456 +4614,6 @@
   }
  },
  "recent": [
-  {
-   "t": "2026-12-02T02:12:52Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252831,
-   "c_txt": 84046,
-   "c_ppm": 0.0,
-   "c_req": 185105,
-   "c_rpm": 0.0,
-   "c_match": 105140,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.4,
-   "mem": 79.2,
-   "swap": 6.09,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 2,
-   "team": 1
-  },
-  {
-   "t": "2026-12-02T02:13:52Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252831,
-   "c_txt": 84046,
-   "c_ppm": 0.0,
-   "c_req": 185106,
-   "c_rpm": 0.1,
-   "c_match": 105140,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.4,
-   "mem": 79.2,
-   "swap": 6.07,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 2,
-   "team": 1
-  },
-  {
-   "t": "2026-12-02T02:14:53Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252831,
-   "c_txt": 84046,
-   "c_ppm": 0.0,
-   "c_req": 185110,
-   "c_rpm": 0.5,
-   "c_match": 105140,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.4,
-   "mem": 79.1,
-   "swap": 6.07,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 1
-  },
-  {
-   "t": "2026-12-02T02:15:53Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252831,
-   "c_txt": 84046,
-   "c_ppm": 0.0,
-   "c_req": 185117,
-   "c_rpm": 1.2,
-   "c_match": 105140,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 3,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.4,
-   "mem": 78.6,
-   "swap": 6.06,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
-  {
-   "t": "2026-12-02T02:16:54Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252851,
-   "c_txt": 84047,
-   "c_ppm": 0.3,
-   "c_req": 185126,
-   "c_rpm": 2.1,
-   "c_match": 105149,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 3,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.4,
-   "mem": 77.0,
-   "swap": 6.05,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
-  {
-   "t": "2026-12-02T02:17:54Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252851,
-   "c_txt": 84047,
-   "c_ppm": 0.3,
-   "c_req": 185134,
-   "c_rpm": 2.9,
-   "c_match": 105149,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 3,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.3,
-   "mem": 80.3,
-   "swap": 5.96,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
-  {
-   "t": "2026-12-02T02:18:53Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252871,
-   "c_txt": 84053,
-   "c_ppm": 0.7,
-   "c_req": 185144,
-   "c_rpm": 3.9,
-   "c_match": 105157,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 3,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.3,
-   "mem": 78.8,
-   "swap": 5.96,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
-  {
-   "t": "2026-12-02T02:19:53Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252871,
-   "c_txt": 84053,
-   "c_ppm": 0.7,
-   "c_req": 185153,
-   "c_rpm": 4.8,
-   "c_match": 105157,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 3,
-   "te_h": 1,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.3,
-   "mem": 78.9,
-   "swap": 5.96,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
-  {
-   "t": "2026-12-02T02:20:53Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252891,
-   "c_txt": 84055,
-   "c_ppm": 1.0,
-   "c_req": 185162,
-   "c_rpm": 5.7,
-   "c_match": 105159,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 428,
-   "te_fl": 3,
-   "te_h": 1,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.3,
-   "mem": 77.8,
-   "swap": 5.96,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
-  {
-   "t": "2026-12-02T02:21:54Z",
-   "h_rpm": 0.1,
-   "h_arpm": 0.1,
-   "h_err": 1,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 252891,
-   "c_txt": 84055,
-   "c_ppm": 1.0,
-   "c_req": 185171,
-   "c_rpm": 6.6,
-   "c_match": 105159,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 429,
-   "te_fl": 3,
-   "te_h": 1,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 57.3,
-   "mem": 78.1,
-   "swap": 5.96,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 6
-  },
   {
    "t": "2026-12-02T02:22:53Z",
    "h_rpm": 0.1,
@@ -5953,6 +5512,456 @@
    "sl": 449079,
    "run": 3,
    "alerts": 0,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:42:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253071,
+   "c_txt": 84076,
+   "c_ppm": 4.0,
+   "c_req": 185361,
+   "c_rpm": 9.0,
+   "c_match": 105209,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 7,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 56.2,
+   "mem": 78.8,
+   "swap": 7.47,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 0,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:43:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253091,
+   "c_txt": 84077,
+   "c_ppm": 4.3,
+   "c_req": 185370,
+   "c_rpm": 9.0,
+   "c_match": 105212,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 7,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 56.1,
+   "mem": 72.2,
+   "swap": 7.47,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 0,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:44:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253091,
+   "c_txt": 84077,
+   "c_ppm": 4.3,
+   "c_req": 185379,
+   "c_rpm": 9.0,
+   "c_match": 105212,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 7,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 55.0,
+   "mem": 81.5,
+   "swap": 8.0,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:45:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253111,
+   "c_txt": 84080,
+   "c_ppm": 4.7,
+   "c_req": 185388,
+   "c_rpm": 9.0,
+   "c_match": 105219,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 2,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 55.0,
+   "mem": 65.5,
+   "swap": 8.35,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:46:56Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253111,
+   "c_txt": 84080,
+   "c_ppm": 4.7,
+   "c_req": 185398,
+   "c_rpm": 9.1,
+   "c_match": 105219,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 55.0,
+   "mem": 72.2,
+   "swap": 8.34,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:47:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253111,
+   "c_txt": 84080,
+   "c_ppm": 4.7,
+   "c_req": 185406,
+   "c_rpm": 9.0,
+   "c_match": 105219,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 54.9,
+   "mem": 64.5,
+   "swap": 8.34,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:48:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253131,
+   "c_txt": 84085,
+   "c_ppm": 5.0,
+   "c_req": 185416,
+   "c_rpm": 9.1,
+   "c_match": 105224,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 54.9,
+   "mem": 72.5,
+   "swap": 8.34,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:49:55Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253131,
+   "c_txt": 84085,
+   "c_ppm": 5.0,
+   "c_req": 185425,
+   "c_rpm": 9.1,
+   "c_match": 105224,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 54.9,
+   "mem": 66.4,
+   "swap": 8.34,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:50:56Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253151,
+   "c_txt": 84085,
+   "c_ppm": 5.3,
+   "c_req": 185434,
+   "c_rpm": 9.1,
+   "c_match": 105231,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 435,
+   "te_fl": 3,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 54.9,
+   "mem": 74.6,
+   "swap": 8.34,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 6
+  },
+  {
+   "t": "2026-12-02T02:51:56Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 253151,
+   "c_txt": 84085,
+   "c_ppm": 5.3,
+   "c_req": 185443,
+   "c_rpm": 9.1,
+   "c_match": 105231,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 437,
+   "te_fl": 3,
+   "te_h": 9,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 54.9,
+   "mem": 69.8,
+   "swap": 8.34,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
    "team": 6
   }
  ]
