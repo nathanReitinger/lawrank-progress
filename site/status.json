@@ -1,6 +1,6 @@
 {
  "schema": "lawrank-progress status 2",
- "generated_at": "2026-12-02T15:45:06Z",
+ "generated_at": "2026-12-02T16:00:02Z",
  "project": {
   "name": "Law review subject tags",
   "tagline": "Every law review paper on our list gets its abstract or first pages; our own model then tags each paper with its subjects, and the tags go paper -> professor -> school on the law school rankings site.",
@@ -31,7 +31,7 @@
   "focus_phase": "p2",
   "must_up": 3,
   "must_total": 3,
-  "critical_alerts": 1,
+  "critical_alerts": 0,
   "coverage": {
    "papers": 583596,
    "without_text": 383403,
@@ -134,8 +134,8 @@
        "pct": 67.81
       },
       "eta": {
-       "seconds": 925740,
-       "at": "2026-12-13T08:54:06Z",
+       "seconds": 1586982,
+       "at": "2026-12-21T00:49:45Z",
        "basis": "papers in the last 60 minutes"
       },
       "last_activity": "2026-12-02T15:33:29Z"
@@ -150,10 +150,10 @@
      "needs": "Keeps running until its gaps queue is empty (the always-on supervisor restarts it).",
      "live": {
       "state": "running",
-      "health": "critical",
+      "health": "ok",
       "progress": null,
       "eta": null,
-      "last_activity": "2026-12-02T14:54:31Z"
+      "last_activity": "2026-12-02T16:00:02Z"
      }
     },
     {
@@ -659,20 +659,20 @@
    "check": "python3 .recovery/tools/progress.py --watch 60",
    "stop": "lawrank stop harvest (nothing restarts it until lawrank start harvest)",
    "state": "running",
-   "health": "critical",
+   "health": "ok",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 90045,
-   "last_activity": "2026-12-02T14:54:31Z",
+   "uptime_s": 90941,
+   "last_activity": "2026-12-02T16:00:02Z",
    "rate": {
     "unit": "requests a minute",
-    "last10": 0.0,
+    "last10": 0.1,
     "last60": 0.0
    },
    "rates": [
     {
      "label": "requests (last 10 min)",
-     "value": 0
+     "value": 1
     },
     {
      "label": "requests (last 60 min)",
@@ -680,11 +680,11 @@
     },
     {
      "label": "not found, refused or no answer (last 10 min)",
-     "value": 0
+     "value": 1
     },
     {
      "label": "sites asked (last 15 min)",
-     "value": 0
+     "value": 1
     },
     {
      "label": "records kept (last 10 min, harvest's count)",
@@ -698,7 +698,7 @@
    "progress": null,
    "queue": null,
    "eta": null,
-   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 578 requests, 171 records, 19 abstracts; gaps phase: 220 papers done (171 texts), 95,274 left, about 424.0 days left at 384.5 s each (4,106 skipped for now); workers: 1 working of 40; memory 71%, aiming at 90-95%",
+   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 578 requests, 171 records, 19 abstracts; gaps phase: 220 papers done (171 texts), 95,274 left, about 428.5 days left at 388.6 s each (4,106 skipped for now); workers: 1 working of 40; memory 70%, aiming at 90-95%",
    "details": [
     {
      "k": "journal passes",
@@ -706,7 +706,7 @@
     },
     {
      "k": "workers",
-     "v": "1 working of 40 (memory 70.7%, aiming at 90-95%)"
+     "v": "1 working of 40 (memory 70.3%, aiming at 90-95%)"
     },
     {
      "k": "sites paused or left alone",
@@ -731,7 +731,7 @@
     "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
    },
    "now": {
-    "at": "2026-12-02T15:45:04Z",
+    "at": "2026-12-02T16:00:00Z",
     "step": "journal passes 536 of 536 done (0 running, 0 waiting); gaps beside the passes: ? papers left (? asked this run, ? texts); 1 of 40 workers working; archive.org at x4.0 of today's pace",
     "bars": [
      {
@@ -753,28 +753,28 @@
      {
       "id": "memory",
       "label": "memory in use (the pool aims at 90-95%)",
-      "done": 70.7,
+      "done": 70.3,
       "total": 100,
       "unit": "%",
-      "pct": 70.7
+      "pct": 70.3
      }
     ],
     "facts": [
      {
       "k": "requests a minute (last 10 min)",
-      "v": 0.0
+      "v": 0.1
      },
      {
       "k": "archive.org requests a minute (last 10 min)",
-      "v": 0.0
+      "v": 0.1
      },
      {
       "k": "requests that failed (last 10 min)",
-      "v": 0
+      "v": 1
      },
      {
       "k": "sites asked (last 15 min)",
-      "v": 0
+      "v": 1
      },
      {
       "k": "records kept (last 10 min)",
@@ -825,7 +825,7 @@
      "parked": 0,
      "peak": 40,
      "start": 30,
-     "memory_pct": 70.7,
+     "memory_pct": 70.3,
      "aim_low_pct": 90.0,
      "aim_high_pct": 95.0,
      "adaptive": true
@@ -834,8 +834,8 @@
      "lanes": null,
      "items_in_plan": null,
      "live_pdfs_for_workers": null,
-     "requests_10m": 0,
-     "rpm10": 0.0,
+     "requests_10m": 1,
+     "rpm10": 0.1,
      "requests_60m": 1,
      "pace": {
       "x": 4.0,
@@ -857,7 +857,9 @@
      0,
      0
     ],
-    "request_kinds_10m": {},
+    "request_kinds_10m": {
+     "cdx_list": 1
+    },
     "network_down": false,
     "watchers": [
      {
@@ -872,14 +874,14 @@
       "name": "replan_harvest.sh",
       "running": true,
       "state": "sleeping",
-      "next_at": "2026-12-02T15:45:06Z",
+      "next_at": "2026-12-02T16:00:02Z",
       "detail": "asks the harvest to save and plan again in 0 s (every 24 h), so new side-store lines are used",
       "pids": 1,
       "every_s": 86400
      }
     ]
    },
-   "line_at": "2026-12-02T15:45:04Z"
+   "line_at": "2026-12-02T16:00:00Z"
   },
   {
    "id": "core",
@@ -896,12 +898,12 @@
    "health": "ok",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 95031,
+   "uptime_s": 95927,
    "last_activity": "2026-12-02T15:33:29Z",
    "rate": {
     "unit": "papers a minute",
     "last10": 0.0,
-    "last60": 8.0
+    "last60": 4.7
    },
    "rates": [
     {
@@ -910,7 +912,7 @@
     },
     {
      "label": "papers (last 60 min)",
-     "value": 480
+     "value": 280
     },
     {
      "label": "with a text (last 10 min)",
@@ -925,8 +927,8 @@
    },
    "queue": null,
    "eta": {
-    "seconds": 925740,
-    "at": "2026-12-13T08:54:06Z",
+    "seconds": 1586982,
+    "at": "2026-12-21T00:49:45Z",
     "basis": "papers in the last 60 minutes"
    },
    "line": "12,200 papers in 1563 min, 12,266 requests (1.01 a paper): matched 2,545 (1,272 with a text, 319 a link only), review 261, never-source 610, no match 1,504, no hits 7,272, errors 4; side lines written 1,591",
@@ -993,7 +995,7 @@
      },
      {
       "k": "papers a minute (last 60 min)",
-      "v": 8.0
+      "v": 4.7
      },
      {
       "k": "requests a minute (last 10 min)",
@@ -1033,8 +1035,8 @@
      "last": 259991
     },
     "eta": {
-     "seconds": 925740,
-     "at": "2026-12-13T08:54:06Z",
+     "seconds": 1586982,
+     "at": "2026-12-21T00:49:45Z",
      "basis": "papers in the last 60 minutes"
     },
     "outcomes": [
@@ -1088,7 +1090,7 @@
     "requests": {
      "total": 192260,
      "last10": 0,
-     "last60": 434,
+     "last60": 301,
      "errors60": 1,
      "rate_limited60": 0,
      "gap_s": 6.3,
@@ -1526,7 +1528,7 @@
     ],
     "serving": true,
     "port": 8765,
-    "port_checked_at": "2026-12-02T15:45:06Z",
+    "port_checked_at": "2026-12-02T16:00:02Z",
     "metrics_at": "2026-11-15T00:24:02Z",
     "model_card_at": "2026-11-15T05:35:12Z",
     "page_code": true
@@ -1598,7 +1600,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1893,
+      "v": 2789,
       "unit": "s"
      }
     ],
@@ -1616,7 +1618,7 @@
      "unit": "final silver items",
      "note": "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded",
      "at": "2026-12-02T15:13:33Z",
-     "age_s": 1893,
+     "age_s": 2789,
      "started_at": "2026-11-16T11:31:34Z",
      "seq": 453,
      "every_s": 3900,
@@ -1662,7 +1664,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 345989,
+      "v": 346885,
       "unit": "s"
      }
     ],
@@ -1680,7 +1682,7 @@
      "unit": "",
      "note": "",
      "at": "2026-11-28T15:38:37Z",
-     "age_s": 345989,
+     "age_s": 346885,
      "started_at": "2026-11-28T15:28:47Z",
      "seq": 9,
      "every_s": 60,
@@ -1756,7 +1758,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 585138,
+      "v": 586034,
       "unit": "s"
      }
     ],
@@ -1774,7 +1776,7 @@
      "unit": "targets",
      "note": "",
      "at": "2026-11-25T21:12:48Z",
-     "age_s": 585138,
+     "age_s": 586034,
      "started_at": "2026-11-25T21:12:36Z",
      "seq": 2020,
      "every_s": 60,
@@ -1842,7 +1844,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 753810,
+      "v": 754706,
       "unit": "s"
      }
     ],
@@ -1860,7 +1862,7 @@
      "unit": "papers",
      "note": "",
      "at": "2026-11-23T22:21:36Z",
-     "age_s": 753810,
+     "age_s": 754706,
      "started_at": "2026-11-23T08:28:11Z",
      "seq": 5662,
      "every_s": 60,
@@ -1908,7 +1910,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 1077667,
+      "v": 1078563,
       "unit": "s"
      }
     ],
@@ -1926,7 +1928,7 @@
      "unit": "",
      "note": "init_from of configs/ulmfit/o7_ulmfit.json",
      "at": "2026-11-20T04:23:59Z",
-     "age_s": 1077667,
+     "age_s": 1078563,
      "started_at": "2026-11-20T04:23:59Z",
      "seq": null,
      "every_s": 60,
@@ -2004,7 +2006,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1321316,
+      "v": 1322212,
       "unit": "s"
      }
     ],
@@ -2022,7 +2024,7 @@
      "unit": "parts",
      "note": "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged",
      "at": "2026-11-17T08:43:10Z",
-     "age_s": 1321316,
+     "age_s": 1322212,
      "started_at": "2026-11-16T11:19:24Z",
      "seq": 145,
      "every_s": null,
@@ -2092,7 +2094,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1321462,
+      "v": 1322358,
       "unit": "s"
      }
     ],
@@ -2110,7 +2112,7 @@
      "unit": "checks",
      "note": "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only",
      "at": "2026-11-17T08:40:44Z",
-     "age_s": 1321462,
+     "age_s": 1322358,
      "started_at": "2026-11-17T02:55:00Z",
      "seq": null,
      "every_s": 1800,
@@ -2188,7 +2190,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1377507,
+      "v": 1378403,
       "unit": "s"
      }
     ],
@@ -2206,7 +2208,7 @@
      "unit": "checks",
      "note": "attempt 3 (own code); 5 of 5 checks; counts only",
      "at": "2026-11-16T17:06:39Z",
-     "age_s": 1377507,
+     "age_s": 1378403,
      "started_at": "2026-11-16T11:33:07Z",
      "seq": null,
      "every_s": 1800,
@@ -2250,7 +2252,7 @@
    "queue": null,
    "eta": {
     "seconds": 1061,
-    "at": "2026-12-02T16:02:47Z",
+    "at": "2026-12-02T16:17:44Z",
     "basis": "its pace between its last two heartbeats"
    },
    "line": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
@@ -2288,7 +2290,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1379242,
+      "v": 1380138,
       "unit": "s"
      }
     ],
@@ -2306,7 +2308,7 @@
      "unit": "TRAIN rows whose weak labels may train",
      "note": "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT",
      "at": "2026-11-16T16:37:44Z",
-     "age_s": 1379242,
+     "age_s": 1380138,
      "started_at": "2026-11-16T16:19:02Z",
      "seq": 9,
      "every_s": null,
@@ -2314,7 +2316,7 @@
      "rate_per_min": 1450.34,
      "eta": {
       "seconds": 1061,
-      "at": "2026-12-02T16:02:47Z",
+      "at": "2026-12-02T16:17:44Z",
       "basis": "its pace between its last two heartbeats"
      }
     }
@@ -2388,7 +2390,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1463877,
+      "v": 1464773,
       "unit": "s"
      }
     ],
@@ -2406,7 +2408,7 @@
      "unit": "rows",
      "note": "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0",
      "at": "2026-11-15T17:07:09Z",
-     "age_s": 1463877,
+     "age_s": 1464773,
      "started_at": "2026-11-15T10:53:06Z",
      "seq": 377,
      "every_s": 60,
@@ -2476,7 +2478,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1483050,
+      "v": 1483946,
       "unit": "s"
      }
     ],
@@ -2494,7 +2496,7 @@
      "unit": "steps",
      "note": "corpus_v1 and split_v1_ext written",
      "at": "2026-11-15T11:47:36Z",
-     "age_s": 1483050,
+     "age_s": 1483946,
      "started_at": null,
      "seq": null,
      "every_s": null,
@@ -2522,21 +2524,21 @@
    "running": true,
    "watcher_running": true,
    "uptime_s": null,
-   "last_activity": "2026-12-02T15:34:42Z",
+   "last_activity": "2026-12-02T15:45:06Z",
    "rate": null,
    "rates": [],
    "progress": null,
    "queue": null,
    "eta": null,
-   "line": "collected, scanned, committed and pushed",
+   "line": "collected, scanned and committed; the push failed and is retried in 10 minutes",
    "details": [
     {
      "k": "last push of the page (main)",
-     "v": "2026-12-02T15:33:51Z (ok)"
+     "v": "2026-12-02T16:00:00Z (failed)"
     },
     {
      "k": "last push of the live data",
-     "v": "2026-12-02T15:34:45Z (ok)"
+     "v": "2026-12-02T15:45:09Z (failed)"
     },
     {
      "k": "last scan",
@@ -2544,20 +2546,20 @@
     },
     {
      "k": "cycles",
-     "v": "22,705"
+     "v": "22,706"
     }
    ],
    "notes": [],
    "spark": null,
    "estimate": null,
    "now": {
-    "at": "2026-12-02T15:34:42Z",
-    "step": "Cycle 22,705; live data pushed 10 min 21 s ago (ok); the page (main) pushed 11 min 15 s ago",
+    "at": "2026-12-02T15:45:06Z",
+    "step": "Cycle 22,706; live data pushed 14 min 53 s ago (failed); the page (main) pushed 2 s ago",
     "bars": [],
     "facts": [
      {
       "k": "cycles",
-      "v": 22705
+      "v": 22706
      },
      {
       "k": "seconds between cycles",
@@ -2570,7 +2572,7 @@
      },
      {
       "k": "live pushes failed in a row",
-      "v": 0
+      "v": 1
      },
      {
       "k": "seconds the last live push took",
@@ -2579,26 +2581,26 @@
      },
      {
       "k": "main pushes failed in a row",
-      "v": 0
+      "v": 1
      }
     ],
     "live": {
      "branch": "live",
-     "at": "2026-12-02T15:34:45Z",
-     "ok": true,
-     "failures": 0,
+     "at": "2026-12-02T15:45:09Z",
+     "ok": false,
+     "failures": 1,
      "pushes": 22084,
      "secs": 3,
      "scan": "ok"
     },
     "main": {
-     "at": "2026-12-02T15:33:51Z",
-     "ok": true,
-     "failures": 0,
+     "at": "2026-12-02T16:00:00Z",
+     "ok": false,
+     "failures": 1,
      "every_s": 600,
-     "next_at": "2026-12-02T15:43:51Z"
+     "next_at": "2026-12-02T16:10:00Z"
     },
-    "notes_read_at": "2026-12-02T15:45:06Z",
+    "notes_read_at": "2026-12-02T16:00:02Z",
     "watchers": [
      {
       "name": "keep_updater.sh",
@@ -2640,7 +2642,7 @@
     },
     {
      "label": "units (last 24 h)",
-     "value": 52
+     "value": 49
     }
    ],
    "progress": {
@@ -2720,7 +2722,7 @@
      },
      {
       "k": "units finished (last 24 h)",
-      "v": 52
+      "v": 49
      }
     ],
     "in_flight": [],
@@ -3399,19 +3401,31 @@
  },
  "alerts": [
   {
-   "severity": "critical",
-   "job": "harvest",
-   "text": "No harvest request in 50 minutes.",
-   "since": "2026-12-02T14:54:31Z"
+   "severity": "warn",
+   "job": "updater",
+   "text": "The last push of the page failed (1 in a row); it is tried again next time.",
+   "since": null
   },
   {
    "severity": "info",
    "job": "machine",
-   "text": "The keep-alive supervisor is on but has not checked for 11 min: macOS holds background checks back while the Mac is idle or locked. Nothing to do.",
+   "text": "The keep-alive supervisor is on but has not checked for 26 min: macOS holds background checks back while the Mac is idle or locked. Nothing to do.",
    "since": null
   }
  ],
  "events": [
+  {
+   "t": "2026-12-02T16:00:00Z",
+   "job": "updater",
+   "kind": "updater",
+   "text": "push failed (rc 128): the commits wait here and the push is tried again in 10 minutes"
+  },
+  {
+   "t": "2026-12-02T15:45:10Z",
+   "job": "updater",
+   "kind": "updater",
+   "text": "live: push failed (rc 128, 1 in a row); tried again next minute"
+  },
   {
    "t": "2026-12-02T13:03:23Z",
    "job": "coding_test",
@@ -3759,26 +3773,14 @@
    "job": "openlane",
    "kind": "stop",
    "text": "Open-site PDF lane stopped running"
-  },
-  {
-   "t": "2026-11-28T15:32:30Z",
-   "job": "openlane",
-   "kind": "start",
-   "text": "Open-site PDF lane started running"
-  },
-  {
-   "t": "2026-11-28T10:53:53Z",
-   "job": "updater",
-   "kind": "start",
-   "text": "The supervisor restarted the gap-journal leads lane"
   }
  ],
  "machine": {
   "disk_free_gb": 53.3,
-  "memory_pct": 70.7,
+  "memory_pct": 70.3,
   "memory_source": "the harvest's own reading",
   "swap_used_gb": 7.76,
-  "load_1m": 7.43
+  "load_1m": 7.81
  },
  "links": [
   {
@@ -3861,10 +3863,10 @@
  "collector": {
   "version": "2",
   "mode": "full",
-  "seconds": 0.38,
-  "max_rss_mb": 57.8,
+  "seconds": 0.37,
+  "max_rss_mb": 56.0,
   "errors": [],
-  "history_points": 2877,
+  "history_points": 2864,
   "note": "read-only; a cycle every minute when the updater runs (data on the live branch every minute, the page on GitHub Pages every 10 minutes)"
  },
  "live": {
@@ -3873,7 +3875,7 @@
   "main_every_s": 600,
   "poll_s": 75,
   "notes_every_s": 300,
-  "seq": 22706
+  "seq": 22707
  },
  "team": {
   "agents_in_flight": 0,
@@ -3897,7 +3899,7 @@
   "items": [],
   "count": 0,
   "withheld": 0,
-  "read_at": "2026-12-02T15:45:04Z",
+  "read_at": "2026-12-02T16:00:01Z",
   "read_ok": false,
   "every_s": 300
  },
@@ -3908,7 +3910,7 @@
   "supervisor": {
    "state": "stale",
    "at": "2026-12-02T15:33:27Z",
-   "age_s": 699,
+   "age_s": 1595,
    "every_s": 120,
    "restart_within_s": null,
    "auto_restart": true,
@@ -3918,7 +3920,7 @@
    "problem": null,
    "switch_on": true
   },
-  "warning": "The supervisor is on, but macOS has not let it check for 11 min (it holds background checks back while the Mac is idle or locked). The jobs keep running and their own watchers restart them; the supervisor catches up by itself. Nothing to do.",
+  "warning": "The supervisor is on, but macOS has not let it check for 26 min (it holds background checks back while the Mac is idle or locked). The jobs keep running and their own watchers restart them; the supervisor catches up by itself. Nothing to do.",
   "jobs": [
    {
     "name": "harvest",
@@ -3940,7 +3942,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T15:45:06Z",
+    "last_seen_running_at": "2026-12-02T16:00:02Z",
     "suggest": null,
     "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
@@ -3986,7 +3988,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T15:45:06Z",
+    "last_seen_running_at": "2026-12-02T16:00:02Z",
     "suggest": null,
     "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
@@ -4032,7 +4034,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T15:45:06Z",
+    "last_seen_running_at": "2026-12-02T16:00:02Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4078,7 +4080,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T15:45:06Z",
+    "last_seen_running_at": "2026-12-02T16:00:02Z",
     "suggest": null,
     "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
@@ -4584,51 +4586,6 @@
   }
  },
  "recent": [
-  {
-   "t": "2026-12-02T15:06:42Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 259751,
-   "c_txt": 84659,
-   "c_ppm": 9.7,
-   "c_req": 192020,
-   "c_rpm": 9.1,
-   "c_match": 106220,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 458,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.3,
-   "mem": 68.1,
-   "swap": 8.03,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 0
-  },
   {
    "t": "2026-12-02T15:07:42Z",
    "h_rpm": 0.0,
@@ -5927,6 +5884,51 @@
    "b_corpus_v1": 3,
    "disk": 53.3,
    "mem": 70.7,
+   "swap": 7.76,
+   "st": 194454,
+   "sl": 449079,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-02T16:00:02Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 1,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 40,
+   "c_done": 259971,
+   "c_txt": 84675,
+   "c_ppm": 4.7,
+   "c_req": 192260,
+   "c_rpm": 0.0,
+   "c_match": 106259,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 458,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.3,
+   "mem": 70.3,
    "swap": 7.76,
    "st": 194454,
    "sl": 449079,
