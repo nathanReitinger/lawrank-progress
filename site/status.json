@@ -1,6 +1,6 @@
 {
  "schema": "lawrank-progress status 2",
- "generated_at": "2026-12-02T22:07:38Z",
+ "generated_at": "2026-12-02T22:25:35Z",
  "project": {
   "name": "Law review subject tags",
   "tagline": "Every law review paper on our list gets its abstract or first pages; our own model then tags each paper with its subjects, and the tags go paper -> professor -> school on the law school rankings site.",
@@ -134,8 +134,8 @@
        "pct": 68.01
       },
       "eta": {
-       "seconds": 3305068,
-       "at": "2027-01-10T04:12:07Z",
+       "seconds": 3395776,
+       "at": "2027-01-11T05:41:51Z",
        "basis": "papers in the last 6 hours"
       },
       "last_activity": "2026-12-02T18:52:45Z"
@@ -250,16 +250,20 @@
      "detail": "Paused on 2026-11-13 after its first 25 batches, then coded again beside silver S1. TEST stays sealed until the final report: only counts are shown.",
      "needs": "About 14 more usage windows (an estimate).",
      "live": {
-      "state": "paused",
-      "health": "info",
+      "state": "running",
+      "health": "ok",
       "progress": {
        "done": 467,
        "total": 861,
        "unit": "coding units",
        "pct": 54.24
       },
-      "eta": null,
-      "last_activity": "2026-12-02T18:48:54Z"
+      "eta": {
+       "seconds": 872861,
+       "at": "2026-12-13T00:53:16Z",
+       "basis": "units finished in the last 24 hours (usage windows decide)"
+      },
+      "last_activity": "2026-12-02T22:25:35Z"
      }
     },
     {
@@ -864,7 +868,7 @@
       "name": "keep_harvest.sh",
       "running": true,
       "state": "restarting",
-      "next_at": "2026-12-02T22:07:38Z",
+      "next_at": "2026-12-02T22:25:35Z",
       "detail": "the harvest exited; it starts it again in 0 s",
       "pids": 1
      },
@@ -873,7 +877,7 @@
       "running": true,
       "state": "sleeping",
       "next_at": "2026-12-03T19:16:47Z",
-      "detail": "asks the harvest to save and plan again in 21 h 09 min (every 24 h), so new side-store lines are used",
+      "detail": "asks the harvest to save and plan again in 20 h 51 min (every 24 h), so new side-store lines are used",
       "pids": 1,
       "every_s": 86400
      }
@@ -896,7 +900,7 @@
    "health": "ok",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 117983,
+   "uptime_s": 119060,
    "last_activity": "2026-12-02T18:52:45Z",
    "rate": {
     "unit": "papers a minute",
@@ -925,8 +929,8 @@
    },
    "queue": null,
    "eta": {
-    "seconds": 3305068,
-    "at": "2027-01-10T04:12:07Z",
+    "seconds": 3395776,
+    "at": "2027-01-11T05:41:51Z",
     "basis": "papers in the last 6 hours"
    },
    "line": "13,000 papers in 1764 min, 13,038 requests (1.00 a paper): matched 2,677 (1,359 with a text, 319 a link only), review 268, never-source 628, no match 1,555, no hits 7,864, errors 4; side lines written 1,678",
@@ -1033,8 +1037,8 @@
      "last": 260771
     },
     "eta": {
-     "seconds": 3305068,
-     "at": "2027-01-10T04:12:07Z",
+     "seconds": 3395776,
+     "at": "2027-01-11T05:41:51Z",
      "basis": "papers in the last 6 hours"
     },
     "outcomes": [
@@ -1526,7 +1530,7 @@
     ],
     "serving": true,
     "port": 8765,
-    "port_checked_at": "2026-12-02T22:07:38Z",
+    "port_checked_at": "2026-12-02T22:25:35Z",
     "metrics_at": "2026-11-15T00:24:02Z",
     "model_card_at": "2026-11-15T05:35:12Z",
     "page_code": true
@@ -1598,7 +1602,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1,
+      "v": 1078,
       "unit": "s"
      }
     ],
@@ -1616,7 +1620,7 @@
      "unit": "final silver items",
      "note": "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded",
      "at": "2026-12-02T22:07:37Z",
-     "age_s": 1,
+     "age_s": 1078,
      "started_at": "2026-11-16T11:31:34Z",
      "seq": 459,
      "every_s": 3900,
@@ -1662,7 +1666,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 368941,
+      "v": 370018,
       "unit": "s"
      }
     ],
@@ -1680,7 +1684,7 @@
      "unit": "",
      "note": "",
      "at": "2026-11-28T15:38:37Z",
-     "age_s": 368941,
+     "age_s": 370018,
      "started_at": "2026-11-28T15:28:47Z",
      "seq": 9,
      "every_s": 60,
@@ -1756,7 +1760,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 608090,
+      "v": 609167,
       "unit": "s"
      }
     ],
@@ -1774,7 +1778,7 @@
      "unit": "targets",
      "note": "",
      "at": "2026-11-25T21:12:48Z",
-     "age_s": 608090,
+     "age_s": 609167,
      "started_at": "2026-11-25T21:12:36Z",
      "seq": 2020,
      "every_s": 60,
@@ -1842,7 +1846,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 776762,
+      "v": 777839,
       "unit": "s"
      }
     ],
@@ -1860,7 +1864,7 @@
      "unit": "papers",
      "note": "",
      "at": "2026-11-23T22:21:36Z",
-     "age_s": 776762,
+     "age_s": 777839,
      "started_at": "2026-11-23T08:28:11Z",
      "seq": 5662,
      "every_s": 60,
@@ -1908,7 +1912,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 1100619,
+      "v": 1101696,
       "unit": "s"
      }
     ],
@@ -1926,7 +1930,7 @@
      "unit": "",
      "note": "init_from of configs/ulmfit/o7_ulmfit.json",
      "at": "2026-11-20T04:23:59Z",
-     "age_s": 1100619,
+     "age_s": 1101696,
      "started_at": "2026-11-20T04:23:59Z",
      "seq": null,
      "every_s": 60,
@@ -2004,7 +2008,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1344268,
+      "v": 1345345,
       "unit": "s"
      }
     ],
@@ -2022,7 +2026,7 @@
      "unit": "parts",
      "note": "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged",
      "at": "2026-11-17T08:43:10Z",
-     "age_s": 1344268,
+     "age_s": 1345345,
      "started_at": "2026-11-16T11:19:24Z",
      "seq": 145,
      "every_s": null,
@@ -2092,7 +2096,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1344414,
+      "v": 1345491,
       "unit": "s"
      }
     ],
@@ -2110,7 +2114,7 @@
      "unit": "checks",
      "note": "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only",
      "at": "2026-11-17T08:40:44Z",
-     "age_s": 1344414,
+     "age_s": 1345491,
      "started_at": "2026-11-17T02:55:00Z",
      "seq": null,
      "every_s": 1800,
@@ -2188,7 +2192,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1400459,
+      "v": 1401536,
       "unit": "s"
      }
     ],
@@ -2206,7 +2210,7 @@
      "unit": "checks",
      "note": "attempt 3 (own code); 5 of 5 checks; counts only",
      "at": "2026-11-16T17:06:39Z",
-     "age_s": 1400459,
+     "age_s": 1401536,
      "started_at": "2026-11-16T11:33:07Z",
      "seq": null,
      "every_s": 1800,
@@ -2250,7 +2254,7 @@
    "queue": null,
    "eta": {
     "seconds": 1061,
-    "at": "2026-12-02T22:25:19Z",
+    "at": "2026-12-02T22:43:16Z",
     "basis": "its pace between its last two heartbeats"
    },
    "line": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
@@ -2288,7 +2292,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1402194,
+      "v": 1403271,
       "unit": "s"
      }
     ],
@@ -2306,7 +2310,7 @@
      "unit": "TRAIN rows whose weak labels may train",
      "note": "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT",
      "at": "2026-11-16T16:37:44Z",
-     "age_s": 1402194,
+     "age_s": 1403271,
      "started_at": "2026-11-16T16:19:02Z",
      "seq": 9,
      "every_s": null,
@@ -2314,7 +2318,7 @@
      "rate_per_min": 1450.34,
      "eta": {
       "seconds": 1061,
-      "at": "2026-12-02T22:25:19Z",
+      "at": "2026-12-02T22:43:16Z",
       "basis": "its pace between its last two heartbeats"
      }
     }
@@ -2388,7 +2392,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1486829,
+      "v": 1487906,
       "unit": "s"
      }
     ],
@@ -2406,7 +2410,7 @@
      "unit": "rows",
      "note": "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0",
      "at": "2026-11-15T17:07:09Z",
-     "age_s": 1486829,
+     "age_s": 1487906,
      "started_at": "2026-11-15T10:53:06Z",
      "seq": 377,
      "every_s": 60,
@@ -2476,7 +2480,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1506002,
+      "v": 1507079,
       "unit": "s"
      }
     ],
@@ -2494,7 +2498,7 @@
      "unit": "steps",
      "note": "corpus_v1 and split_v1_ext written",
      "at": "2026-11-15T11:47:36Z",
-     "age_s": 1506002,
+     "age_s": 1507079,
      "started_at": null,
      "seq": null,
      "every_s": null,
@@ -2522,7 +2526,7 @@
    "running": true,
    "watcher_running": true,
    "uptime_s": null,
-   "last_activity": "2026-12-02T21:54:47Z",
+   "last_activity": "2026-12-02T22:07:38Z",
    "rate": null,
    "rates": [],
    "progress": null,
@@ -2532,11 +2536,11 @@
    "details": [
     {
      "k": "last push of the page (main)",
-     "v": "2026-12-02T22:07:38Z (failed)"
+     "v": "2026-12-02T22:25:34Z (failed)"
     },
     {
      "k": "last push of the live data",
-     "v": "2026-12-02T21:54:47Z (failed)"
+     "v": "2026-12-02T22:07:39Z (failed)"
     },
     {
      "k": "last scan",
@@ -2544,20 +2548,20 @@
     },
     {
      "k": "cycles",
-     "v": "22,812"
+     "v": "22,813"
     }
    ],
    "notes": [],
    "spark": null,
    "estimate": null,
    "now": {
-    "at": "2026-12-02T21:54:47Z",
-    "step": "Cycle 22,812; live data pushed 12 min 51 s ago (failed); the page (main) pushed 0 s ago",
+    "at": "2026-12-02T22:07:38Z",
+    "step": "Cycle 22,813; live data pushed 17 min 56 s ago (failed); the page (main) pushed 1 s ago",
     "bars": [],
     "facts": [
      {
       "k": "cycles",
-      "v": 22812
+      "v": 22813
      },
      {
       "k": "seconds between cycles",
@@ -2570,35 +2574,35 @@
      },
      {
       "k": "live pushes failed in a row",
-      "v": 12
+      "v": 13
      },
      {
       "k": "seconds the last live push took",
-      "v": 0,
+      "v": 1,
       "unit": "s"
      },
      {
       "k": "main pushes failed in a row",
-      "v": 11
+      "v": 12
      }
     ],
     "live": {
      "branch": "live",
-     "at": "2026-12-02T21:54:47Z",
+     "at": "2026-12-02T22:07:39Z",
      "ok": false,
-     "failures": 12,
+     "failures": 13,
      "pushes": 22171,
-     "secs": 0,
+     "secs": 1,
      "scan": "ok"
     },
     "main": {
-     "at": "2026-12-02T22:07:38Z",
+     "at": "2026-12-02T22:25:34Z",
      "ok": false,
-     "failures": 11,
+     "failures": 12,
      "every_s": 600,
-     "next_at": "2026-12-02T22:17:38Z"
+     "next_at": "2026-12-02T22:35:34Z"
     },
-    "notes_read_at": "2026-12-02T22:07:38Z",
+    "notes_read_at": "2026-12-02T22:25:35Z",
     "watchers": [
      {
       "name": "keep_updater.sh",
@@ -2622,12 +2626,12 @@
    "kept_alive_by": "",
    "check": "python3 classifier/annotation/runs/coding_plan.py test_coding",
    "stop": "",
-   "state": "paused",
-   "health": "info",
+   "state": "running",
+   "health": "ok",
    "running": null,
    "watcher_running": null,
    "uptime_s": null,
-   "last_activity": "2026-12-02T18:48:54Z",
+   "last_activity": "2026-12-02T22:25:35Z",
    "rate": {
     "unit": "units an hour",
     "last10": null,
@@ -2650,7 +2654,11 @@
     "pct": 54.24
    },
    "queue": null,
-   "eta": null,
+   "eta": {
+    "seconds": 872861,
+    "at": "2026-12-13T00:53:16Z",
+    "basis": "units finished in the last 24 hours (usage windows decide)"
+   },
    "line": "stage test: 467 of 476 units (119 batches, 3 coder(s) + adjudicator)",
    "details": [],
    "notes": [],
@@ -2663,8 +2671,8 @@
     "assumes": "About 14 more usage windows after S1 (102 of 861 TEST units were done on 11-13)."
    },
    "now": {
-    "at": "2026-12-02T18:48:54Z",
-    "step": "stage test: 467 of 476 units final; paused (no unit in flight)",
+    "at": "2026-12-02T22:25:35Z",
+    "step": "stage test: 467 of 476 units final; 1 unit(s) in flight: b118 c3 (0 s)",
     "bars": [
      {
       "id": "units",
@@ -2710,7 +2718,7 @@
     "facts": [
      {
       "k": "units in flight now",
-      "v": 0
+      "v": 1
      },
      {
       "k": "units finished (last 60 min)",
@@ -2721,7 +2729,17 @@
       "v": 39
      }
     ],
-    "in_flight": [],
+    "in_flight": [
+     {
+      "unit": "b118:c3",
+      "batch": "b118",
+      "coder": "c3",
+      "stage": "test",
+      "started_at": "2026-12-02T22:25:34Z",
+      "running_s": 0,
+      "quiet_s": 0
+     }
+    ],
     "finished_last_hour": 0,
     "recent_units": [
      {
@@ -3399,7 +3417,7 @@
   {
    "severity": "critical",
    "job": "updater",
-   "text": "The last 11 pushes of the page failed; it is not being updated.",
+   "text": "The last 12 pushes of the page failed; it is not being updated.",
    "since": null
   },
   {
@@ -3417,17 +3435,23 @@
   {
    "severity": "warn",
    "job": "updater",
-   "text": "The last 12 live-data pushes failed; the page falls back to its 10-minute copy.",
+   "text": "The last 13 live-data pushes failed; the page falls back to its 10-minute copy.",
    "since": null
   },
   {
    "severity": "info",
    "job": "machine",
-   "text": "The keep-alive supervisor is on but has not checked for 135 min: macOS holds background checks back while the Mac is idle or locked. Nothing to do.",
+   "text": "The keep-alive supervisor is on but has not checked for 153 min: macOS holds background checks back while the Mac is idle or locked. Nothing to do.",
    "since": null
   }
  ],
  "events": [
+  {
+   "t": "2026-12-02T22:25:35Z",
+   "job": "updater",
+   "kind": "updater",
+   "text": "push failed (rc 128): the commits wait here and the push is tried again in 10 minutes"
+  },
   {
    "t": "2026-12-02T22:07:38Z",
    "job": "updater",
@@ -3781,20 +3805,14 @@
    "job": "core",
    "kind": "stop",
    "text": "CORE lane interrupted (its state is saved; the same command goes on)"
-  },
-  {
-   "t": "2026-11-30T03:38:03Z",
-   "job": "core",
-   "kind": "start",
-   "text": "CORE lane started"
   }
  ],
  "machine": {
   "disk_free_gb": 55.5,
-  "memory_pct": 75.3,
+  "memory_pct": 75.8,
   "memory_source": "vm_stat (free + inactive counted as available)",
   "swap_used_gb": 5.38,
-  "load_1m": 8.83
+  "load_1m": 8.45
  },
  "links": [
   {
@@ -3877,10 +3895,10 @@
  "collector": {
   "version": "2",
   "mode": "full",
-  "seconds": 0.31,
-  "max_rss_mb": 55.6,
+  "seconds": 0.34,
+  "max_rss_mb": 56.6,
   "errors": [],
-  "history_points": 2669,
+  "history_points": 2670,
   "note": "read-only; a cycle every minute when the updater runs (data on the live branch every minute, the page on GitHub Pages every 10 minutes)"
  },
  "live": {
@@ -3889,15 +3907,15 @@
   "main_every_s": 600,
   "poll_s": 75,
   "notes_every_s": 300,
-  "seq": 22813
+  "seq": 22814
  },
  "team": {
-  "agents_in_flight": 0,
-  "coding_units_in_flight": 0,
-  "other_agents_in_flight": 0,
-  "workflows_active": 0,
+  "agents_in_flight": 2,
+  "coding_units_in_flight": 1,
+  "other_agents_in_flight": 1,
+  "workflows_active": 2,
   "journals_read": 13,
-  "open_without_activity": 479
+  "open_without_activity": 477
  },
  "notes": {
   "title": "Notes from Nathan",
@@ -3913,7 +3931,7 @@
   "items": [],
   "count": 0,
   "withheld": 0,
-  "read_at": "2026-12-02T22:07:38Z",
+  "read_at": "2026-12-02T22:25:35Z",
   "read_ok": false,
   "every_s": 300
  },
@@ -3924,7 +3942,7 @@
   "supervisor": {
    "state": "stale",
    "at": "2026-12-02T19:51:46Z",
-   "age_s": 8152,
+   "age_s": 9229,
    "every_s": 120,
    "restart_within_s": null,
    "auto_restart": true,
@@ -3934,7 +3952,7 @@
    "problem": null,
    "switch_on": true
   },
-  "warning": "The supervisor is on, but macOS has not let it check for 135 min (it holds background checks back while the Mac is idle or locked). The jobs keep running and their own watchers restart them; the supervisor catches up by itself. Nothing to do.",
+  "warning": "The supervisor is on, but macOS has not let it check for 153 min (it holds background checks back while the Mac is idle or locked). The jobs keep running and their own watchers restart them; the supervisor catches up by itself. Nothing to do.",
   "jobs": [
    {
     "name": "harvest",
@@ -4002,7 +4020,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T22:07:38Z",
+    "last_seen_running_at": "2026-12-02T22:25:35Z",
     "suggest": null,
     "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
@@ -4048,7 +4066,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T22:07:38Z",
+    "last_seen_running_at": "2026-12-02T22:25:35Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4094,7 +4112,7 @@
     "failed_starts": null,
     "watcher_running": null,
     "pids": null,
-    "last_seen_running_at": "2026-12-02T22:07:38Z",
+    "last_seen_running_at": "2026-12-02T22:25:35Z",
     "suggest": null,
     "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
@@ -4600,51 +4618,6 @@
   }
  },
  "recent": [
-  {
-   "t": "2026-12-02T18:38:49Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 40,
-   "c_done": 260611,
-   "c_txt": 84735,
-   "c_ppm": 2.3,
-   "c_req": 192871,
-   "c_rpm": 9.0,
-   "c_match": 106362,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 460,
-   "te_fl": 5,
-   "te_h": 2,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 54.5,
-   "mem": 81.7,
-   "swap": 6.61,
-   "st": 194454,
-   "sl": 449079,
-   "run": 3,
-   "alerts": 0,
-   "team": 8
-  },
   {
    "t": "2026-12-02T18:39:48Z",
    "h_rpm": 0.0,
@@ -5949,6 +5922,51 @@
    "run": 2,
    "alerts": 4,
    "team": 0
+  },
+  {
+   "t": "2026-12-02T22:25:35Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 0,
+   "h_ws": 40,
+   "c_done": 260751,
+   "c_txt": 84751,
+   "c_ppm": 0.0,
+   "c_req": 192998,
+   "c_rpm": 0.0,
+   "c_match": 106381,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 467,
+   "te_fl": 1,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 55.5,
+   "mem": 75.8,
+   "swap": 5.38,
+   "st": 194454,
+   "sl": 449079,
+   "run": 2,
+   "alerts": 4,
+   "team": 2
   }
  ]
 }
