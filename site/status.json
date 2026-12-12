@@ -1,0 +1,5874 @@
+{
+ "schema": "lawrank-progress status 2",
+ "generated_at": "2026-12-12T11:27:44Z",
+ "project": {
+  "name": "Law review subject tags",
+  "tagline": "Every law review paper on our list gets its abstract or first pages; our own model then tags each paper with its subjects, and the tags go paper -> professor -> school on the law school rankings site.",
+  "paper_list": {
+   "papers": 583596,
+   "journals": 457
+  },
+  "taxonomy_version": "0.2.2",
+  "operations": [
+   {
+    "id": "ops-supervisor",
+    "name": "Always-on supervisor (launchd and the lawrank commands)",
+    "status": "running",
+    "date": "2026-11-14",
+    "detail": "Restarts a stopped job within about 4 minutes, unless someone stopped it on purpose. macOS's weekly 3 AM Sunday shutdown paused it overnight on 2026-11-15; this page then reads On (paused by macOS)."
+   },
+   {
+    "id": "ops-page",
+    "name": "Dense mission-control page (this page)",
+    "status": "done",
+    "date": "2026-11-15",
+    "detail": "Live data every minute, the page every 10 minutes, every push scanned first. Contents with the latest updates, and Everything in one place, added 2026-11-16."
+   }
+  ]
+ },
+ "headline": {
+  "sentence": "Phase 2 of 5 (Labels) is the focus now: Silver S1 coding at 317 of 317 units; TEST coding at 622 of 861 units. Phase 1 (Collect) and Phase 3 (Model) keep running beside it. 3 of 3 jobs that must keep running are running. Next milestone: the v0.9 beta, estimated 2026-11-22 to 2026-12-02.",
+  "focus_phase": "p2",
+  "must_up": 3,
+  "must_total": 3,
+  "critical_alerts": 0,
+  "coverage": null
+ },
+ "phases": [
+  {
+   "id": "p1",
+   "n": 1,
+   "name": "Collect",
+   "goal": "Every paper on the list (583,596 papers in 457 journals) gets its abstract, or the text of its first pages, from the journal's own site, its school's repository, a Wayback Machine copy, or an open scholarly source.",
+   "status": "running",
+   "estimate": {
+    "id": "collection",
+    "what": "Collection finishes (harvest gaps queue and CORE lane)",
+    "from": "2026-11-27",
+    "to": "2026-12-18",
+    "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+   },
+   "is_focus": false,
+   "steps": [
+    {
+     "id": "p1-list",
+     "name": "Paper list",
+     "status": "done",
+     "detail": "583,596 papers in 457 journals.",
+     "needs": ""
+    },
+    {
+     "id": "p1-faculty",
+     "name": "Faculty repositories reader",
+     "status": "done",
+     "job": "faculty",
+     "detail": "123,865 records read, 64,805 matched to papers on the list.",
+     "needs": "",
+     "date": "2026-11-09",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-11-09T13:49:57Z"
+     }
+    },
+    {
+     "id": "p1-openalex",
+     "name": "OpenAlex snapshot",
+     "status": "done",
+     "job": "openalex",
+     "detail": "384,929 records paired; 148,126 papers have an OpenAlex abstract.",
+     "needs": "",
+     "date": "2026-11-10",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-11-10T22:39:09Z"
+     }
+    },
+    {
+     "id": "p1-s2",
+     "name": "Semantic Scholar datasets",
+     "status": "done",
+     "job": "s2",
+     "detail": "All 420 dataset parts read and paired; 249,098 papers matched.",
+     "needs": "",
+     "date": "2026-11-13",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": {
+       "done": 420,
+       "total": 420,
+       "unit": "dataset parts read",
+       "pct": 100.0
+      },
+      "eta": null,
+      "last_activity": "2026-11-14T00:31:43Z"
+     }
+    },
+    {
+     "id": "p1-core",
+     "name": "CORE lane",
+     "status": "running",
+     "job": "core",
+     "detail": "Looks up the papers still without a text in CORE, by OAI id, DOI or title.",
+     "needs": "Keeps running (the always-on supervisor restarts it); about 2-3 weeks at the pace of 2026-11-13.",
+     "live": {
+      "state": "running",
+      "health": "ok",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-12-12T11:26:33Z"
+     }
+    },
+    {
+     "id": "p1-harvest",
+     "name": "Journal harvest",
+     "status": "running",
+     "job": "harvest",
+     "detail": "Journals' own sites, school repositories and Wayback copies; one request at a time per site, about 15-25 requests a minute in all (archive.org allows about 15 a minute).",
+     "needs": "Keeps running until its gaps queue is empty (the always-on supervisor restarts it).",
+     "live": {
+      "state": "running",
+      "health": "ok",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-12-12T11:10:24Z"
+     }
+    },
+    {
+     "id": "p1-gap",
+     "name": "Count what is still missing",
+     "status": "next",
+     "detail": "The exact number of papers still without a text, by journal and reason; then decide on the last gap.",
+     "needs": "The harvest and the CORE lane finished."
+    }
+   ],
+   "current_steps": [
+    "p1-core",
+    "p1-harvest"
+   ],
+   "steps_done": 4,
+   "steps_total": 7
+  },
+  {
+   "id": "p2",
+   "n": 2,
+   "name": "Labels",
+   "goal": "Subject labels to train and test the model: taxonomy 0.2.2 (78 subjects in 15 groups), coded by independent Claude coders, with adjudication where three coders read a paper.",
+   "status": "running",
+   "estimate": {
+    "id": "s1",
+    "what": "Silver S1 coded",
+    "from": "2026-11-17",
+    "to": "2026-11-21",
+    "assumes": "About 7 five-hour usage windows (5.6 for the 10,000 papers, 1.1 for the doubled 2,000), one or two dedicated windows a day."
+   },
+   "is_focus": true,
+   "steps": [
+    {
+     "id": "p2-tax",
+     "name": "Taxonomy 0.2.2",
+     "status": "done",
+     "detail": "78 subjects (leaves) in 15 groups, with a codebook.",
+     "needs": "",
+     "date": "2026-11-08"
+    },
+    {
+     "id": "p2-pilot",
+     "name": "Pilot coding",
+     "status": "done",
+     "detail": "300 papers, 3 coders and an adjudicator under codebook 0.2.2; the coders agree on the top subject almost always (rank-1 Fleiss' kappa 0.99). It set the coding rules used since.",
+     "needs": ""
+    },
+    {
+     "id": "p2-dev",
+     "name": "DEV coding",
+     "status": "done",
+     "job": "coding_dev",
+     "detail": "1,580 papers in 63 batches, 3 coders and an adjudicator each. DEV chooses the model.",
+     "needs": "",
+     "date": "2026-11-11",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": {
+       "done": 252,
+       "total": 252,
+       "unit": "coding units",
+       "pct": 100.0
+      },
+      "eta": null,
+      "last_activity": "2026-11-11T20:53:57Z"
+     }
+    },
+    {
+     "id": "p2-s1",
+     "name": "Silver S1 coding (training labels)",
+     "status": "running",
+     "job": "coding_s1",
+     "detail": "10,000 training papers, one coder each; 2,000 of them coded a second time in a later window (SILVER-VAL).",
+     "needs": "About 7-8 five-hour usage windows (about 40 units a window), one coding workflow per window; the doubled 2,000 only in a window after the first pass is final.",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": {
+       "done": 317,
+       "total": 317,
+       "unit": "coding units",
+       "pct": 100.0
+      },
+      "eta": null,
+      "last_activity": "2026-11-30T02:51:49Z"
+     }
+    },
+    {
+     "id": "p2-test",
+     "name": "TEST coding",
+     "status": "running",
+     "job": "coding_test",
+     "detail": "Paused on 2026-11-13 after its first 25 batches, then coded again beside silver S1. TEST stays sealed until the final report: only counts are shown.",
+     "needs": "About 14 more usage windows (an estimate).",
+     "live": {
+      "state": "paused",
+      "health": "info",
+      "progress": {
+       "done": 622,
+       "total": 861,
+       "unit": "coding units",
+       "pct": 72.24
+      },
+      "eta": null,
+      "last_activity": "2026-12-08T03:09:02Z"
+     }
+    },
+    {
+     "id": "p2-more",
+     "name": "More silver (S2, S3)",
+     "status": "later",
+     "detail": "More training labels, coded the same way as S1; a fourth set only if the third still helps.",
+     "needs": "The contest's first results."
+    }
+   ],
+   "current_steps": [
+    "p2-s1",
+    "p2-test"
+   ],
+   "steps_done": 3,
+   "steps_total": 6
+  },
+  {
+   "id": "p3",
+   "n": 3,
+   "name": "Model",
+   "goal": "Our own model: an abstract or first pages in, ranked subject tags out. Four of our architectures compete; a pre-registered rule picks the winner on DEV.",
+   "status": "running",
+   "estimate": {
+    "id": "training",
+    "what": "Contest trained on S1 and the winner chosen on DEV",
+    "from": "2026-11-19",
+    "to": "2026-11-26",
+    "assumes": "2-4 days of training on this Mac after S1, one model job at a time. ULMFiT's language model pretrains first: it started on 2026-11-15, and its own estimate for the forward direction was about 20 h."
+   },
+   "is_focus": false,
+   "steps": [
+    {
+     "id": "p3-arch",
+     "name": "Four architectures built and tested",
+     "status": "done",
+     "detail": "CLARK, ULMFiT AWD-LSTM, GAN-BERT-CLARK and CLARK-G; none trained on real labels yet.",
+     "needs": ""
+    },
+    {
+     "id": "p3-corpus",
+     "name": "corpus_v1 published",
+     "status": "done",
+     "date": "2026-11-15",
+     "detail": "corpus_v1: 245,499 usable texts; the pretraining pool is now pool v3 (151,998 papers, leakage-checked).",
+     "needs": ""
+    },
+    {
+     "id": "p3-encode",
+     "name": "corpus_v1 encoded on the GPU",
+     "status": "done",
+     "date": "2026-11-15",
+     "detail": "245,499 papers encoded; the GPU job finished at 10:07 MST.",
+     "needs": ""
+    },
+    {
+     "id": "p3-preview",
+     "name": "Preview model reviewed",
+     "status": "done",
+     "date": "2026-11-15",
+     "detail": "The no-pilot twin is the one served: cross-fitted DEV lenient rank-1 91.6% (95% interval 89.8-93.4%), and it read 10 real PDFs correctly. Never a contest entry; its numbers are never the paper's.",
+     "needs": ""
+    },
+    {
+     "id": "p3-private",
+     "name": "Private test page over Tailscale",
+     "status": "running",
+     "date": "2026-11-15",
+     "job": "preview",
+     "detail": "Opens only on the owner's own devices; the supervisor keeps it running. A Hugging Face Space was refused: it needs a paid plan, and the owner pays nothing extra.",
+     "needs": "",
+     "live": {
+      "state": "serving",
+      "health": "ok",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-11-30T07:49:58Z"
+     }
+    },
+    {
+     "id": "p3-lm",
+     "name": "Language-model pretraining (ULMFiT)",
+     "status": "running",
+     "date": "2026-11-17",
+     "job": "ulmfit_lm",
+     "detail": "ULMFiT's AWD-LSTM language models pretrain on the GPU on clean pool v3 (151,998 papers; every text with a near-duplicate of a held-out paper removed under the owner's strict leak rule, and the quality-flagged texts removed); restarted from scratch 2026-11-17 17:33, forward then backward, about a day each while the Mac is awake.",
+     "needs": "",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-11-20T04:23:59Z"
+     }
+    },
+    {
+     "id": "p3-train",
+     "name": "Contest training on silver S1",
+     "status": "next",
+     "detail": "Each architecture trained on the S1 labels.",
+     "needs": "Silver S1 coded and ULMFiT's language model pretrained; one model job at a time, and the harvest keeps memory priority. About 2-4 days on this Mac."
+    },
+    {
+     "id": "p3-choose",
+     "name": "Choose the winner on DEV",
+     "status": "next",
+     "detail": "The registered selection rule, on the complete DEV set.",
+     "needs": "Contest training done."
+    },
+    {
+     "id": "p3-tag",
+     "name": "Tag every paper that has a text",
+     "status": "next",
+     "detail": "The winner tags every paper that has a text.",
+     "needs": "The winner. Papers that get a text later are tagged when the collection ends."
+    }
+   ],
+   "current_steps": [
+    "p3-private",
+    "p3-lm"
+   ],
+   "steps_done": 4,
+   "steps_total": 9
+  },
+  {
+   "id": "p4",
+   "n": 4,
+   "name": "Beta release (v0.9)",
+   "goal": "A working product to audit: the contest winner, trained on silver S1 and chosen on DEV, tags every paper that has a text; served on the private test page (over Tailscale), with its DEV numbers; the owner's audit opens.",
+   "status": "next",
+   "estimate": {
+    "id": "beta",
+    "what": "v0.9 beta",
+    "from": "2026-11-22",
+    "to": "2026-12-02",
+    "assumes": "S1 and the contest as above; then about a day to tag every paper that has a text by then and a day to serve it with its DEV numbers. It does not wait for the collection: papers that get a text later are tagged again when the collection ends."
+   },
+   "is_focus": false,
+   "steps": [
+    {
+     "id": "p4-model",
+     "name": "Winner trained on silver S1, chosen on DEV",
+     "status": "next",
+     "needs": "Phase 3 training and choice."
+    },
+    {
+     "id": "p4-tags",
+     "name": "Tags for every paper that has a text by then",
+     "status": "next",
+     "needs": "The winner (papers that get a text later are tagged again for v1.0)."
+    },
+    {
+     "id": "p4-serve",
+     "name": "Served on the private test page (Tailscale)",
+     "status": "next",
+     "needs": "The winner. The test page already runs; a Hugging Face Space needs a paid plan, so there is none."
+    },
+    {
+     "id": "p4-numbers",
+     "name": "DEV numbers published with the beta",
+     "status": "next",
+     "needs": "The choice on DEV."
+    },
+    {
+     "id": "p4-audit",
+     "name": "The owner's audit opened",
+     "status": "next",
+     "needs": "The beta served; the audit frames are already designed."
+    }
+   ],
+   "current_steps": [],
+   "steps_done": 0,
+   "steps_total": 5
+  },
+  {
+   "id": "p5",
+   "n": 5,
+   "name": "v1.0 public release",
+   "goal": "The finished, public version: TEST numbers, the paper, the model and dataset on Hugging Face, and the public site with the tags.",
+   "status": "later",
+   "estimate": {
+    "id": "v1",
+    "what": "v1.0 public release",
+    "from": "2027-01",
+    "to": "2027-04",
+    "assumes": "TEST scored once, the owner's audit, the paper written; the original 26-week plan froze the labels by 2027-04-04."
+   },
+   "is_focus": false,
+   "steps": [
+    {
+     "id": "p5-test",
+     "name": "TEST coded and scored once",
+     "status": "later",
+     "needs": "TEST coding finished; the final model frozen."
+    },
+    {
+     "id": "p5-audit",
+     "name": "Audit corrections folded in",
+     "status": "later",
+     "needs": "The owner's audit."
+    },
+    {
+     "id": "p5-paper",
+     "name": "The paper",
+     "status": "later",
+     "needs": "TEST numbers and the audit."
+    },
+    {
+     "id": "p5-hf",
+     "name": "Model and dataset on Hugging Face",
+     "status": "later",
+     "needs": "The paper's numbers; the dataset shares texts only as licensing allows."
+    },
+    {
+     "id": "p5-site",
+     "name": "Public site with the tags (rankings site v3)",
+     "status": "later",
+     "needs": "The final tags; the owner's go-ahead."
+    }
+   ],
+   "current_steps": [],
+   "steps_done": 0,
+   "steps_total": 5
+  }
+ ],
+ "beta": {
+  "version": "v0.9",
+  "name": "Beta",
+  "definition": "The contest winner, trained on silver S1 and chosen on DEV, tagging every paper that has a text; served on the private test page (over Tailscale), with its DEV numbers; and the owner's audit opened.",
+  "estimate": {
+   "id": "beta",
+   "what": "v0.9 beta",
+   "from": "2026-11-22",
+   "to": "2026-12-02",
+   "assumes": "S1 and the contest as above; then about a day to tag every paper that has a text by then and a day to serve it with its DEV numbers. It does not wait for the collection: papers that get a text later are tagged again when the collection ends."
+  },
+  "checklist": [
+   {
+    "text": "DEV labels complete (1,580 papers)",
+    "done": true,
+    "auto": "dev_complete",
+    "auto_met": true
+   },
+   {
+    "text": "Silver S1 coded (10,000 papers, and the 2,000 coded twice)",
+    "done": true,
+    "auto": "s1_complete",
+    "auto_met": true
+   },
+   {
+    "text": "Preview model built and reviewed; its test page served privately",
+    "done": true,
+    "auto": "preview_ready",
+    "auto_met": true
+   },
+   {
+    "text": "Contest models trained on silver S1",
+    "done": false,
+    "auto": "contest_trained",
+    "auto_met": false
+   },
+   {
+    "text": "Winner chosen on DEV by the registered rule",
+    "done": false
+   },
+   {
+    "text": "Every paper that has a text tagged",
+    "done": false
+   },
+   {
+    "text": "Served on the private test page (Tailscale)",
+    "done": false
+   },
+   {
+    "text": "DEV numbers written up with the beta",
+    "done": false
+   },
+   {
+    "text": "The owner's audit opened",
+    "done": false
+   }
+  ],
+  "done_count": 3
+ },
+ "v1": {
+  "version": "v1.0",
+  "name": "Public release",
+  "definition": "TEST numbers, the paper, the model and dataset on Hugging Face, and the public site.",
+  "estimate": {
+   "id": "v1",
+   "what": "v1.0 public release",
+   "from": "2027-01",
+   "to": "2027-04",
+   "assumes": "TEST scored once, the owner's audit, the paper written; the original 26-week plan froze the labels by 2027-04-04."
+  },
+  "checklist": [
+   {
+    "text": "Collection finished (harvest and CORE lane)",
+    "done": false,
+    "auto": "collection_done",
+    "auto_met": false
+   },
+   {
+    "text": "Papers that got a text after the beta tagged",
+    "done": false
+   },
+   {
+    "text": "TEST coding finished (sealed until scored)",
+    "done": false,
+    "auto": "test_complete",
+    "auto_met": false
+   },
+   {
+    "text": "Final model scored once on TEST",
+    "done": false
+   },
+   {
+    "text": "Audit corrections folded in",
+    "done": false
+   },
+   {
+    "text": "The paper written",
+    "done": false
+   },
+   {
+    "text": "Model and dataset cards on Hugging Face",
+    "done": false
+   },
+   {
+    "text": "Tags on the public rankings site",
+    "done": false
+   }
+  ],
+  "done_count": 0
+ },
+ "estimates": [
+  {
+   "id": "s2",
+   "what": "Semantic Scholar read finishes",
+   "from": "2026-11-13",
+   "to": "2026-11-14",
+   "assumes": "5 of the 330 full-text parts were left at 16:15 MST on 11-13 (35-70 s a part when the API is not pausing the read), then the pairing step writes the side store."
+  },
+  {
+   "id": "collection",
+   "what": "Collection finishes (harvest gaps queue and CORE lane)",
+   "from": "2026-11-27",
+   "to": "2026-12-18",
+   "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+  },
+  {
+   "id": "s1",
+   "what": "Silver S1 coded",
+   "from": "2026-11-17",
+   "to": "2026-11-21",
+   "assumes": "About 7 five-hour usage windows (5.6 for the 10,000 papers, 1.1 for the doubled 2,000), one or two dedicated windows a day."
+  },
+  {
+   "id": "training",
+   "what": "Contest trained on S1 and the winner chosen on DEV",
+   "from": "2026-11-19",
+   "to": "2026-11-26",
+   "assumes": "2-4 days of training on this Mac after S1, one model job at a time. ULMFiT's language model pretrains first: it started on 2026-11-15, and its own estimate for the forward direction was about 20 h."
+  },
+  {
+   "id": "beta",
+   "what": "v0.9 beta",
+   "from": "2026-11-22",
+   "to": "2026-12-02",
+   "assumes": "S1 and the contest as above; then about a day to tag every paper that has a text by then and a day to serve it with its DEV numbers. It does not wait for the collection: papers that get a text later are tagged again when the collection ends."
+  },
+  {
+   "id": "test",
+   "what": "TEST coding finished",
+   "from": "2026-11-26",
+   "to": "2026-12-10",
+   "assumes": "About 14 more usage windows after S1 (102 of 861 TEST units were done on 11-13)."
+  },
+  {
+   "id": "v1",
+   "what": "v1.0 public release",
+   "from": "2027-01",
+   "to": "2027-04",
+   "assumes": "TEST scored once, the owner's audit, the paper written; the original 26-week plan froze the labels by 2027-04-04."
+  }
+ ],
+ "jobs": [
+  {
+   "id": "harvest",
+   "label": "Journal harvest",
+   "phase": "p1",
+   "what": "Abstracts or first pages from journals' sites, school repositories and Wayback copies.",
+   "must_keep_running": true,
+   "must_continue": false,
+   "expected": "running",
+   "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start harvest)",
+   "check": "python3 .recovery/tools/progress.py --watch 60",
+   "stop": "lawrank stop harvest (nothing restarts it until lawrank start harvest)",
+   "state": "running",
+   "health": "ok",
+   "running": true,
+   "watcher_running": true,
+   "uptime_s": 31088,
+   "last_activity": "2026-12-12T11:10:24Z",
+   "rate": {
+    "unit": "requests a minute",
+    "last10": 0.0,
+    "last60": 0.0
+   },
+   "rates": [
+    {
+     "label": "requests (last 10 min)",
+     "value": 0
+    },
+    {
+     "label": "requests (last 60 min)",
+     "value": 1
+    },
+    {
+     "label": "not found, refused or no answer (last 10 min)",
+     "value": 0
+    },
+    {
+     "label": "sites asked (last 15 min)",
+     "value": 0
+    },
+    {
+     "label": "records kept (last 10 min, harvest's count)",
+     "value": 0
+    },
+    {
+     "label": "abstracts kept (last 10 min, harvest's count)",
+     "value": 0
+    }
+   ],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 127 requests, 7 records, 3 abstracts; gaps phase: 56 papers done (7 texts), 92,336 left, about 494.9 days left at 463.1 s each (4,035 skipped for now); workers: 1 working of 50; memory 78%, aiming at 90-95%",
+   "details": [
+    {
+     "k": "journal passes",
+     "v": "536 done of 536"
+    },
+    {
+     "k": "workers",
+     "v": "1 working of 50 (memory 79.2%, aiming at 90-95%)"
+    },
+    {
+     "k": "sites paused or left alone",
+     "v": "6 paused in this run, 30 left alone for days"
+    },
+    {
+     "k": "this run",
+     "v": "127 requests, 7 records, 3 abstracts"
+    },
+    {
+     "k": "this run started",
+     "v": "2026-12-12T02:49:42Z"
+    }
+   ],
+   "notes": [],
+   "spark": "h_left",
+   "estimate": {
+    "id": "collection",
+    "what": "Collection finishes (harvest gaps queue and CORE lane)",
+    "from": "2026-11-27",
+    "to": "2026-12-18",
+    "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+   },
+   "now": {
+    "at": "2026-12-12T11:27:44Z",
+    "step": "journal passes 536 of 536 done (0 running, 0 waiting); gaps beside the passes: ? papers left (? asked this run, ? texts); 1 of 50 workers working; archive.org at x4.0 of today's pace",
+    "bars": [
+     {
+      "id": "passes",
+      "label": "journal passes done",
+      "done": 536,
+      "total": 536,
+      "unit": "passes",
+      "pct": 100.0
+     },
+     {
+      "id": "workers",
+      "label": "workers working now",
+      "done": 1,
+      "total": 50,
+      "unit": "workers",
+      "pct": 2.0
+     },
+     {
+      "id": "memory",
+      "label": "memory in use (the pool aims at 90-95%)",
+      "done": 79.2,
+      "total": 100,
+      "unit": "%",
+      "pct": 79.2
+     }
+    ],
+    "facts": [
+     {
+      "k": "requests a minute (last 10 min)",
+      "v": 0.0
+     },
+     {
+      "k": "archive.org requests a minute (last 10 min)",
+      "v": 0.0
+     },
+     {
+      "k": "requests that failed (last 10 min)",
+      "v": 0
+     },
+     {
+      "k": "sites asked (last 15 min)",
+      "v": 0
+     },
+     {
+      "k": "records kept (last 10 min)",
+      "v": 0
+     },
+     {
+      "k": "abstracts kept (last 10 min)",
+      "v": 0
+     },
+     {
+      "k": "requests this run",
+      "v": 127
+     },
+     {
+      "k": "sites paused in this run",
+      "v": 6
+     },
+     {
+      "k": "long breaks for one site (last 10 min)",
+      "v": 0
+     },
+     {
+      "k": "requests waiting to be tried again (last 10 min)",
+      "v": 0
+     }
+    ],
+    "passes": {
+     "done": 536,
+     "planned": 536,
+     "running": 0,
+     "paused": 0,
+     "waiting": 0
+    },
+    "running_passes": [],
+    "gaps": {
+     "left": null,
+     "asked_this_run": null,
+     "texts_this_run": null,
+     "skipped_this_run": null,
+     "secs_each": null,
+     "eta_at": null,
+     "largest_queue": 200330
+    },
+    "workers": {
+     "working": 1,
+     "size": 50,
+     "waiting_for_work": 0,
+     "parked": 0,
+     "peak": 50,
+     "start": 30,
+     "memory_pct": 79.2,
+     "aim_low_pct": 90.0,
+     "aim_high_pct": 95.0,
+     "adaptive": true
+    },
+    "archive": {
+     "lanes": null,
+     "items_in_plan": null,
+     "live_pdfs_for_workers": null,
+     "requests_10m": 0,
+     "rpm10": 0.0,
+     "requests_60m": 1,
+     "pace": {
+      "x": 4.0,
+      "good_in_a_row": null,
+      "at": "2026-12-12T04:45:50Z"
+     },
+     "busy_until": null
+    },
+    "lanes": [],
+    "requests_per_min": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "request_kinds_10m": {},
+    "network_down": false,
+    "watchers": [
+     {
+      "name": "keep_harvest.sh",
+      "running": true,
+      "state": "watching",
+      "next_at": null,
+      "detail": "",
+      "pids": 2
+     },
+     {
+      "name": "replan_harvest.sh",
+      "running": true,
+      "state": "sleeping",
+      "next_at": "2026-12-13T02:47:21Z",
+      "detail": "asks the harvest to save and plan again in 15 h 19 min (every 24 h), so new side-store lines are used",
+      "pids": 1,
+      "every_s": 86400
+     }
+    ]
+   },
+   "line_at": "2026-12-12T11:20:57Z"
+  },
+  {
+   "id": "core",
+   "label": "CORE lane",
+   "phase": "p1",
+   "what": "CORE lookups for papers still without a text.",
+   "must_keep_running": true,
+   "must_continue": false,
+   "expected": "running",
+   "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start core)",
+   "check": "cd .recovery/s18/build/core && python3 -B -m corelane status",
+   "stop": "lawrank stop core (nothing restarts it until lawrank start core)",
+   "state": "running",
+   "health": "ok",
+   "running": true,
+   "watcher_running": true,
+   "uptime_s": 69834,
+   "last_activity": "2026-12-12T11:26:33Z",
+   "rate": {
+    "unit": "papers a minute",
+    "last10": 8.0,
+    "last60": 8.7
+   },
+   "rates": [
+    {
+     "label": "papers (last 10 min)",
+     "value": 80
+    },
+    {
+     "label": "papers (last 60 min)",
+     "value": 520
+    },
+    {
+     "label": "with a text (last 10 min)",
+     "value": 0
+    }
+   ],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "10,000 papers in 1154 min, 10,268 requests (1.03 a paper): matched 1,429 (32 with a text, 392 a link only), review 102, never-source 172, no match 895, no hits 7,400, errors 1; side lines written 424",
+   "details": [
+    {
+     "k": "requests to CORE",
+     "v": "277,507 in all"
+    },
+    {
+     "k": "pace",
+     "v": "6.3 s between requests"
+    },
+    {
+     "k": "matched",
+     "v": "1,429 papers (32 with a text)"
+    },
+    {
+     "k": "side-store lines written",
+     "v": "424"
+    }
+   ],
+   "notes": [],
+   "spark": "c_done",
+   "estimate": {
+    "id": "collection",
+    "what": "Collection finishes (harvest gaps queue and CORE lane)",
+    "from": "2026-11-27",
+    "to": "2026-12-18",
+    "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+   },
+   "now": {
+    "at": "2026-12-12T11:26:33Z",
+    "step": "Running; its numbers are not readable this minute",
+    "bars": [
+     {
+      "id": "text",
+      "label": "papers looked up that got a text",
+      "done": 86821,
+      "total": 344434,
+      "unit": "papers",
+      "pct": 25.21
+     }
+    ],
+    "facts": [
+     {
+      "k": "papers a minute (last 10 min)",
+      "v": 8.0
+     },
+     {
+      "k": "papers a minute (last 60 min)",
+      "v": 8.7
+     },
+     {
+      "k": "requests a minute (last 10 min)",
+      "v": 9.1
+     },
+     {
+      "k": "requests in all",
+      "v": 277507
+     },
+     {
+      "k": "seconds between requests",
+      "v": 6.3,
+      "unit": "s"
+     },
+     {
+      "k": "answers 400 or above (last 60 min)",
+      "v": 0
+     },
+     {
+      "k": "rate-limit answers 429 (last 60 min)",
+      "v": 0
+     },
+     {
+      "k": "CORE server errors handed back (last 60 min)",
+      "v": 0
+     },
+     {
+      "k": "matched papers",
+      "v": 113578
+     }
+    ],
+    "window": null,
+    "eta": null,
+    "outcomes": [
+     {
+      "k": "match_text",
+      "label": "matched, with a text",
+      "n": 86821
+     },
+     {
+      "k": "match_link",
+      "label": "matched, a PDF link only",
+      "n": 17021
+     },
+     {
+      "k": "match_none",
+      "label": "matched, nothing to keep",
+      "n": 9736
+     },
+     {
+      "k": "review",
+      "label": "held for review (never credited)",
+      "n": 6419
+     },
+     {
+      "k": "never_source",
+      "label": "from a source the lane never uses",
+      "n": 12193
+     },
+     {
+      "k": "no_match",
+      "label": "records, none the paper",
+      "n": 30044
+     },
+     {
+      "k": "no_hits",
+      "label": "no record at all",
+      "n": 182085
+     },
+     {
+      "k": "no_query",
+      "label": "nothing to ask with",
+      "n": 45
+     },
+     {
+      "k": "query_error",
+      "label": "query error (asked again later)",
+      "n": 70
+     }
+    ],
+    "outcomes_other": 0,
+    "requests": {
+     "total": 277507,
+     "last10": 91,
+     "last60": 543,
+     "errors60": 0,
+     "rate_limited60": 0,
+     "gap_s": 6.3,
+     "limit": 10,
+     "remaining": 7
+    },
+    "waiting_until": null,
+    "watchers": [
+     {
+      "name": "keep_core.sh",
+      "running": true,
+      "state": "watching",
+      "next_at": null,
+      "detail": "",
+      "pids": 2
+     }
+    ]
+   },
+   "found": {
+    "with_text": 86821,
+    "unit": "papers with a text found",
+    "of": 344434
+   },
+   "line_at": "2026-12-12T11:17:34Z"
+  },
+  {
+   "id": "s2",
+   "label": "Semantic Scholar datasets",
+   "phase": "p1",
+   "what": "Offline read of the Semantic Scholar papers, abstracts and full-text parts.",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "finished",
+   "kept_alive_by": "nothing: it finished on 2026-11-13",
+   "check": "cd .recovery/s18/build/s2 && python3 -B -m s2bulk status",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-14T00:31:43Z",
+   "rate": {
+    "unit": "parts an hour",
+    "last10": 0.0,
+    "last60": 0.0
+   },
+   "rates": [
+    {
+     "label": "parts (last 10 min)",
+     "value": 0
+    },
+    {
+     "label": "parts (last 60 min)",
+     "value": 0
+    }
+   ],
+   "progress": {
+    "done": 420,
+    "total": 420,
+    "unit": "dataset parts read",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "full-text part 330 of 330 read; the last kept 48 of 62,075 lines in 32.2 s",
+   "details": [
+    {
+     "k": "paper-record parts",
+     "v": "60 of 60 read, 471,982 papers kept"
+    },
+    {
+     "k": "abstract parts",
+     "v": "30 of 30 read, 41,755 papers kept"
+    },
+    {
+     "k": "full-text parts",
+     "v": "330 of 330 read, 11,870 papers kept"
+    },
+    {
+     "k": "side-store lines",
+     "v": "283,557"
+    }
+   ],
+   "notes": [],
+   "spark": "s2_parts",
+   "estimate": {
+    "id": "s2",
+    "what": "Semantic Scholar read finishes",
+    "from": "2026-11-13",
+    "to": "2026-11-14",
+    "assumes": "5 of the 330 full-text parts were left at 16:15 MST on 11-13 (35-70 s a part when the API is not pausing the read), then the pairing step writes the side store."
+   },
+   "now": {
+    "at": "2026-11-14T00:31:43Z",
+    "step": "Finished: all 420 dataset parts read and paired; 249,098 papers matched",
+    "pass": "finished",
+    "bars": [
+     {
+      "id": "papers",
+      "label": "paper-record parts read",
+      "done": 60,
+      "total": 60,
+      "unit": "parts",
+      "pct": 100.0
+     },
+     {
+      "id": "abstracts",
+      "label": "abstract parts read",
+      "done": 30,
+      "total": 30,
+      "unit": "parts",
+      "pct": 100.0
+     },
+     {
+      "id": "s2orc_v2",
+      "label": "full-text parts read",
+      "done": 330,
+      "total": 330,
+      "unit": "parts",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "paper records kept",
+      "v": 471982
+     },
+     {
+      "k": "abstracts kept",
+      "v": 41755
+     },
+     {
+      "k": "full texts kept",
+      "v": 11870
+     },
+     {
+      "k": "papers matched (pairing)",
+      "v": 249098
+     },
+     {
+      "k": "side-store lines",
+      "v": 283557
+     }
+    ],
+    "kept": {
+     "paper_records": 471982,
+     "abstracts": 41755,
+     "full_texts": 11870
+    },
+    "pair": {
+     "match": 249098,
+     "no": 157309,
+     "review": 34450,
+     "with_abstract": 14900,
+     "excerpt": 324,
+     "first_pages_full_text": 4170,
+     "first_pages": 294,
+     "pdf_link": 12094,
+     "texts_written": 9,
+     "at": "2026-11-14T00:49:43Z"
+    },
+    "waiting_until": null
+   },
+   "found": {
+    "paper_records": 471982,
+    "with_abstract": 41755,
+    "with_full_text": 11870,
+    "unit": "papers kept"
+   }
+  },
+  {
+   "id": "coding_s1",
+   "label": "Silver S1 coding",
+   "phase": "p2",
+   "what": "One coder per paper; a unit is one coder agent reading one batch of 37-38 papers. Claude coding workflows, one per usage window.",
+   "must_keep_running": false,
+   "must_continue": true,
+   "expected": "running",
+   "kept_alive_by": "a coding workflow launched at the start of each usage window (coding-run-v022, run silver_s1)",
+   "check": "python3 classifier/annotation/runs/coding_plan.py silver_s1",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-30T02:51:49Z",
+   "rate": {
+    "unit": "units an hour",
+    "last10": null,
+    "last60": 0.0
+   },
+   "rates": [
+    {
+     "label": "units (last 60 min)",
+     "value": 0
+    },
+    {
+     "label": "units (last 24 h)",
+     "value": 0
+    }
+   ],
+   "progress": {
+    "done": 317,
+    "total": 317,
+    "unit": "coding units",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "all 2 stage(s) final",
+   "details": [],
+   "notes": [],
+   "spark": "s1",
+   "estimate": {
+    "id": "s1",
+    "what": "Silver S1 coded",
+    "from": "2026-11-17",
+    "to": "2026-11-21",
+    "assumes": "About 7 five-hour usage windows (5.6 for the 10,000 papers, 1.1 for the doubled 2,000), one or two dedicated windows a day."
+   },
+   "now": {
+    "at": "2026-11-30T02:51:49Z",
+    "step": "complete: all 2 stage(s) final",
+    "bars": [
+     {
+      "id": "units",
+      "label": "coding units final",
+      "done": 317,
+      "total": 317,
+      "unit": "units",
+      "pct": 100.0
+     },
+     {
+      "id": "stage_s1",
+      "label": "stage s1",
+      "done": 264,
+      "total": 264,
+      "unit": "units",
+      "pct": 100.0
+     },
+     {
+      "id": "stage_s1_double",
+      "label": "stage s1_double",
+      "done": 53,
+      "total": 53,
+      "unit": "units",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "units in flight now",
+      "v": 0
+     },
+     {
+      "k": "units finished (last 60 min)",
+      "v": 0
+     },
+     {
+      "k": "units finished (last 24 h)",
+      "v": 0
+     }
+    ],
+    "in_flight": [],
+    "finished_last_hour": 0,
+    "recent_units": [
+     {
+      "unit": "b317:c1",
+      "batch": "b317",
+      "coder": "c1",
+      "at": "2026-11-30T02:51:34Z",
+      "items": 39
+     },
+     {
+      "unit": "b316:c1",
+      "batch": "b316",
+      "coder": "c1",
+      "at": "2026-11-30T02:37:46Z",
+      "items": 39
+     },
+     {
+      "unit": "b315:c1",
+      "batch": "b315",
+      "coder": "c1",
+      "at": "2026-11-29T21:54:26Z",
+      "items": 39
+     },
+     {
+      "unit": "b314:c1",
+      "batch": "b314",
+      "coder": "c1",
+      "at": "2026-11-29T21:40:38Z",
+      "items": 39
+     },
+     {
+      "unit": "b313:c1",
+      "batch": "b313",
+      "coder": "c1",
+      "at": "2026-11-29T21:31:33Z",
+      "items": 39
+     },
+     {
+      "unit": "b312:c1",
+      "batch": "b312",
+      "coder": "c1",
+      "at": "2026-11-29T17:04:36Z",
+      "items": 39
+     },
+     {
+      "unit": "b311:c1",
+      "batch": "b311",
+      "coder": "c1",
+      "at": "2026-11-29T16:55:45Z",
+      "items": 39
+     },
+     {
+      "unit": "b310:c1",
+      "batch": "b310",
+      "coder": "c1",
+      "at": "2026-11-29T16:40:39Z",
+      "items": 39
+     },
+     {
+      "unit": "b309:c1",
+      "batch": "b309",
+      "coder": "c1",
+      "at": "2026-11-29T16:29:35Z",
+      "items": 39
+     },
+     {
+      "unit": "b308:c1",
+      "batch": "b308",
+      "coder": "c1",
+      "at": "2026-11-29T11:51:10Z",
+      "items": 39
+     }
+    ],
+    "plan_at": "2026-12-12T06:31:28Z"
+   },
+   "run": "silver_s1",
+   "stages": [
+    {
+     "stage": "s1",
+     "batches": 264,
+     "n_coders": 1,
+     "adjudicated": false,
+     "done": 264,
+     "total": 264,
+     "pct": 100.0
+    },
+    {
+     "stage": "s1_double",
+     "batches": 53,
+     "n_coders": 1,
+     "adjudicated": false,
+     "done": 53,
+     "total": 53,
+     "pct": 100.0
+    }
+   ]
+  },
+  {
+   "id": "preview",
+   "label": "Private test page (preview model)",
+   "phase": "p3",
+   "what": "Paste an abstract or upload a PDF, see ranked tags, mark right or wrong. Reached privately over Tailscale from the owner's devices.",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "optional",
+   "kept_alive_by": "the always-on supervisor (launchd and the lawrank commands)",
+   "check": "lawrank status preview",
+   "stop": "",
+   "state": "serving",
+   "health": "ok",
+   "running": true,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-30T07:49:58Z",
+   "rate": null,
+   "rates": [],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "the test page answers on localhost:8765 on the owner's Mac",
+   "details": [
+    {
+     "k": "on DEV (cross-fitted)",
+     "v": "lenient rank-1 92.0% of 950 papers"
+    }
+   ],
+   "notes": [],
+   "spark": null,
+   "estimate": null,
+   "now": {
+    "at": "2026-11-30T07:49:58Z",
+    "step": "The test page answers on localhost:8765 on the owner's Mac",
+    "bars": [],
+    "facts": [
+     {
+      "k": "Rank-1 tag is one of the reference tags (lenient rank-1)",
+      "v": 92.0,
+      "unit": "%"
+     },
+     {
+      "k": "Rank-1 tag is the reference rank 1 (strict rank-1)",
+      "v": 77.9,
+      "unit": "%"
+     },
+     {
+      "k": "Reference rank 1 among the top 3 tags",
+      "v": 94.6,
+      "unit": "%"
+     },
+     {
+      "k": "Rank-1 subject group right",
+      "v": 84.0,
+      "unit": "%"
+     },
+     {
+      "k": "F1 per paper (mean)",
+      "v": 77.4,
+      "unit": "%"
+     },
+     {
+      "k": "F1 per subject (macro mean)",
+      "v": 73.0,
+      "unit": "%"
+     },
+     {
+      "k": "papers in the DEV-main sample",
+      "v": 950
+     }
+    ],
+    "serving": true,
+    "port": 8765,
+    "port_checked_at": "2026-12-12T11:22:44Z",
+    "metrics_at": "2026-11-15T00:24:02Z",
+    "model_card_at": "2026-11-15T05:35:12Z",
+    "page_code": true
+   }
+  },
+  {
+   "id": "model_curve",
+   "label": "Learning curve on silver labels",
+   "phase": "p3",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "waiting",
+   "health": "info",
+   "running": true,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-12-12T10:55:53Z",
+   "rate": {
+    "unit": "final silver items a minute",
+    "last10": 0.0,
+    "last60": null
+   },
+   "rates": [],
+   "progress": {
+    "done": 7959,
+    "total": 8000,
+    "unit": "final silver items",
+    "pct": 99.49
+   },
+   "queue": null,
+   "eta": null,
+   "line": "7,959 silver items: J_silver E1 78.3 [76.7, 79.7], L1 71.9 [70.1, 73.5]; preview 75.9 [74.1, 77.3]",
+   "details": [],
+   "notes": [
+    "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded"
+   ],
+   "spark": "b_model_curve",
+   "estimate": null,
+   "now": {
+    "at": "2026-12-12T10:55:53Z",
+    "step": "7,959 silver items: J_silver E1 78.3 [76.7, 79.7], L1 71.9 [70.1, 73.5]; preview 75.9 [74.1, 77.3]",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "final silver items",
+      "done": 7959,
+      "total": 8000,
+      "unit": "final silver items",
+      "pct": 99.49
+     }
+    ],
+    "facts": [
+     {
+      "k": "final silver items done",
+      "v": 7959
+     },
+     {
+      "k": "total",
+      "v": 8000
+     },
+     {
+      "k": "final silver items a minute",
+      "v": 0.0
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 1911,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "model_curve",
+     "of": null,
+     "label": "Learning curve on silver labels",
+     "phase": "p3",
+     "state": "waiting",
+     "health": "info",
+     "step": "7,959 silver items: J_silver E1 78.3 [76.7, 79.7], L1 71.9 [70.1, 73.5]; preview 75.9 [74.1, 77.3]",
+     "done": 7959,
+     "total": 8000,
+     "pct": 99.49,
+     "unit": "final silver items",
+     "note": "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded",
+     "at": "2026-12-12T10:55:53Z",
+     "age_s": 1911,
+     "started_at": "2026-11-16T11:31:34Z",
+     "seq": 686,
+     "every_s": 3900,
+     "alive": true,
+     "rate_per_min": 0.0,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-12-12T10:55:53Z"
+  },
+  {
+   "id": "openlane",
+   "label": "Open-site PDF lane",
+   "phase": "p1",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "stopped",
+   "health": "warn",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-28T15:38:37Z",
+   "rate": null,
+   "rates": [],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "STOPPED: a second site blocked within an hour (a person must look)",
+   "details": [],
+   "notes": [],
+   "spark": null,
+   "estimate": null,
+   "now": {
+    "at": "2026-11-28T15:38:37Z",
+    "step": "STOPPED: a second site blocked within an hour (a person must look)",
+    "bars": [],
+    "facts": [
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 1194547,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "openlane",
+     "of": null,
+     "label": "Open-site PDF lane",
+     "phase": "p1",
+     "state": "stopped",
+     "health": "warn",
+     "step": "STOPPED: a second site blocked within an hour (a person must look)",
+     "done": null,
+     "total": null,
+     "pct": null,
+     "unit": "",
+     "note": "",
+     "at": "2026-11-28T15:38:37Z",
+     "age_s": 1194547,
+     "started_at": "2026-11-28T15:28:47Z",
+     "seq": 9,
+     "every_s": 60,
+     "alive": false,
+     "rate_per_min": null,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-28T15:38:37Z"
+  },
+  {
+   "id": "ejclane",
+   "label": "Early Journal Content lane",
+   "phase": "p1",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-25T21:12:48Z",
+   "rate": {
+    "unit": "targets a minute",
+    "last10": 0.19,
+    "last60": null
+   },
+   "rates": [],
+   "progress": {
+    "done": 2673,
+    "total": 2673,
+    "unit": "targets",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "finished: every one of the 2,673 targets settled",
+   "details": [],
+   "notes": [],
+   "spark": "b_ejclane",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-25T21:12:48Z",
+    "step": "finished: every one of the 2,673 targets settled",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "targets",
+      "done": 2673,
+      "total": 2673,
+      "unit": "targets",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "targets done",
+      "v": 2673
+     },
+     {
+      "k": "total",
+      "v": 2673
+     },
+     {
+      "k": "targets a minute",
+      "v": 0.19
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 1433696,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "ejclane",
+     "of": null,
+     "label": "Early Journal Content lane",
+     "phase": "p1",
+     "state": "finished",
+     "health": "ok",
+     "step": "finished: every one of the 2,673 targets settled",
+     "done": 2673,
+     "total": 2673,
+     "pct": 100.0,
+     "unit": "targets",
+     "note": "",
+     "at": "2026-11-25T21:12:48Z",
+     "age_s": 1433696,
+     "started_at": "2026-11-25T21:12:36Z",
+     "seq": 2020,
+     "every_s": 60,
+     "alive": false,
+     "rate_per_min": 0.19,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-25T21:12:48Z"
+  },
+  {
+   "id": "cclane",
+   "label": "Common Crawl lane",
+   "phase": "p1",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-23T22:21:36Z",
+   "rate": null,
+   "rates": [],
+   "progress": {
+    "done": 57713,
+    "total": 57713,
+    "unit": "papers",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "finished: every one of the 57,713 targets settled",
+   "details": [],
+   "notes": [],
+   "spark": "b_cclane",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-23T22:21:36Z",
+    "step": "finished: every one of the 57,713 targets settled",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "papers",
+      "done": 57713,
+      "total": 57713,
+      "unit": "papers",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "papers done",
+      "v": 57713
+     },
+     {
+      "k": "total",
+      "v": 57713
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 1602368,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "cclane",
+     "of": null,
+     "label": "Common Crawl lane",
+     "phase": "p1",
+     "state": "finished",
+     "health": "ok",
+     "step": "finished: every one of the 57,713 targets settled",
+     "done": 57713,
+     "total": 57713,
+     "pct": 100.0,
+     "unit": "papers",
+     "note": "",
+     "at": "2026-11-23T22:21:36Z",
+     "age_s": 1602368,
+     "started_at": "2026-11-23T08:28:11Z",
+     "seq": 5662,
+     "every_s": 60,
+     "alive": false,
+     "rate_per_min": null,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-23T22:21:36Z"
+  },
+  {
+   "id": "ulmfit_lm",
+   "label": "ULMFiT language model pretraining",
+   "phase": "",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-20T04:23:59Z",
+   "rate": null,
+   "rates": [],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "finished: forward and backward language models written",
+   "details": [],
+   "notes": [
+    "init_from of configs/ulmfit/o7_ulmfit.json"
+   ],
+   "spark": null,
+   "estimate": null,
+   "now": {
+    "at": "2026-11-20T04:23:59Z",
+    "step": "finished: forward and backward language models written",
+    "bars": [],
+    "facts": [
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 1926225,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "ulmfit_lm",
+     "of": null,
+     "label": "ULMFiT language model pretraining",
+     "phase": null,
+     "state": "finished",
+     "health": "ok",
+     "step": "finished: forward and backward language models written",
+     "done": null,
+     "total": null,
+     "pct": null,
+     "unit": "",
+     "note": "init_from of configs/ulmfit/o7_ulmfit.json",
+     "at": "2026-11-20T04:23:59Z",
+     "age_s": 1926225,
+     "started_at": "2026-11-20T04:23:59Z",
+     "seq": null,
+     "every_s": 60,
+     "alive": false,
+     "rate_per_min": null,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-20T04:23:59Z"
+  },
+  {
+   "id": "quality_v1",
+   "label": "Data-quality audit of corpus_v1",
+   "phase": "p3",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-17T08:43:10Z",
+   "rate": {
+    "unit": "parts a minute",
+    "last10": 0.05,
+    "last60": null
+   },
+   "rates": [],
+   "progress": {
+    "done": 3,
+    "total": 3,
+    "unit": "parts",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "exclusions applied (owner approved 2026-11-17): 1,629 training rows barred from classifier training and future pretraining pools: junk 1,223, copies of held-out papers 289, duplicate extras 128",
+   "details": [],
+   "notes": [
+    "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged"
+   ],
+   "spark": "b_quality_v1",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-17T08:43:10Z",
+    "step": "exclusions applied (owner approved 2026-11-17): 1,629 training rows barred from classifier training and future pretraining pools: junk 1,223, copies of held-out papers 289, duplicate extras 128",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "parts",
+      "done": 3,
+      "total": 3,
+      "unit": "parts",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "parts done",
+      "v": 3
+     },
+     {
+      "k": "total",
+      "v": 3
+     },
+     {
+      "k": "parts a minute",
+      "v": 0.05
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 2169874,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "quality_v1",
+     "of": null,
+     "label": "Data-quality audit of corpus_v1",
+     "phase": "p3",
+     "state": "finished",
+     "health": "ok",
+     "step": "exclusions applied (owner approved 2026-11-17): 1,629 training rows barred from classifier training and future pretraining pools: junk 1,223, copies of held-out papers 289, duplicate extras 128",
+     "done": 3,
+     "total": 3,
+     "pct": 100.0,
+     "unit": "parts",
+     "note": "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged",
+     "at": "2026-11-17T08:43:10Z",
+     "age_s": 2169874,
+     "started_at": "2026-11-16T11:19:24Z",
+     "seq": 145,
+     "every_s": null,
+     "alive": null,
+     "rate_per_min": 0.05,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-17T08:43:10Z"
+  },
+  {
+   "id": "verify_pool_v2",
+   "label": "Hostile check of the pretraining pool v2",
+   "phase": "",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-17T08:40:44Z",
+   "rate": null,
+   "rates": [],
+   "progress": {
+    "done": 5,
+    "total": 5,
+    "unit": "checks",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "verification finished: verdict sound (pool v2 clean, run on pool v2)",
+   "details": [],
+   "notes": [
+    "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only"
+   ],
+   "spark": "b_verify_pool_v2",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-17T08:40:44Z",
+    "step": "verification finished: verdict sound (pool v2 clean, run on pool v2)",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "checks",
+      "done": 5,
+      "total": 5,
+      "unit": "checks",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "checks done",
+      "v": 5
+     },
+     {
+      "k": "total",
+      "v": 5
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 2170020,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "verify_pool_v2",
+     "of": null,
+     "label": "Hostile check of the pretraining pool v2",
+     "phase": null,
+     "state": "finished",
+     "health": "ok",
+     "step": "verification finished: verdict sound (pool v2 clean, run on pool v2)",
+     "done": 5,
+     "total": 5,
+     "pct": 100.0,
+     "unit": "checks",
+     "note": "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only",
+     "at": "2026-11-17T08:40:44Z",
+     "age_s": 2170020,
+     "started_at": "2026-11-17T02:55:00Z",
+     "seq": null,
+     "every_s": 1800,
+     "alive": null,
+     "rate_per_min": null,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-17T08:40:44Z"
+  },
+  {
+   "id": "review_pretrain",
+   "label": "Leakage review of the language-model pretraining",
+   "phase": "",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-16T17:06:39Z",
+   "rate": {
+    "unit": "checks a minute",
+    "last10": 0.11,
+    "last60": null
+   },
+   "rates": [],
+   "progress": {
+    "done": 5,
+    "total": 5,
+    "unit": "checks",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "review finished: verdict GO (no stop condition fired)",
+   "details": [],
+   "notes": [
+    "attempt 3 (own code); 5 of 5 checks; counts only"
+   ],
+   "spark": "b_review_pretrain",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-16T17:06:39Z",
+    "step": "review finished: verdict GO (no stop condition fired)",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "checks",
+      "done": 5,
+      "total": 5,
+      "unit": "checks",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "checks done",
+      "v": 5
+     },
+     {
+      "k": "total",
+      "v": 5
+     },
+     {
+      "k": "checks a minute",
+      "v": 0.11
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 2226065,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "review_pretrain",
+     "of": null,
+     "label": "Leakage review of the language-model pretraining",
+     "phase": null,
+     "state": "finished",
+     "health": "ok",
+     "step": "review finished: verdict GO (no stop condition fired)",
+     "done": 5,
+     "total": 5,
+     "pct": 100.0,
+     "unit": "checks",
+     "note": "attempt 3 (own code); 5 of 5 checks; counts only",
+     "at": "2026-11-16T17:06:39Z",
+     "age_s": 2226065,
+     "started_at": "2026-11-16T11:33:07Z",
+     "seq": null,
+     "every_s": 1800,
+     "alive": null,
+     "rate_per_min": 0.11,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-16T17:06:39Z"
+  },
+  {
+   "id": "weak_v1",
+   "label": "Weak labels from repository tags",
+   "phase": "p3",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-16T16:37:44Z",
+   "rate": {
+    "unit": "TRAIN rows whose weak labels may train a minute",
+    "last10": 1450.34,
+    "last60": null
+   },
+   "rates": [],
+   "progress": {
+    "done": 27168,
+    "total": 52827,
+    "unit": "TRAIN rows whose weak labels may train",
+    "pct": 51.43
+   },
+   "queue": null,
+   "eta": {
+    "seconds": 1061,
+    "at": "2026-12-12T11:45:26Z",
+    "basis": "its pace between its last two heartbeats"
+   },
+   "line": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
+   "details": [],
+   "notes": [
+    "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT"
+   ],
+   "spark": "b_weak_v1",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-16T16:37:44Z",
+    "step": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "TRAIN rows whose weak labels may train",
+      "done": 27168,
+      "total": 52827,
+      "unit": "TRAIN rows whose weak labels may train",
+      "pct": 51.43
+     }
+    ],
+    "facts": [
+     {
+      "k": "TRAIN rows whose weak labels may train done",
+      "v": 27168
+     },
+     {
+      "k": "total",
+      "v": 52827
+     },
+     {
+      "k": "TRAIN rows whose weak labels may train a minute",
+      "v": 1450.34
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 2227800,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "weak_v1",
+     "of": null,
+     "label": "Weak labels from repository tags",
+     "phase": "p3",
+     "state": "finished",
+     "health": "ok",
+     "step": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
+     "done": 27168,
+     "total": 52827,
+     "pct": 51.43,
+     "unit": "TRAIN rows whose weak labels may train",
+     "note": "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT",
+     "at": "2026-11-16T16:37:44Z",
+     "age_s": 2227800,
+     "started_at": "2026-11-16T16:19:02Z",
+     "seq": 9,
+     "every_s": null,
+     "alive": null,
+     "rate_per_min": 1450.34,
+     "eta": {
+      "seconds": 1061,
+      "at": "2026-12-12T11:45:26Z",
+      "basis": "its pace between its last two heartbeats"
+     }
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-16T16:37:44Z"
+  },
+  {
+   "id": "embed_v1",
+   "label": "corpus_v1 encodings (GPU + CPU)",
+   "phase": "p3",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": true,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-15T17:07:09Z",
+   "rate": {
+    "unit": "rows a minute",
+    "last10": 1024.0,
+    "last60": null
+   },
+   "rates": [],
+   "progress": {
+    "done": 322612,
+    "total": 322612,
+    "unit": "rows",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "finished: corpus_v1 encodings written",
+   "details": [],
+   "notes": [
+    "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0"
+   ],
+   "spark": "b_embed_v1",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-15T17:07:09Z",
+    "step": "finished: corpus_v1 encodings written",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "rows",
+      "done": 322612,
+      "total": 322612,
+      "unit": "rows",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "rows done",
+      "v": 322612
+     },
+     {
+      "k": "total",
+      "v": 322612
+     },
+     {
+      "k": "rows a minute",
+      "v": 1024.0
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 2312435,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "embed_v1",
+     "of": null,
+     "label": "corpus_v1 encodings (GPU + CPU)",
+     "phase": "p3",
+     "state": "finished",
+     "health": "ok",
+     "step": "finished: corpus_v1 encodings written",
+     "done": 322612,
+     "total": 322612,
+     "pct": 100.0,
+     "unit": "rows",
+     "note": "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0",
+     "at": "2026-11-15T17:07:09Z",
+     "age_s": 2312435,
+     "started_at": "2026-11-15T10:53:06Z",
+     "seq": 377,
+     "every_s": 60,
+     "alive": true,
+     "rate_per_min": 1024.0,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-15T17:07:09Z"
+  },
+  {
+   "id": "corpus_v1",
+   "label": "corpus_v1",
+   "phase": "",
+   "what": "",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "",
+   "kept_alive_by": "",
+   "check": "",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-15T11:47:36Z",
+   "rate": null,
+   "rates": [],
+   "progress": {
+    "done": 3,
+    "total": 3,
+    "unit": "steps",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "publish",
+   "details": [],
+   "notes": [
+    "corpus_v1 and split_v1_ext written"
+   ],
+   "spark": "b_corpus_v1",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-15T11:47:36Z",
+    "step": "publish",
+    "bars": [
+     {
+      "id": "progress",
+      "label": "steps",
+      "done": 3,
+      "total": 3,
+      "unit": "steps",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "steps done",
+      "v": 3
+     },
+     {
+      "k": "total",
+      "v": 3
+     },
+     {
+      "k": "seconds since the last heartbeat",
+      "v": 2331608,
+      "unit": "s"
+     }
+    ],
+    "beat": {
+     "id": "corpus_v1",
+     "of": null,
+     "label": "corpus_v1",
+     "phase": null,
+     "state": "finished",
+     "health": "ok",
+     "step": "publish",
+     "done": 3,
+     "total": 3,
+     "pct": 100.0,
+     "unit": "steps",
+     "note": "corpus_v1 and split_v1_ext written",
+     "at": "2026-11-15T11:47:36Z",
+     "age_s": 2331608,
+     "started_at": null,
+     "seq": null,
+     "every_s": null,
+     "alive": null,
+     "rate_per_min": null,
+     "eta": null
+    }
+   },
+   "source": "heartbeat",
+   "line_at": "2026-11-15T11:47:36Z"
+  },
+  {
+   "id": "updater",
+   "label": "This page's updater",
+   "phase": "",
+   "what": "Collects these numbers every minute, scans them and publishes them: the live data every minute, the page every 10 minutes (the dense mission-control page since 2026-11-15).",
+   "must_keep_running": true,
+   "must_continue": false,
+   "expected": "running",
+   "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start updater)",
+   "check": "lawrank status updater",
+   "stop": "lawrank stop updater",
+   "state": "running",
+   "health": "ok",
+   "running": true,
+   "watcher_running": true,
+   "uptime_s": null,
+   "last_activity": "2026-12-12T11:26:46Z",
+   "rate": null,
+   "rates": [],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "collected, scanned, committed and pushed",
+   "details": [
+    {
+     "k": "last push of the page (main)",
+     "v": "2026-12-12T11:22:56Z (ok)"
+    },
+    {
+     "k": "last push of the live data",
+     "v": "2026-12-12T11:26:49Z (ok)"
+    },
+    {
+     "k": "last scan",
+     "v": "ok"
+    },
+    {
+     "k": "cycles",
+     "v": "35,099"
+    }
+   ],
+   "notes": [],
+   "spark": null,
+   "estimate": null,
+   "now": {
+    "at": "2026-12-12T11:26:46Z",
+    "step": "Cycle 35,099; live data pushed 55 s ago (ok); the page (main) pushed 4 min 48 s ago",
+    "bars": [],
+    "facts": [
+     {
+      "k": "cycles",
+      "v": 35099
+     },
+     {
+      "k": "seconds between cycles",
+      "v": 60,
+      "unit": "s"
+     },
+     {
+      "k": "live pushes so far",
+      "v": 32888
+     },
+     {
+      "k": "live pushes failed in a row",
+      "v": 0
+     },
+     {
+      "k": "seconds the last live push took",
+      "v": 3,
+      "unit": "s"
+     },
+     {
+      "k": "main pushes failed in a row",
+      "v": 0
+     }
+    ],
+    "live": {
+     "branch": "live",
+     "at": "2026-12-12T11:26:49Z",
+     "ok": true,
+     "failures": 0,
+     "pushes": 32888,
+     "secs": 3,
+     "scan": "ok"
+    },
+    "main": {
+     "at": "2026-12-12T11:22:56Z",
+     "ok": true,
+     "failures": 0,
+     "every_s": 600,
+     "next_at": "2026-12-12T11:32:56Z"
+    },
+    "notes_read_at": "2026-12-12T11:23:45Z",
+    "watchers": [
+     {
+      "name": "keep_updater.sh",
+      "running": true,
+      "state": "watching",
+      "next_at": null,
+      "detail": "",
+      "pids": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "coding_test",
+   "label": "TEST coding",
+   "phase": "p2",
+   "what": "3 coders and an adjudicator per batch of 24-25 papers (4 units a batch), then one-coder stages; sealed: only counts are shown.",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "paused",
+   "kept_alive_by": "",
+   "check": "python3 classifier/annotation/runs/coding_plan.py test_coding",
+   "stop": "",
+   "state": "paused",
+   "health": "info",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-12-08T03:09:02Z",
+   "rate": {
+    "unit": "units an hour",
+    "last10": null,
+    "last60": 0.0
+   },
+   "rates": [
+    {
+     "label": "units (last 60 min)",
+     "value": 0
+    },
+    {
+     "label": "units (last 24 h)",
+     "value": 0
+    }
+   ],
+   "progress": {
+    "done": 622,
+    "total": 861,
+    "unit": "coding units",
+    "pct": 72.24
+   },
+   "queue": null,
+   "eta": null,
+   "line": "stage retest: 0 of 24 units (6 batches, 3 coder(s) + adjudicator)",
+   "details": [],
+   "notes": [],
+   "spark": "te",
+   "estimate": {
+    "id": "test",
+    "what": "TEST coding finished",
+    "from": "2026-11-26",
+    "to": "2026-12-10",
+    "assumes": "About 14 more usage windows after S1 (102 of 861 TEST units were done on 11-13)."
+   },
+   "now": {
+    "at": "2026-12-08T03:09:02Z",
+    "step": "stage retest: 0 of 24 units final; paused (no unit in flight)",
+    "bars": [
+     {
+      "id": "units",
+      "label": "coding units final",
+      "done": 622,
+      "total": 861,
+      "unit": "units",
+      "pct": 72.24
+     },
+     {
+      "id": "stage_test",
+      "label": "stage test",
+      "done": 476,
+      "total": 476,
+      "unit": "units",
+      "pct": 100.0
+     },
+     {
+      "id": "stage_retest",
+      "label": "stage retest",
+      "done": 0,
+      "total": 24,
+      "unit": "units",
+      "pct": 0.0
+     },
+     {
+      "id": "stage_test_only",
+      "label": "stage test_only",
+      "done": 146,
+      "total": 328,
+      "unit": "units",
+      "pct": 44.51
+     },
+     {
+      "id": "stage_test_only_double",
+      "label": "stage test_only_double",
+      "done": 0,
+      "total": 33,
+      "unit": "units",
+      "pct": 0.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "units in flight now",
+      "v": 0
+     },
+     {
+      "k": "units finished (last 60 min)",
+      "v": 0
+     },
+     {
+      "k": "units finished (last 24 h)",
+      "v": 0
+     }
+    ],
+    "in_flight": [],
+    "finished_last_hour": 0,
+    "recent_units": [
+     {
+      "unit": "b262:c1",
+      "batch": "b262",
+      "coder": "c1",
+      "at": "2026-12-08T03:04:18Z",
+      "items": 40
+     },
+     {
+      "unit": "b259:c1",
+      "batch": "b259",
+      "coder": "c1",
+      "at": "2026-12-08T03:03:12Z",
+      "items": 40
+     },
+     {
+      "unit": "b258:c1",
+      "batch": "b258",
+      "coder": "c1",
+      "at": "2026-12-08T03:00:25Z",
+      "items": 40
+     },
+     {
+      "unit": "b254:c1",
+      "batch": "b254",
+      "coder": "c1",
+      "at": "2026-12-08T02:57:44Z",
+      "items": 40
+     },
+     {
+      "unit": "b257:c1",
+      "batch": "b257",
+      "coder": "c1",
+      "at": "2026-12-08T02:57:32Z",
+      "items": 40
+     },
+     {
+      "unit": "b256:c1",
+      "batch": "b256",
+      "coder": "c1",
+      "at": "2026-12-08T02:57:09Z",
+      "items": 40
+     },
+     {
+      "unit": "b255:c1",
+      "batch": "b255",
+      "coder": "c1",
+      "at": "2026-12-08T02:53:01Z",
+      "items": 40
+     },
+     {
+      "unit": "b252:c1",
+      "batch": "b252",
+      "coder": "c1",
+      "at": "2026-12-08T02:49:59Z",
+      "items": 40
+     },
+     {
+      "unit": "b250:c1",
+      "batch": "b250",
+      "coder": "c1",
+      "at": "2026-12-08T02:49:58Z",
+      "items": 40
+     },
+     {
+      "unit": "b253:c1",
+      "batch": "b253",
+      "coder": "c1",
+      "at": "2026-12-08T02:48:06Z",
+      "items": 40
+     }
+    ],
+    "plan_at": "2026-12-12T09:32:36Z"
+   },
+   "run": "test_coding",
+   "stages": [
+    {
+     "stage": "test",
+     "batches": 119,
+     "n_coders": 3,
+     "adjudicated": true,
+     "done": 476,
+     "total": 476,
+     "pct": 100.0
+    },
+    {
+     "stage": "retest",
+     "batches": 6,
+     "n_coders": 3,
+     "adjudicated": true,
+     "done": 0,
+     "total": 24,
+     "pct": 0.0
+    },
+    {
+     "stage": "test_only",
+     "batches": 328,
+     "n_coders": 1,
+     "adjudicated": false,
+     "done": 146,
+     "total": 328,
+     "pct": 44.51
+    },
+    {
+     "stage": "test_only_double",
+     "batches": 33,
+     "n_coders": 1,
+     "adjudicated": false,
+     "done": 0,
+     "total": 33,
+     "pct": 0.0,
+     "ready": false,
+     "wait": "195 of 328 batches of test_only not final (first b248)"
+    }
+   ]
+  },
+  {
+   "id": "openalex",
+   "label": "OpenAlex snapshot",
+   "phase": "p1",
+   "what": "The OpenAlex works snapshot, paired with the list.",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "finished",
+   "kept_alive_by": "",
+   "check": "lawRank-space/s18b-openalex/pair_runs.jsonl",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-10T22:39:09Z",
+   "rate": null,
+   "rates": [],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "384,929 records paired; 148,126 papers with an OpenAlex abstract, 168,361 with a text, 159,193 with a PDF link",
+   "details": [
+    {
+     "k": "side-store lines",
+     "v": "384,929 in 456 files"
+    }
+   ],
+   "notes": [],
+   "spark": null,
+   "estimate": null,
+   "now": {
+    "at": "2026-11-10T22:39:09Z",
+    "step": "Finished: 384,929 records paired; 148,126 papers with an OpenAlex abstract, 168,361 with a text, 159,193 with a PDF link",
+    "bars": [],
+    "facts": [
+     {
+      "k": "records paired",
+      "v": 384929
+     },
+     {
+      "k": "papers with an OpenAlex abstract",
+      "v": 148126
+     },
+     {
+      "k": "papers with a text",
+      "v": 168361
+     },
+     {
+      "k": "papers with a PDF link",
+      "v": 159193
+     },
+     {
+      "k": "side-store lines",
+      "v": 384929
+     }
+    ]
+   }
+  },
+  {
+   "id": "faculty",
+   "label": "Faculty repositories",
+   "phase": "p1",
+   "what": "Schools' faculty-scholarship repositories.",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "finished",
+   "kept_alive_by": "",
+   "check": "store_alt/faculty in the harvest's abstracts folder (finished; nothing runs)",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": false,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-09T13:49:57Z",
+   "rate": null,
+   "rates": [],
+   "progress": null,
+   "queue": null,
+   "eta": null,
+   "line": "126,669 side-store lines from 110 repositories",
+   "details": [
+    {
+     "k": "side-store lines",
+     "v": "126,669 in 110 files"
+    }
+   ],
+   "notes": [],
+   "spark": null,
+   "estimate": null,
+   "now": {
+    "at": "2026-11-09T13:49:57Z",
+    "step": "Finished: 126,669 side-store lines from 110 repositories",
+    "bars": [],
+    "facts": [
+     {
+      "k": "side-store lines",
+      "v": 126669
+     },
+     {
+      "k": "repositories (files)",
+      "v": 110
+     }
+    ]
+   }
+  },
+  {
+   "id": "coding_dev",
+   "label": "DEV coding",
+   "phase": "p2",
+   "what": "3 coders and an adjudicator per batch of 25 papers (a unit is one agent on one batch: 4 units a batch).",
+   "must_keep_running": false,
+   "must_continue": false,
+   "expected": "finished",
+   "kept_alive_by": "",
+   "check": "python3 classifier/annotation/runs/coding_plan.py dev_coding",
+   "stop": "",
+   "state": "finished",
+   "health": "ok",
+   "running": null,
+   "watcher_running": null,
+   "uptime_s": null,
+   "last_activity": "2026-11-11T20:53:57Z",
+   "rate": {
+    "unit": "units an hour",
+    "last10": null,
+    "last60": 0.0
+   },
+   "rates": [
+    {
+     "label": "units (last 60 min)",
+     "value": 0
+    },
+    {
+     "label": "units (last 24 h)",
+     "value": 0
+    }
+   ],
+   "progress": {
+    "done": 252,
+    "total": 252,
+    "unit": "coding units",
+    "pct": 100.0
+   },
+   "queue": null,
+   "eta": null,
+   "line": "all 3 stage(s) final",
+   "details": [],
+   "notes": [],
+   "spark": "dv",
+   "estimate": null,
+   "now": {
+    "at": "2026-11-11T20:53:57Z",
+    "step": "complete: all 3 stage(s) final",
+    "bars": [
+     {
+      "id": "units",
+      "label": "coding units final",
+      "done": 252,
+      "total": 252,
+      "unit": "units",
+      "pct": 100.0
+     },
+     {
+      "id": "stage_g1",
+      "label": "stage g1",
+      "done": 16,
+      "total": 16,
+      "unit": "units",
+      "pct": 100.0
+     },
+     {
+      "id": "stage_dev",
+      "label": "stage dev",
+      "done": 224,
+      "total": 224,
+      "unit": "units",
+      "pct": 100.0
+     },
+     {
+      "id": "stage_design",
+      "label": "stage design",
+      "done": 12,
+      "total": 12,
+      "unit": "units",
+      "pct": 100.0
+     }
+    ],
+    "facts": [
+     {
+      "k": "units in flight now",
+      "v": 0
+     },
+     {
+      "k": "units finished (last 60 min)",
+      "v": 0
+     },
+     {
+      "k": "units finished (last 24 h)",
+      "v": 0
+     }
+    ],
+    "in_flight": [],
+    "finished_last_hour": 0,
+    "recent_units": [
+     {
+      "unit": "b056:adj",
+      "batch": "b056",
+      "coder": "adj",
+      "at": "2026-11-11T20:53:42Z",
+      "items": 10
+     },
+     {
+      "unit": "b056:c1",
+      "batch": "b056",
+      "coder": "c1",
+      "at": "2026-11-11T20:49:49Z",
+      "items": 25
+     },
+     {
+      "unit": "b055:adj",
+      "batch": "b055",
+      "coder": "adj",
+      "at": "2026-11-11T20:49:44Z",
+      "items": 4
+     },
+     {
+      "unit": "b055:c3",
+      "batch": "b055",
+      "coder": "c3",
+      "at": "2026-11-11T20:47:27Z",
+      "items": 25
+     },
+     {
+      "unit": "b055:c2",
+      "batch": "b055",
+      "coder": "c2",
+      "at": "2026-11-11T20:46:06Z",
+      "items": 25
+     },
+     {
+      "unit": "b054:adj",
+      "batch": "b054",
+      "coder": "adj",
+      "at": "2026-11-11T20:43:12Z",
+      "items": 8
+     },
+     {
+      "unit": "b063:adj",
+      "batch": "b063",
+      "coder": "adj",
+      "at": "2026-11-11T18:02:21Z",
+      "items": 4
+     },
+     {
+      "unit": "b063:c3",
+      "batch": "b063",
+      "coder": "c3",
+      "at": "2026-11-11T18:00:43Z",
+      "items": 26
+     },
+     {
+      "unit": "b062:adj",
+      "batch": "b062",
+      "coder": "adj",
+      "at": "2026-11-11T17:57:42Z",
+      "items": 7
+     },
+     {
+      "unit": "b063:c2",
+      "batch": "b063",
+      "coder": "c2",
+      "at": "2026-11-11T17:56:58Z",
+      "items": 26
+     }
+    ],
+    "plan_at": "2026-12-12T09:52:38Z"
+   },
+   "run": "dev_coding",
+   "stages": [
+    {
+     "stage": "g1",
+     "batches": 4,
+     "n_coders": 3,
+     "adjudicated": true,
+     "done": 16,
+     "total": 16,
+     "pct": 100.0
+    },
+    {
+     "stage": "dev",
+     "batches": 56,
+     "n_coders": 3,
+     "adjudicated": true,
+     "done": 224,
+     "total": 224,
+     "pct": 100.0
+    },
+    {
+     "stage": "design",
+     "batches": 3,
+     "n_coders": 3,
+     "adjudicated": true,
+     "done": 12,
+     "total": 12,
+     "pct": 100.0
+    }
+   ]
+  }
+ ],
+ "collection": {
+  "paper_list": {
+   "papers": 583596,
+   "journals": 457
+  },
+  "coverage": null,
+  "openalex": {
+   "at": "2026-11-10T22:39:09Z",
+   "paired": 384929,
+   "papers": 583596,
+   "with_abstract": 148126,
+   "with_text": 168361,
+   "with_pdf": 159193,
+   "with_any": 290132
+  },
+  "store": {
+   "lines": 450969,
+   "with_text": 195827,
+   "kinds": {
+    "unknown": 130133,
+    "first_pages": 49950,
+    "abstract_pdf": 8493,
+    "abstract": 6719,
+    "abstract_short": 519,
+    "intro_pdf": 13
+   },
+   "files": 487,
+   "newest": "2026-12-12T04:25:06Z",
+   "note": "record lines before de-duplication; a line has a text when its abstract field is not empty"
+  },
+  "side_stores": [
+   {
+    "source": "commoncrawl",
+    "lines": 29590,
+    "files": 300,
+    "newest": "2026-11-23T22:21:21Z"
+   },
+   {
+    "source": "core",
+    "lines": 103812,
+    "files": 430,
+    "newest": "2026-12-12T10:22:53Z"
+   },
+   {
+    "source": "faculty",
+    "lines": 126669,
+    "files": 110,
+    "newest": "2026-11-09T13:49:57Z"
+   },
+   {
+    "source": "jstor_ejc",
+    "lines": 2472,
+    "files": 10,
+    "newest": "2026-11-25T21:12:48Z"
+   },
+   {
+    "source": "leads",
+    "lines": 1313,
+    "files": 6,
+    "newest": "2026-12-01T18:07:15Z"
+   },
+   {
+    "source": "openalex",
+    "lines": 384929,
+    "files": 456,
+    "newest": "2026-11-10T16:54:28Z"
+   },
+   {
+    "source": "openlane",
+    "lines": 1,
+    "files": 1,
+    "newest": "2026-11-28T15:35:40Z"
+   },
+   {
+    "source": "s2",
+    "lines": 283557,
+    "files": 455,
+    "newest": "2026-11-14T00:49:40Z"
+   }
+  ],
+  "counted_at": "2026-12-12T10:44:43Z",
+  "count_seconds": 0.21
+ },
+ "labels": {
+  "taxonomy": {
+   "version": "0.2.2",
+   "leaves": 78,
+   "groups": 15,
+   "date": "2026-11-08"
+  },
+  "runs": [
+   "coding_dev",
+   "coding_s1",
+   "coding_test"
+  ]
+ },
+ "model": {
+  "architectures": [
+   {
+    "id": "clark",
+    "name": "CLARK",
+    "about": "label-aware hierarchical ranking head on a domain-pretrained encoder (our design)",
+    "built": true,
+    "trained_runs": 0,
+    "trained_on_real_labels": false
+   },
+   {
+    "id": "ulmfit",
+    "name": "ULMFiT AWD-LSTM",
+    "about": "the fast.ai recipe, language model pretrained from scratch on our corpus",
+    "built": true,
+    "trained_runs": 0,
+    "trained_on_real_labels": false
+   },
+   {
+    "id": "gan",
+    "name": "GAN-BERT-CLARK",
+    "about": "semi-supervised GAN-BERT-style variant ending in CLARK's list model",
+    "built": true,
+    "trained_runs": 0,
+    "trained_on_real_labels": false
+   },
+   {
+    "id": "graph",
+    "name": "CLARK-G",
+    "about": "CLARK with a label graph",
+    "built": true,
+    "trained_runs": 0,
+    "trained_on_real_labels": false
+   }
+  ],
+  "tests": {
+   "passed": 395,
+   "as_of": "2026-11-21T01:16:59Z",
+   "source": "classifier/ml/BUILD_LOG.md (the last recorded run of the suite)"
+  },
+  "contest": {
+   "runs": 1,
+   "checkpoints": 4,
+   "training_now": false,
+   "status": "1 run(s) logged"
+  },
+  "preview": {
+   "exists": true,
+   "metrics": [
+    {
+     "k": "Rank-1 tag is one of the reference tags (lenient rank-1)",
+     "v": 0.92
+    },
+    {
+     "k": "Rank-1 tag is the reference rank 1 (strict rank-1)",
+     "v": 0.7789
+    },
+    {
+     "k": "Reference rank 1 among the top 3 tags",
+     "v": 0.9463
+    },
+    {
+     "k": "Rank-1 subject group right",
+     "v": 0.84
+    },
+    {
+     "k": "F1 per paper (mean)",
+     "v": 0.7739
+    },
+    {
+     "k": "F1 per subject (macro mean)",
+     "v": 0.7297
+    }
+   ],
+   "metrics_at": "2026-11-15T00:24:02Z",
+   "model_card": true,
+   "port": 8765,
+   "numbers": {
+    "rows_tried": 188,
+    "n_papers": 950,
+    "subset": "DEV-main random sample",
+    "measures": [
+     {
+      "k": "Rank-1 tag is one of the reference tags (lenient rank-1)",
+      "v": 0.92,
+      "unit": "share",
+      "lo": 0.9021,
+      "hi": 0.9368
+     },
+     {
+      "k": "Rank-1 tag is the reference rank 1 (strict rank-1)",
+      "v": 0.7789,
+      "unit": "share",
+      "lo": 0.7537,
+      "hi": 0.8042
+     },
+     {
+      "k": "Reference rank 1 among the top 3 tags",
+      "v": 0.9463,
+      "unit": "share",
+      "lo": 0.9316,
+      "hi": 0.96
+     },
+     {
+      "k": "Rank-1 subject group right",
+      "v": 0.84,
+      "unit": "share",
+      "lo": 0.8168,
+      "hi": 0.8621
+     },
+     {
+      "k": "F1 per paper (mean)",
+      "v": 0.7739,
+      "unit": "share",
+      "lo": 0.7586,
+      "hi": 0.7885
+     },
+     {
+      "k": "F1 per subject (macro mean)",
+      "v": 0.7297,
+      "unit": "share",
+      "lo": 0.6977,
+      "hi": 0.7453
+     }
+    ],
+    "encoder": "qwen3-embedding-0.6b",
+    "trained_on_dev_labels": true,
+    "made": "2026-11-14T14:37:32Z",
+    "after_choice": {
+     "k": "Lenient rank-1 after choosing among all rows (honest estimate)",
+     "v": 0.9134,
+     "unit": "share",
+     "sd": 0.0116
+    }
+   },
+   "page_code": true,
+   "model_card_at": "2026-11-15T05:35:12Z"
+  }
+ },
+ "alerts": [
+  {
+   "severity": "warn",
+   "job": "machine",
+   "text": "12.1 GB of disk left.",
+   "since": null
+  }
+ ],
+ "events": [
+  {
+   "t": "2026-12-12T11:17:34Z",
+   "job": "core",
+   "kind": "milestone",
+   "text": "CORE lane: 10,000 papers looked up"
+  },
+  {
+   "t": "2026-12-12T05:16:23Z",
+   "job": "ulmfit_lm",
+   "kind": "stop",
+   "text": "ULMFiT language model pretraining stopped running"
+  },
+  {
+   "t": "2026-12-12T05:15:24Z",
+   "job": "ulmfit_lm",
+   "kind": "start",
+   "text": "ULMFiT language model pretraining started running"
+  },
+  {
+   "t": "2026-12-12T02:50:19Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  },
+  {
+   "t": "2026-12-12T02:49:42Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Harvest run started"
+  },
+  {
+   "t": "2026-12-12T02:48:20Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Journal harvest stopped running"
+  },
+  {
+   "t": "2026-12-12T02:47:34Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Harvest run ended (interrupted) after 209 requests"
+  },
+  {
+   "t": "2026-12-11T16:04:47Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started running"
+  },
+  {
+   "t": "2026-12-11T16:03:50Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-11T15:59:46Z",
+   "job": "embed_v1",
+   "kind": "start",
+   "text": "corpus_v1 encodings (GPU + CPU) started running"
+  },
+  {
+   "t": "2026-12-11T15:58:46Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane stopped running"
+  },
+  {
+   "t": "2026-12-11T15:58:11Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane paused: 0.4 GB free on the disk of lawRank-space/s18-core (the floor is 2.0 GB): the run ends for now; free some space and run again (the same comm…"
+  },
+  {
+   "t": "2026-12-11T02:50:15Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  },
+  {
+   "t": "2026-12-11T02:48:14Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Journal harvest stopped running"
+  },
+  {
+   "t": "2026-12-11T02:47:35Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Harvest run ended (interrupted) after 146 requests"
+  },
+  {
+   "t": "2026-12-10T23:25:07Z",
+   "job": "core",
+   "kind": "milestone",
+   "text": "CORE lane: 10,000 papers looked up"
+  },
+  {
+   "t": "2026-12-10T06:02:51Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  },
+  {
+   "t": "2026-12-10T06:02:51Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started running"
+  },
+  {
+   "t": "2026-12-10T06:02:51Z",
+   "job": "updater",
+   "kind": "start",
+   "text": "This page's updater started running"
+  },
+  {
+   "t": "2026-12-10T06:02:51Z",
+   "job": "model_curve",
+   "kind": "start",
+   "text": "Learning curve on silver labels started running"
+  },
+  {
+   "t": "2026-12-10T06:01:31Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Journal harvest stopped running"
+  },
+  {
+   "t": "2026-12-10T06:01:31Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane stopped running"
+  },
+  {
+   "t": "2026-12-10T06:01:31Z",
+   "job": "updater",
+   "kind": "stop",
+   "text": "This page's updater stopped running"
+  },
+  {
+   "t": "2026-12-10T06:01:31Z",
+   "job": "model_curve",
+   "kind": "stop",
+   "text": "Learning curve on silver labels stopped running"
+  },
+  {
+   "t": "2026-12-10T02:48:25Z",
+   "job": "model_curve",
+   "kind": "start",
+   "text": "Learning curve on silver labels started running"
+  },
+  {
+   "t": "2026-12-10T02:47:33Z",
+   "job": "updater",
+   "kind": "start",
+   "text": "The supervisor restarted the Open-sites PDF lane"
+  },
+  {
+   "t": "2026-12-10T02:47:26Z",
+   "job": "updater",
+   "kind": "start",
+   "text": "The supervisor restarted the learning-curve monitor (silver S1)"
+  },
+  {
+   "t": "2026-12-10T02:47:25Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started running"
+  },
+  {
+   "t": "2026-12-10T02:47:25Z",
+   "job": "model_curve",
+   "kind": "stop",
+   "text": "Learning curve on silver labels stopped running"
+  },
+  {
+   "t": "2026-12-10T02:47:23Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-10T02:47:23Z",
+   "job": "preview",
+   "kind": "start",
+   "text": "The supervisor restarted the preview test page (private over Tailscale)"
+  },
+  {
+   "t": "2026-12-10T02:47:20Z",
+   "job": "updater",
+   "kind": "start",
+   "text": "The supervisor restarted the Progress page updater"
+  },
+  {
+   "t": "2026-12-10T02:47:16Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "The supervisor restarted the Harvest re-planner"
+  },
+  {
+   "t": "2026-12-10T02:47:15Z",
+   "job": "core",
+   "kind": "start",
+   "text": "The supervisor restarted the CORE lane"
+  },
+  {
+   "t": "2026-12-10T02:47:12Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "The supervisor restarted the Journal harvest"
+  },
+  {
+   "t": "2026-12-10T02:45:20Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane stopped running"
+  },
+  {
+   "t": "2026-12-10T02:11:19Z",
+   "job": "openlane",
+   "kind": "stop",
+   "text": "Open-site PDF lane stopped running"
+  },
+  {
+   "t": "2026-12-10T00:11:12Z",
+   "job": "embed_v1",
+   "kind": "stop",
+   "text": "corpus_v1 encodings (GPU + CPU) stopped running"
+  },
+  {
+   "t": "2026-12-09T23:57:12Z",
+   "job": "embed_v1",
+   "kind": "start",
+   "text": "corpus_v1 encodings (GPU + CPU) started running"
+  },
+  {
+   "t": "2026-12-09T23:45:11Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  },
+  {
+   "t": "2026-12-09T23:43:11Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Journal harvest stopped running"
+  },
+  {
+   "t": "2026-12-09T23:43:07Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Harvest run ended (interrupted) after 1,742 requests"
+  },
+  {
+   "t": "2026-12-09T23:26:11Z",
+   "job": "openlane",
+   "kind": "start",
+   "text": "Open-site PDF lane started running"
+  },
+  {
+   "t": "2026-12-09T12:38:42Z",
+   "job": "core",
+   "kind": "milestone",
+   "text": "CORE lane: 10,000 papers looked up"
+  },
+  {
+   "t": "2026-12-08T23:45:10Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  },
+  {
+   "t": "2026-12-08T23:43:10Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Journal harvest stopped running"
+  },
+  {
+   "t": "2026-12-08T23:43:02Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Harvest run ended (interrupted) after 215 requests"
+  },
+  {
+   "t": "2026-12-08T20:25:55Z",
+   "job": "core",
+   "kind": "milestone",
+   "text": "CORE lane: 300,000 papers looked up"
+  },
+  {
+   "t": "2026-12-08T12:34:25Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started running"
+  },
+  {
+   "t": "2026-12-08T12:33:44Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-08T12:29:25Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane stopped running"
+  },
+  {
+   "t": "2026-12-08T12:28:34Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane paused: CORE answered a server error 8 times in a row; the run ends for now (the same command goes on)"
+  },
+  {
+   "t": "2026-12-08T03:04:18Z",
+   "job": "coding_test",
+   "kind": "progress",
+   "text": "TEST coding: 47 unit(s) finished on 2026-12-07"
+  },
+  {
+   "t": "2026-12-08T01:36:54Z",
+   "job": "ejclane",
+   "kind": "stop",
+   "text": "Early Journal Content lane stopped running"
+  },
+  {
+   "t": "2026-12-08T01:24:54Z",
+   "job": "ejclane",
+   "kind": "start",
+   "text": "Early Journal Content lane started running"
+  },
+  {
+   "t": "2026-12-07T23:45:50Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  },
+  {
+   "t": "2026-12-07T23:43:51Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Journal harvest stopped running"
+  },
+  {
+   "t": "2026-12-07T23:42:58Z",
+   "job": "harvest",
+   "kind": "stop",
+   "text": "Harvest run ended (interrupted) after 451 requests"
+  },
+  {
+   "t": "2026-12-07T04:22:12Z",
+   "job": "coding_test",
+   "kind": "progress",
+   "text": "TEST coding: 36 unit(s) finished on 2026-12-06"
+  },
+  {
+   "t": "2026-12-06T11:52:28Z",
+   "job": "harvest",
+   "kind": "start",
+   "text": "Journal harvest started running"
+  }
+ ],
+ "machine": {
+  "disk_free_gb": 12.1,
+  "memory_pct": 79.2,
+  "memory_source": "the harvest's own reading",
+  "swap_used_gb": 6.97,
+  "load_1m": 3.06
+ },
+ "links": [
+  {
+   "label": "This progress page",
+   "url": "https://nathanreitinger.github.io/lawrank-progress/"
+  },
+  {
+   "label": "Progress page source",
+   "url": "https://github.com/nathanReitinger/lawrank-progress"
+  },
+  {
+   "label": "Law school rankings site",
+   "url": "https://nathanreitinger.github.io/lawRankings/"
+  },
+  {
+   "label": "Rankings site source",
+   "url": "https://github.com/nathanReitinger/lawRankings"
+  },
+  {
+   "label": "Hugging Face profile (models start private)",
+   "url": "https://huggingface.co/nathanReitinger"
+  },
+  {
+   "label": "Private test page (preview model)",
+   "local": "Tailscale only: the address is in RUNBOOK.md on the Mac",
+   "how": "Opens only on the owner's devices. On the Mac itself: localhost:8765. The supervisor keeps it running (lawrank status preview)."
+  },
+  {
+   "label": "This page, offline",
+   "local": "progress-site/site/index.html",
+   "how": "Open the file in a browser; it reads local-data.js, which the collector writes."
+  },
+  {
+   "label": "The runbook",
+   "local": "RUNBOOK.md in the project folder",
+   "how": "Every lawrank command, what to do if everything stopped, and what each stop file means."
+  },
+  {
+   "label": "Project record",
+   "local": "PROJECT_RECORD/",
+   "how": "DECISIONS.md, STEPS.md, PLAN.md, OPEN.md."
+  },
+  {
+   "label": "Classifier plan",
+   "local": "classifier/plan/",
+   "how": "PROTOCOL.md, ARCHITECTURE.md, SILVER.md, NEXT.md."
+  },
+  {
+   "label": "Harvest live progress",
+   "local": "python3 .recovery/tools/progress.py --watch 60",
+   "how": "Run it from the project folder; it only reads."
+  },
+  {
+   "label": "CORE lane status",
+   "local": "cd .recovery/s18/build/core && python3 -B -m corelane status",
+   "how": "Offline; it only reads."
+  },
+  {
+   "label": "Semantic Scholar status",
+   "local": "cd .recovery/s18/build/s2 && python3 -B -m s2bulk status",
+   "how": "Offline; it only reads."
+  },
+  {
+   "label": "Coding plan of a run",
+   "local": "python3 classifier/annotation/runs/coding_plan.py silver_s1",
+   "how": "Also dev_coding or test_coding; offline."
+  },
+  {
+   "label": "Updater log",
+   "local": "progress-site/updater/log/updater.log",
+   "how": "One line per cycle: collected, scanned, committed, pushed."
+  }
+ ],
+ "unmeasured": [
+  {
+   "what": "Coverage of the paper list",
+   "why": "no measured count found"
+  },
+  {
+   "what": "Usage-limit waits of the coding workflows",
+   "why": "not written to any file the collector reads; a coding run that should run but has finished no unit for 2 hours is flagged instead"
+  }
+ ],
+ "collector": {
+  "version": "2",
+  "mode": "light",
+  "seconds": 6.01,
+  "max_rss_mb": 60.9,
+  "errors": [],
+  "history_points": 3600,
+  "note": "read-only; a cycle every minute when the updater runs (data on the live branch every minute, the page on GitHub Pages every 10 minutes)"
+ },
+ "live": {
+  "branch": "live",
+  "cycle_s": 60,
+  "main_every_s": 600,
+  "poll_s": 75,
+  "notes_every_s": 300,
+  "seq": 35100
+ },
+ "team": {
+  "agents_in_flight": 0,
+  "coding_units_in_flight": 0,
+  "other_agents_in_flight": 0,
+  "workflows_active": 0,
+  "journals_read": 0,
+  "open_without_activity": 0
+ },
+ "notes": {
+  "title": "Notes from Nathan",
+  "how": "Leave the team a note: the button opens a new issue in this page's public GitHub repository (signed in as nathanReitinger). The Mac reads the open notes every 5 minutes. Only notes opened by nathanReitinger are read; anything anyone else writes there is ignored. A note is shown here as a Note from Nathan after the same safety check as the rest of the page (a note that fails it is not shown), and it goes to Claude's inbox on the Mac. Claude never acts on a note by itself: it asks Nathan in the Claude app to confirm first. Close the issue when the note is…",
+  "new_note": {
+   "url": "https://github.com/nathanReitinger/lawrank-progress/issues/new",
+   "title": "Note for the team",
+   "body": "What should the team know or do? (Only notes opened by nathanReitinger are read. Claude asks you in the app before acting on a note. This repository is public: no passwords, keys or private details.)"
+  },
+  "list": {
+   "url": "https://github.com/nathanReitinger/lawrank-progress/issues"
+  },
+  "items": [],
+  "count": 0,
+  "withheld": 0,
+  "read_at": "2026-12-12T11:23:44Z",
+  "read_ok": true,
+  "every_s": 300
+ },
+ "keepalive": {
+  "title": "Keep-alive and runbook",
+  "sentence": "This page cannot start programs on the Mac; the supervisor restarts anything that stops within a few minutes, unless you stopped it on purpose.",
+  "how": "To run a command by hand: open Terminal on the Mac, paste the command, press Return.",
+  "supervisor": {
+   "state": "running",
+   "at": "2026-12-12T11:25:46Z",
+   "age_s": 118,
+   "every_s": 120,
+   "restart_within_s": 240,
+   "auto_restart": true,
+   "version": "lawrank-supervisor status 1",
+   "run_by": "launchd",
+   "install_running": false,
+   "problem": null,
+   "switch_on": true
+  },
+  "warning": null,
+  "jobs": [
+   {
+    "name": "harvest",
+    "label": "Journal harvest",
+    "job": "harvest",
+    "state": "running",
+    "running": true,
+    "seen_running": true,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:12Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": "2026-12-12T02:49:36Z",
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": true,
+    "pids": 4,
+    "last_seen_running_at": "2026-12-12T11:27:44Z",
+    "suggest": null,
+    "note": null,
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start harvest"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop harvest"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs harvest"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status harvest"
+     }
+    ]
+   },
+   {
+    "name": "core",
+    "label": "CORE lane",
+    "job": "core",
+    "state": "running",
+    "running": true,
+    "seen_running": true,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:15Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": "2026-12-11T16:03:50Z",
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": true,
+    "pids": 4,
+    "last_seen_running_at": "2026-12-12T11:27:44Z",
+    "suggest": null,
+    "note": null,
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start core"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop core"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs core"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status core"
+     }
+    ]
+   },
+   {
+    "name": "replan",
+    "label": "Harvest re-planner",
+    "job": "harvest",
+    "state": "running",
+    "running": true,
+    "seen_running": true,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:16Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": "2026-12-10T02:47:20Z",
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": true,
+    "pids": 1,
+    "last_seen_running_at": "2026-12-12T11:27:44Z",
+    "suggest": null,
+    "note": null,
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start replan"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop replan"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs replan"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status replan"
+     }
+    ]
+   },
+   {
+    "name": "updater",
+    "label": "Progress page updater",
+    "job": "updater",
+    "state": "running",
+    "running": true,
+    "seen_running": true,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:20Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": "2026-12-10T02:47:23Z",
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": true,
+    "pids": 2,
+    "last_seen_running_at": "2026-12-12T11:27:44Z",
+    "suggest": null,
+    "note": null,
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start updater"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop updater"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs updater"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status updater"
+     }
+    ]
+   },
+   {
+    "name": "embed_v1",
+    "label": "corpus_v1 encodings (GPU + CPU)",
+    "job": null,
+    "state": "stopped_on_purpose",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": false,
+    "auto_by": null,
+    "stopped_on_purpose": true,
+    "last_restart_at": null,
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": null,
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": false,
+    "pids": 0,
+    "last_seen_running_at": "2026-11-15T17:06:31Z",
+    "suggest": null,
+    "note": "finished: its work is done, so nothing starts it again",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start embed_v1"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop embed_v1"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs embed_v1"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status embed_v1"
+     }
+    ]
+   },
+   {
+    "name": "preview",
+    "label": "preview test page (private over Tailscale)",
+    "job": "preview",
+    "state": "running",
+    "running": true,
+    "seen_running": null,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:23Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": true,
+    "pids": 2,
+    "last_seen_running_at": "2026-12-12T11:27:44Z",
+    "suggest": null,
+    "note": null,
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start preview"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop preview"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs preview"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status preview"
+     }
+    ]
+   },
+   {
+    "name": "ulmfit_lm",
+    "label": "ULMFiT language-model pretraining (GPU)",
+    "job": null,
+    "state": "stopped_on_purpose",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": false,
+    "auto_by": null,
+    "stopped_on_purpose": true,
+    "last_restart_at": "2026-11-20T04:24:41Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": false,
+    "pids": 0,
+    "last_seen_running_at": "2026-11-20T04:22:32Z",
+    "suggest": null,
+    "note": "finished: its work is done, so nothing starts it again",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start ulmfit_lm"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop ulmfit_lm"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs ulmfit_lm"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status ulmfit_lm"
+     }
+    ]
+   },
+   {
+    "name": "monitor",
+    "label": "learning-curve monitor (silver S1)",
+    "job": null,
+    "state": "running",
+    "running": true,
+    "seen_running": null,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:26Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": true,
+    "pids": 1,
+    "last_seen_running_at": "2026-12-12T11:27:44Z",
+    "suggest": null,
+    "note": null,
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start monitor"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop monitor"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs monitor"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status monitor"
+     }
+    ]
+   },
+   {
+    "name": "labeling",
+    "label": "owner labeling app (private over Tailscale)",
+    "job": null,
+    "state": "stopped_on_purpose",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": false,
+    "auto_by": null,
+    "stopped_on_purpose": true,
+    "last_restart_at": "2026-11-18T21:20:58Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "owner",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": false,
+    "pids": 0,
+    "last_seen_running_at": "2026-11-20T05:02:10Z",
+    "suggest": "lawrank start labeling",
+    "note": "stopped by the owner; not started again until lawrank start",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start labeling"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop labeling"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs labeling"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status labeling"
+     }
+    ]
+   },
+   {
+    "name": "leads",
+    "label": "gap-journal leads lane",
+    "job": null,
+    "state": "stopped_on_purpose",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": false,
+    "auto_by": null,
+    "stopped_on_purpose": true,
+    "last_restart_at": "2026-12-01T16:16:01Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "owner",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": false,
+    "pids": 0,
+    "last_seen_running_at": "2026-12-01T18:11:49Z",
+    "suggest": null,
+    "note": "finished: its work is done, so nothing starts it again",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start leads"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop leads"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs leads"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status leads"
+     }
+    ]
+   },
+   {
+    "name": "cclane",
+    "label": "Common Crawl lane",
+    "job": null,
+    "state": "stopped_on_purpose",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": false,
+    "auto_by": null,
+    "stopped_on_purpose": true,
+    "last_restart_at": "2026-11-21T16:42:56Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "owner",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": false,
+    "pids": 0,
+    "last_seen_running_at": "2026-11-23T22:20:45Z",
+    "suggest": null,
+    "note": "finished: its work is done, so nothing starts it again",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start cclane"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop cclane"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs cclane"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status cclane"
+     }
+    ]
+   },
+   {
+    "name": "ejclane",
+    "label": "Early Journal Content lane",
+    "job": null,
+    "state": "stopped_on_purpose",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": false,
+    "auto_by": null,
+    "stopped_on_purpose": true,
+    "last_restart_at": "2026-11-25T00:43:19Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "owner",
+    "starts_today": 0,
+    "failed_starts": 0,
+    "watcher_running": false,
+    "pids": 0,
+    "last_seen_running_at": "2026-11-25T21:11:15Z",
+    "suggest": null,
+    "note": "finished: its work is done, so nothing starts it again",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start ejclane"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop ejclane"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs ejclane"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status ejclane"
+     }
+    ]
+   },
+   {
+    "name": "openlane",
+    "label": "Open-sites PDF lane",
+    "job": null,
+    "state": "waiting",
+    "running": false,
+    "seen_running": null,
+    "auto_restart": true,
+    "auto_by": "supervisor",
+    "stopped_on_purpose": null,
+    "last_restart_at": "2026-12-10T02:47:33Z",
+    "restarts_24h": null,
+    "last_check_at": "2026-12-12T11:25:46Z",
+    "pid_since": null,
+    "next_try_at": null,
+    "last_start_by": "supervisor",
+    "starts_today": 0,
+    "failed_starts": 1,
+    "watcher_running": false,
+    "pids": 1,
+    "last_seen_running_at": "2026-11-28T15:42:17Z",
+    "suggest": "lawrank status openlane",
+    "note": "the job wrote STOPPED (a refusal or repeated errors), so a person must look; it starts by itself once the file is removed",
+    "commands": [
+     {
+      "id": "start",
+      "label": "Start",
+      "cmd": "lawrank start openlane"
+     },
+     {
+      "id": "stop",
+      "label": "Stop",
+      "cmd": "lawrank stop openlane"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "cmd": "lawrank logs openlane"
+     },
+     {
+      "id": "status",
+      "label": "Status",
+      "cmd": "lawrank status openlane"
+     }
+    ]
+   }
+  ],
+  "commands": [
+   {
+    "id": "status",
+    "label": "See what runs",
+    "cmd": "lawrank status",
+    "what": "every job, running or not, with auto-restart on or off"
+   },
+   {
+    "id": "start_all",
+    "label": "Start everything",
+    "cmd": "lawrank start all",
+    "what": "starts every job that is not running and turns auto-restart back on"
+   },
+   {
+    "id": "stop_all",
+    "label": "Stop everything",
+    "cmd": "lawrank stop all",
+    "what": "stops every job on purpose; nothing restarts until you start it again"
+   },
+   {
+    "id": "check",
+    "label": "Check now",
+    "cmd": "lawrank check",
+    "what": "one supervisor check right now: starts any job that is down instead of waiting up to 2 minutes"
+   },
+   {
+    "id": "logs",
+    "label": "Read a job's log",
+    "cmd": "lawrank logs <job>",
+    "what": "the newest lines a job wrote (put a job name in place of <job>)"
+   },
+   {
+    "id": "supervisor_on",
+    "label": "Turn auto-restart on",
+    "cmd": "lawrank supervisor on",
+    "what": "turns the supervisor on; it stays on after a restart or log-in (lawrank supervisor off turns it off)"
+   },
+   {
+    "id": "supervisor_status",
+    "label": "Is the supervisor on?",
+    "cmd": "lawrank supervisor status",
+    "what": "whether the supervisor is on and when it last checked"
+   },
+   {
+    "id": "help",
+    "label": "Every command",
+    "cmd": "lawrank help",
+    "what": "every lawrank command with one line each, and the job names"
+   },
+   {
+    "id": "desktop",
+    "label": "Or double-click",
+    "cmd": null,
+    "what": "double-click Start LawRank on the Mac's Desktop (the same as lawrank start all)"
+   }
+  ],
+  "counts": {
+   "jobs": 13,
+   "running": 6,
+   "stopped": 7,
+   "stopped_on_purpose": 6,
+   "auto_restart_on": 7
+  }
+ },
+ "recent": [
+  {
+   "t": "2026-12-12T10:58:46Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344174,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277244,
+   "c_rpm": 9.1,
+   "c_match": 113509,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.2,
+   "mem": 76.8,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T10:59:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344194,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277253,
+   "c_rpm": 9.1,
+   "c_match": 113509,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.2,
+   "mem": 76.7,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:00:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344194,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277262,
+   "c_rpm": 9.1,
+   "c_match": 113509,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.1,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:01:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344214,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277271,
+   "c_rpm": 9.1,
+   "c_match": 113519,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.2,
+   "mem": 77.3,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:02:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344214,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277280,
+   "c_rpm": 9.1,
+   "c_match": 113519,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.2,
+   "mem": 77.0,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:03:46Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344234,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277289,
+   "c_rpm": 9.0,
+   "c_match": 113522,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.2,
+   "mem": 77.0,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:04:45Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344234,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277298,
+   "c_rpm": 9.1,
+   "c_match": 113522,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.2,
+   "mem": 76.9,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:05:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344234,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277307,
+   "c_rpm": 9.1,
+   "c_match": 113522,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.1,
+   "swap": 7.04,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:06:45Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344254,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277316,
+   "c_rpm": 9.1,
+   "c_match": 113523,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.8,
+   "swap": 7.01,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:07:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344254,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277325,
+   "c_rpm": 9.1,
+   "c_match": 113523,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.1,
+   "swap": 7.01,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:08:46Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344274,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277335,
+   "c_rpm": 9.1,
+   "c_match": 113523,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.2,
+   "swap": 7.01,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:09:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344274,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277344,
+   "c_rpm": 9.1,
+   "c_match": 113523,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.6,
+   "swap": 7.01,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:10:44Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344294,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277353,
+   "c_rpm": 9.1,
+   "c_match": 113535,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.7,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:11:44Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344294,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277362,
+   "c_rpm": 9.1,
+   "c_match": 113535,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.8,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:12:45Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344314,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277371,
+   "c_rpm": 9.1,
+   "c_match": 113549,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.6,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:13:46Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344314,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277380,
+   "c_rpm": 9.1,
+   "c_match": 113549,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.3,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:14:45Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344314,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277389,
+   "c_rpm": 9.1,
+   "c_match": 113549,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.9,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:15:45Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344334,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277398,
+   "c_rpm": 9.1,
+   "c_match": 113555,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.7,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:16:44Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344334,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277407,
+   "c_rpm": 9.1,
+   "c_match": 113555,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.5,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:17:45Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344354,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277416,
+   "c_rpm": 9.1,
+   "c_match": 113556,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.7,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:18:45Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344354,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277425,
+   "c_rpm": 9.0,
+   "c_match": 113556,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.7,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:19:44Z",
+   "h_rpm": 0.1,
+   "h_arpm": 0.1,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344354,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277434,
+   "c_rpm": 9.0,
+   "c_match": 113556,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.2,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:20:45Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344374,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277443,
+   "c_rpm": 9.0,
+   "c_match": 113574,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.2,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:21:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344374,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277452,
+   "c_rpm": 9.0,
+   "c_match": 113574,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 77.5,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:22:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344394,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277461,
+   "c_rpm": 9.0,
+   "c_match": 113574,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.9,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:23:45Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344394,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277470,
+   "c_rpm": 9.0,
+   "c_match": 113574,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.4,
+   "swap": 6.98,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:24:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344414,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277479,
+   "c_rpm": 9.0,
+   "c_match": 113578,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 79.3,
+   "swap": 6.97,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:25:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344414,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277488,
+   "c_rpm": 9.0,
+   "c_match": 113578,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 79.6,
+   "swap": 6.97,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:26:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344434,
+   "c_txt": 86821,
+   "c_ppm": 9.0,
+   "c_req": 277497,
+   "c_rpm": 9.0,
+   "c_match": 113578,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 78.8,
+   "swap": 6.97,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-12T11:27:44Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 344434,
+   "c_txt": 86821,
+   "c_ppm": 8.7,
+   "c_req": 277507,
+   "c_rpm": 9.1,
+   "c_match": 113578,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 12.1,
+   "mem": 79.2,
+   "swap": 6.97,
+   "st": 195827,
+   "sl": 450969,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  }
+ ]
+}
