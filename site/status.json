@@ -1,6 +1,6 @@
 {
  "schema": "lawrank-progress status 2",
- "generated_at": "2026-12-18T00:54:47Z",
+ "generated_at": "2026-12-18T01:06:08Z",
  "project": {
   "name": "Law review subject tags",
   "tagline": "Every law review paper on our list gets its abstract or first pages; our own model then tags each paper with its subjects, and the tags go paper -> professor -> school on the law school rankings site.",
@@ -32,7 +32,14 @@
   "must_up": 2,
   "must_total": 3,
   "critical_alerts": 0,
-  "coverage": null
+  "coverage": {
+   "papers": 583596,
+   "without_text": 383403,
+   "with_text": 200193,
+   "pct": 34.3,
+   "measured_at": "2026-11-11T11:22:23Z",
+   "how": "the CORE lane's target list: every paper without a usable text after the s18 plan with the side stores (weak texts counted as missing)"
+  }
  },
  "phases": [
   {
@@ -120,9 +127,14 @@
      "live": {
       "state": "restarting",
       "health": "warn",
-      "progress": null,
+      "progress": {
+       "done": 355817,
+       "total": 383403,
+       "unit": "papers looked up",
+       "pct": 92.8
+      },
       "eta": null,
-      "last_activity": null
+      "last_activity": "2026-12-13T09:47:31Z"
      }
     },
     {
@@ -639,14 +651,14 @@
    "must_keep_running": true,
    "must_continue": false,
    "expected": "running",
-   "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start harvest)",
+   "kept_alive_by": "the always-on supervisor (launchd and the lawrank commands), through its keep-alive watcher",
    "check": "python3 .recovery/tools/progress.py --watch 60",
    "stop": "lawrank stop harvest (nothing restarts it until lawrank start harvest)",
    "state": "running",
    "health": "ok",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 4539,
+   "uptime_s": 5210,
    "last_activity": null,
    "rate": {
     "unit": "requests a minute",
@@ -856,8 +868,8 @@
       "name": "replan_harvest.sh",
       "running": true,
       "state": "sleeping",
-      "next_at": "2026-12-18T23:40:38Z",
-      "detail": "asks the harvest to save and plan again in 22 h 45 min (every 24 h), so new side-store lines are used",
+      "next_at": "2026-12-18T23:40:48Z",
+      "detail": "asks the harvest to save and plan again in 22 h 34 min (every 24 h), so new side-store lines are used",
       "pids": 1,
       "every_s": 86400
      }
@@ -873,7 +885,7 @@
    "must_keep_running": true,
    "must_continue": false,
    "expected": "running",
-   "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start core)",
+   "kept_alive_by": "the always-on supervisor (launchd and the lawrank commands)",
    "check": "cd .recovery/s18/build/core && python3 -B -m corelane status",
    "stop": "lawrank stop core (nothing restarts it until lawrank start core)",
    "state": "restarting",
@@ -881,7 +893,7 @@
    "running": false,
    "watcher_running": true,
    "uptime_s": null,
-   "last_activity": null,
+   "last_activity": "2026-12-13T09:47:31Z",
    "rate": {
     "unit": "papers a minute",
     "last10": 0.0,
@@ -901,11 +913,33 @@
      "value": 0
     }
    ],
-   "progress": null,
+   "progress": {
+    "done": 355817,
+    "total": 383403,
+    "unit": "papers looked up",
+    "pct": 92.8
+   },
    "queue": null,
    "eta": null,
-   "line": "",
-   "details": [],
+   "line": "0 papers in 0 min, 0 requests (0.00 a paper): matched 0 (0 with a text, 0 a link only), review 0, never-source 0, no match 0, no hits 0, errors 0; side lines written 0",
+   "details": [
+    {
+     "k": "requests to CORE",
+     "v": "289,037 in all"
+    },
+    {
+     "k": "pace",
+     "v": "6.3 s between requests"
+    },
+    {
+     "k": "matched",
+     "v": "0 papers (0 with a text)"
+    },
+    {
+     "k": "side-store lines written",
+     "v": "0"
+    }
+   ],
    "notes": [],
    "spark": "c_done",
    "estimate": {
@@ -916,9 +950,25 @@
     "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
    },
    "now": {
-    "at": null,
+    "at": "2026-12-13T09:47:31Z",
     "step": "Not running; its keep-alive starts it again within 5 minutes",
     "bars": [
+     {
+      "id": "papers",
+      "label": "papers looked up",
+      "done": 355817,
+      "total": 383403,
+      "unit": "papers",
+      "pct": 92.8
+     },
+     {
+      "id": "windows",
+      "label": "windows of 20 papers done",
+      "done": 17790,
+      "total": 19171,
+      "unit": "windows",
+      "pct": 92.8
+     },
      {
       "id": "text",
       "label": "papers looked up that got a text",
@@ -942,6 +992,15 @@
       "v": 0.0
      },
      {
+      "k": "requests in all",
+      "v": 289037
+     },
+     {
+      "k": "seconds between requests",
+      "v": 6.3,
+      "unit": "s"
+     },
+     {
       "k": "answers 400 or above (last 60 min)",
       "v": 0
      },
@@ -958,7 +1017,13 @@
       "v": 114811
      }
     ],
-    "window": null,
+    "window": {
+     "n": 17791,
+     "of": 19171,
+     "size": 20,
+     "first": 355818,
+     "last": 355837
+    },
     "eta": null,
     "outcomes": [
      {
@@ -1009,12 +1074,12 @@
     ],
     "outcomes_other": 0,
     "requests": {
-     "total": null,
+     "total": 289037,
      "last10": 0,
      "last60": 0,
      "errors60": 0,
      "rate_limited60": 0,
-     "gap_s": null,
+     "gap_s": 6.3,
      "limit": null,
      "remaining": null
     },
@@ -1023,10 +1088,10 @@
      {
       "name": "keep_core.sh",
       "running": true,
-      "state": "restarting",
-      "next_at": "2026-12-18T00:54:54Z",
-      "detail": "the CORE lane exited; it starts it again in 7 s",
-      "pids": 1
+      "state": "watching",
+      "next_at": null,
+      "detail": "",
+      "pids": 2
      }
     ]
    },
@@ -1034,7 +1099,8 @@
     "with_text": 87003,
     "unit": "papers with a text found",
     "of": 355817
-   }
+   },
+   "line_at": "2026-12-17T23:05:26Z"
   },
   {
    "id": "s2",
@@ -1448,7 +1514,7 @@
     ],
     "serving": true,
     "port": 8765,
-    "port_checked_at": "2026-12-18T00:54:47Z",
+    "port_checked_at": "2026-12-18T01:06:08Z",
     "metrics_at": "2026-11-15T00:24:02Z",
     "model_card_at": "2026-11-15T05:35:12Z",
     "page_code": true
@@ -1520,7 +1586,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 345,
+      "v": 1026,
       "unit": "s"
      }
     ],
@@ -1538,7 +1604,7 @@
      "unit": "final silver items",
      "note": "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded",
      "at": "2026-12-18T00:49:02Z",
-     "age_s": 345,
+     "age_s": 1026,
      "started_at": "2026-11-16T11:31:34Z",
      "seq": 820,
      "every_s": 3900,
@@ -1584,7 +1650,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 1674970,
+      "v": 1675651,
       "unit": "s"
      }
     ],
@@ -1602,7 +1668,7 @@
      "unit": "",
      "note": "",
      "at": "2026-11-28T15:38:37Z",
-     "age_s": 1674970,
+     "age_s": 1675651,
      "started_at": "2026-11-28T15:28:47Z",
      "seq": 9,
      "every_s": 60,
@@ -1678,7 +1744,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1914119,
+      "v": 1914800,
       "unit": "s"
      }
     ],
@@ -1696,7 +1762,7 @@
      "unit": "targets",
      "note": "",
      "at": "2026-11-25T21:12:48Z",
-     "age_s": 1914119,
+     "age_s": 1914800,
      "started_at": "2026-11-25T21:12:36Z",
      "seq": 2020,
      "every_s": 60,
@@ -1764,7 +1830,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2082791,
+      "v": 2083472,
       "unit": "s"
      }
     ],
@@ -1782,7 +1848,7 @@
      "unit": "papers",
      "note": "",
      "at": "2026-11-23T22:21:36Z",
-     "age_s": 2082791,
+     "age_s": 2083472,
      "started_at": "2026-11-23T08:28:11Z",
      "seq": 5662,
      "every_s": 60,
@@ -1830,7 +1896,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 2406648,
+      "v": 2407329,
       "unit": "s"
      }
     ],
@@ -1848,7 +1914,7 @@
      "unit": "",
      "note": "init_from of configs/ulmfit/o7_ulmfit.json",
      "at": "2026-11-20T04:23:59Z",
-     "age_s": 2406648,
+     "age_s": 2407329,
      "started_at": "2026-11-20T04:23:59Z",
      "seq": null,
      "every_s": 60,
@@ -1926,7 +1992,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2650297,
+      "v": 2650978,
       "unit": "s"
      }
     ],
@@ -1944,7 +2010,7 @@
      "unit": "parts",
      "note": "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged",
      "at": "2026-11-17T08:43:10Z",
-     "age_s": 2650297,
+     "age_s": 2650978,
      "started_at": "2026-11-16T11:19:24Z",
      "seq": 145,
      "every_s": null,
@@ -2014,7 +2080,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2650443,
+      "v": 2651124,
       "unit": "s"
      }
     ],
@@ -2032,7 +2098,7 @@
      "unit": "checks",
      "note": "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only",
      "at": "2026-11-17T08:40:44Z",
-     "age_s": 2650443,
+     "age_s": 2651124,
      "started_at": "2026-11-17T02:55:00Z",
      "seq": null,
      "every_s": 1800,
@@ -2110,7 +2176,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2706488,
+      "v": 2707169,
       "unit": "s"
      }
     ],
@@ -2128,7 +2194,7 @@
      "unit": "checks",
      "note": "attempt 3 (own code); 5 of 5 checks; counts only",
      "at": "2026-11-16T17:06:39Z",
-     "age_s": 2706488,
+     "age_s": 2707169,
      "started_at": "2026-11-16T11:33:07Z",
      "seq": null,
      "every_s": 1800,
@@ -2172,7 +2238,7 @@
    "queue": null,
    "eta": {
     "seconds": 1061,
-    "at": "2026-12-18T01:12:29Z",
+    "at": "2026-12-18T01:23:50Z",
     "basis": "its pace between its last two heartbeats"
    },
    "line": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
@@ -2210,7 +2276,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2708223,
+      "v": 2708904,
       "unit": "s"
      }
     ],
@@ -2228,7 +2294,7 @@
      "unit": "TRAIN rows whose weak labels may train",
      "note": "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT",
      "at": "2026-11-16T16:37:44Z",
-     "age_s": 2708223,
+     "age_s": 2708904,
      "started_at": "2026-11-16T16:19:02Z",
      "seq": 9,
      "every_s": null,
@@ -2236,7 +2302,7 @@
      "rate_per_min": 1450.34,
      "eta": {
       "seconds": 1061,
-      "at": "2026-12-18T01:12:29Z",
+      "at": "2026-12-18T01:23:50Z",
       "basis": "its pace between its last two heartbeats"
      }
     }
@@ -2310,7 +2376,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2792858,
+      "v": 2793539,
       "unit": "s"
      }
     ],
@@ -2328,7 +2394,7 @@
      "unit": "rows",
      "note": "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0",
      "at": "2026-11-15T17:07:09Z",
-     "age_s": 2792858,
+     "age_s": 2793539,
      "started_at": "2026-11-15T10:53:06Z",
      "seq": 377,
      "every_s": 60,
@@ -2398,7 +2464,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2812031,
+      "v": 2812712,
       "unit": "s"
      }
     ],
@@ -2416,7 +2482,7 @@
      "unit": "steps",
      "note": "corpus_v1 and split_v1_ext written",
      "at": "2026-11-15T11:47:36Z",
-     "age_s": 2812031,
+     "age_s": 2812712,
      "started_at": null,
      "seq": null,
      "every_s": null,
@@ -2436,7 +2502,7 @@
    "must_keep_running": true,
    "must_continue": false,
    "expected": "running",
-   "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start updater)",
+   "kept_alive_by": "the always-on supervisor (launchd and the lawrank commands), through keep_updater.sh",
    "check": "lawrank status updater",
    "stop": "lawrank stop updater",
    "state": "running",
@@ -2444,7 +2510,7 @@
    "running": true,
    "watcher_running": true,
    "uptime_s": null,
-   "last_activity": "2026-12-18T00:53:38Z",
+   "last_activity": "2026-12-18T01:05:00Z",
    "rate": null,
    "rates": [],
    "progress": null,
@@ -2454,11 +2520,11 @@
    "details": [
     {
      "k": "last push of the page (main)",
-     "v": "2026-12-18T00:45:53Z (ok)"
+     "v": "2026-12-18T00:58:15Z (ok)"
     },
     {
      "k": "last push of the live data",
-     "v": "2026-12-18T00:54:29Z (ok)"
+     "v": "2026-12-18T01:06:06Z (ok)"
     },
     {
      "k": "last scan",
@@ -2466,20 +2532,20 @@
     },
     {
      "k": "cycles",
-     "v": "43,051"
+     "v": "43,056"
     }
    ],
    "notes": [],
    "spark": null,
    "estimate": null,
    "now": {
-    "at": "2026-12-18T00:53:38Z",
-    "step": "Cycle 43,051; live data pushed 18 s ago (ok); the page (main) pushed 8 min 54 s ago",
+    "at": "2026-12-18T01:05:00Z",
+    "step": "Cycle 43,056; live data pushed 2 s ago (ok); the page (main) pushed 7 min 53 s ago",
     "bars": [],
     "facts": [
      {
       "k": "cycles",
-      "v": 43051
+      "v": 43056
      },
      {
       "k": "seconds between cycles",
@@ -2488,7 +2554,7 @@
      },
      {
       "k": "live pushes so far",
-      "v": 40840
+      "v": 40845
      },
      {
       "k": "live pushes failed in a row",
@@ -2496,7 +2562,7 @@
      },
      {
       "k": "seconds the last live push took",
-      "v": 49,
+      "v": 64,
       "unit": "s"
      },
      {
@@ -2506,21 +2572,21 @@
     ],
     "live": {
      "branch": "live",
-     "at": "2026-12-18T00:54:29Z",
+     "at": "2026-12-18T01:06:06Z",
      "ok": true,
      "failures": 0,
-     "pushes": 40840,
-     "secs": 49,
+     "pushes": 40845,
+     "secs": 64,
      "scan": "ok"
     },
     "main": {
-     "at": "2026-12-18T00:45:53Z",
+     "at": "2026-12-18T00:58:15Z",
      "ok": true,
      "failures": 0,
      "every_s": 600,
-     "next_at": "2026-12-18T00:55:53Z"
+     "next_at": "2026-12-18T01:08:15Z"
     },
-    "notes_read_at": "2026-12-18T00:54:44Z",
+    "notes_read_at": "2026-12-18T01:02:03Z",
     "watchers": [
      {
       "name": "keep_updater.sh",
@@ -3078,7 +3144,14 @@
    "papers": 583596,
    "journals": 457
   },
-  "coverage": null,
+  "coverage": {
+   "papers": 583596,
+   "without_text": 383403,
+   "with_text": 200193,
+   "pct": 34.3,
+   "measured_at": "2026-11-11T11:22:23Z",
+   "how": "the CORE lane's target list: every paper without a usable text after the s18 plan with the side stores (weak texts counted as missing)"
+  },
   "openalex": {
    "at": "2026-11-10T22:39:09Z",
    "paired": 384929,
@@ -3153,8 +3226,8 @@
     "newest": "2026-11-14T00:49:40Z"
    }
   ],
-  "counted_at": "2026-12-17T23:56:23Z",
-  "count_seconds": 2.14
+  "counted_at": "2026-12-18T00:58:17Z",
+  "count_seconds": 1.49
  },
  "labels": {
   "taxonomy": {
@@ -3320,9 +3393,27 @@
    "job": "core",
    "text": "The CORE lane is not running; its keep-alive starts it again within 5 minutes.",
    "since": null
+  },
+  {
+   "severity": "info",
+   "job": "machine",
+   "text": "The keep-alive supervisor is on but has not checked for 12 min: macOS holds background checks back while the Mac is idle or locked. Nothing to do.",
+   "since": null
   }
  ],
  "events": [
+  {
+   "t": "2026-12-18T01:03:02Z",
+   "job": "core",
+   "kind": "stop",
+   "text": "CORE lane stopped running"
+  },
+  {
+   "t": "2026-12-18T01:02:05Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started running"
+  },
   {
    "t": "2026-12-18T00:48:20Z",
    "job": "harvest",
@@ -3450,6 +3541,36 @@
    "text": "CORE lane started running"
   },
   {
+   "t": "2026-12-17T23:05:16Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T23:00:04Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T22:54:53Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T22:49:42Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T22:44:31Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
    "t": "2026-12-17T22:40:15Z",
    "job": "core",
    "kind": "stop",
@@ -3462,6 +3583,30 @@
    "text": "CORE lane started running"
   },
   {
+   "t": "2026-12-17T22:39:14Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T22:33:59Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T22:28:44Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T22:23:30Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
    "t": "2026-12-17T22:19:15Z",
    "job": "core",
    "kind": "stop",
@@ -3472,6 +3617,12 @@
    "job": "core",
    "kind": "start",
    "text": "CORE lane started running"
+  },
+  {
+   "t": "2026-12-17T22:18:13Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
   },
   {
    "t": "2026-12-17T22:18:10Z",
@@ -3489,207 +3640,135 @@
    "t": "2026-12-17T22:11:16Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T20:01:13Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T20:00:12Z",
+   "t": "2026-12-17T22:11:16Z",
    "job": "core",
    "kind": "start",
    "text": "CORE lane started running"
   },
   {
-   "t": "2026-12-17T19:40:13Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T19:39:12Z",
+   "t": "2026-12-17T22:05:59Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T19:39:05Z",
+   "t": "2026-12-17T22:00:43Z",
    "job": "core",
    "kind": "start",
-   "text": "The supervisor restarted the CORE lane"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T19:28:12Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T19:27:12Z",
+   "t": "2026-12-17T21:55:30Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T19:07:12Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T19:06:13Z",
+   "t": "2026-12-17T21:50:18Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T18:46:12Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T18:45:12Z",
+   "t": "2026-12-17T21:45:02Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T18:25:12Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T18:24:13Z",
+   "t": "2026-12-17T21:39:46Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T18:04:12Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T18:03:12Z",
+   "t": "2026-12-17T21:34:32Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T17:43:11Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T17:42:11Z",
+   "t": "2026-12-17T21:29:17Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T17:01:09Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T17:00:09Z",
+   "t": "2026-12-17T21:23:59Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T17:00:03Z",
+   "t": "2026-12-17T21:18:44Z",
    "job": "core",
    "kind": "start",
-   "text": "The supervisor restarted the CORE lane"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T16:54:10Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T16:53:09Z",
+   "t": "2026-12-17T21:13:30Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T15:51:06Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T15:50:06Z",
+   "t": "2026-12-17T21:08:15Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T15:30:04Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T15:29:05Z",
+   "t": "2026-12-17T21:02:59Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T14:22:00Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T14:21:00Z",
+   "t": "2026-12-17T20:57:44Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T14:20:52Z",
+   "t": "2026-12-17T20:52:30Z",
    "job": "core",
    "kind": "start",
-   "text": "The supervisor restarted the CORE lane"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T14:15:00Z",
-   "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
-  },
-  {
-   "t": "2026-12-17T14:14:01Z",
+   "t": "2026-12-17T20:47:17Z",
    "job": "core",
    "kind": "start",
-   "text": "CORE lane started running"
+   "text": "CORE lane started"
   },
   {
-   "t": "2026-12-17T13:53:58Z",
+   "t": "2026-12-17T20:42:00Z",
    "job": "core",
-   "kind": "stop",
-   "text": "CORE lane stopped running"
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T20:36:44Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
+  },
+  {
+   "t": "2026-12-17T20:31:30Z",
+   "job": "core",
+   "kind": "start",
+   "text": "CORE lane started"
   }
  ],
  "machine": {
-  "disk_free_gb": 56.2,
+  "disk_free_gb": 67.6,
   "memory_pct": 82.4,
   "memory_source": "vm_stat (free + inactive counted as available)",
-  "swap_used_gb": 4.83,
-  "load_1m": 519.3
+  "swap_used_gb": 6.35,
+  "load_1m": 428.04
  },
  "links": [
   {
@@ -3765,10 +3844,6 @@
  ],
  "unmeasured": [
   {
-   "what": "Coverage of the paper list",
-   "why": "no measured count found"
-  },
-  {
    "what": "Usage-limit waits of the coding workflows",
    "why": "not written to any file the collector reads; a coding run that should run but has finished no unit for 2 hours is flagged instead"
   }
@@ -3776,10 +3851,10 @@
  "collector": {
   "version": "2",
   "mode": "full",
-  "seconds": 77.21,
-  "max_rss_mb": 38.2,
+  "seconds": 17.75,
+  "max_rss_mb": 52.1,
   "errors": [],
-  "history_points": 3563,
+  "history_points": 3558,
   "note": "read-only; a cycle every minute when the updater runs (data on the live branch every minute, the page on GitHub Pages every 10 minutes)"
  },
  "live": {
@@ -3788,7 +3863,7 @@
   "main_every_s": 600,
   "poll_s": 75,
   "notes_every_s": 300,
-  "seq": 43052
+  "seq": 43057
  },
  "team": {
   "agents_in_flight": 0,
@@ -3812,7 +3887,7 @@
   "items": [],
   "count": 0,
   "withheld": 0,
-  "read_at": "2026-12-18T00:54:32Z",
+  "read_at": "2026-12-18T01:01:59Z",
   "read_ok": true,
   "every_s": 300
  },
@@ -3821,11 +3896,11 @@
   "sentence": "This page cannot start programs on the Mac; the supervisor restarts anything that stops within a few minutes, unless you stopped it on purpose.",
   "how": "To run a command by hand: open Terminal on the Mac, paste the command, press Return.",
   "supervisor": {
-   "state": "running",
-   "at": "2026-12-18T00:47:23Z",
-   "age_s": 444,
+   "state": "stale",
+   "at": "2026-12-18T00:54:08Z",
+   "age_s": 720,
    "every_s": 120,
-   "restart_within_s": 240,
+   "restart_within_s": null,
    "auto_restart": true,
    "version": "lawrank-supervisor status 1",
    "run_by": "launchd",
@@ -3833,7 +3908,7 @@
    "problem": null,
    "switch_on": true
   },
-  "warning": null,
+  "warning": "The supervisor is on, but macOS has not let it check for 12 min (it holds background checks back while the Mac is idle or locked). The jobs keep running and their own watchers restart them; the supervisor catches up by itself. Nothing to do.",
   "jobs": [
    {
     "name": "harvest",
@@ -3843,21 +3918,21 @@
     "running": true,
     "seen_running": true,
     "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_by": "watcher",
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-17T23:38:32Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
-    "pid_since": "2026-12-17T23:39:08Z",
+    "last_check_at": null,
+    "pid_since": "2026-12-17T23:39:18Z",
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 2,
-    "failed_starts": 0,
-    "watcher_running": true,
-    "pids": 4,
-    "last_seen_running_at": "2026-12-18T00:54:47Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": "2026-12-18T01:06:08Z",
     "suggest": null,
-    "note": null,
+    "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
      {
       "id": "start",
@@ -3889,21 +3964,21 @@
     "running": false,
     "seen_running": false,
     "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_by": "watcher",
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-17T23:39:02Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 8,
-    "failed_starts": 0,
-    "watcher_running": true,
-    "pids": 1,
-    "last_seen_running_at": "2026-12-18T00:47:23Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
-    "note": null,
+    "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
      {
       "id": "start",
@@ -3934,20 +4009,20 @@
     "state": "running",
     "running": true,
     "seen_running": true,
-    "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_restart": null,
+    "auto_by": null,
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-17T23:39:36Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
-    "pid_since": "2026-12-17T23:40:23Z",
+    "last_check_at": null,
+    "pid_since": "2026-12-17T23:40:33Z",
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 2,
-    "failed_starts": 0,
-    "watcher_running": true,
-    "pids": 1,
-    "last_seen_running_at": "2026-12-18T00:54:47Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": "2026-12-18T01:06:08Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -3981,21 +4056,21 @@
     "running": true,
     "seen_running": true,
     "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_by": "watcher",
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-17T23:40:26Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
-    "pid_since": "2026-12-17T23:41:20Z",
+    "last_check_at": null,
+    "pid_since": "2026-12-17T23:41:30Z",
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 2,
-    "failed_starts": 0,
-    "watcher_running": true,
-    "pids": 2,
-    "last_seen_running_at": "2026-12-18T00:54:47Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": "2026-12-18T01:06:08Z",
     "suggest": null,
-    "note": null,
+    "note": "its Terminal watcher restarts it (the supervisor is not reporting)",
     "commands": [
      {
       "id": "start",
@@ -4023,25 +4098,25 @@
     "name": "embed_v1",
     "label": "corpus_v1 encodings (GPU + CPU)",
     "job": null,
-    "state": "stopped_on_purpose",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": false,
+    "auto_restart": null,
     "auto_by": null,
-    "stopped_on_purpose": true,
+    "stopped_on_purpose": null,
     "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": null,
-    "starts_today": 0,
-    "failed_starts": 0,
-    "watcher_running": false,
-    "pids": 0,
-    "last_seen_running_at": "2026-11-15T17:06:31Z",
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
-    "note": "finished: its work is done, so nothing starts it again",
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4069,23 +4144,23 @@
     "name": "preview",
     "label": "preview test page (private over Tailscale)",
     "job": "preview",
-    "state": "running",
-    "running": true,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_restart": null,
+    "auto_by": null,
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-17T23:41:55Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 2,
-    "failed_starts": 0,
-    "watcher_running": true,
-    "pids": 2,
-    "last_seen_running_at": "2026-12-18T00:54:47Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
     "note": null,
     "commands": [
@@ -4115,25 +4190,25 @@
     "name": "ulmfit_lm",
     "label": "ULMFiT language-model pretraining (GPU)",
     "job": null,
-    "state": "stopped_on_purpose",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": false,
+    "auto_restart": null,
     "auto_by": null,
-    "stopped_on_purpose": true,
-    "last_restart_at": "2026-11-20T04:24:41Z",
+    "stopped_on_purpose": null,
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 0,
-    "failed_starts": 0,
-    "watcher_running": false,
-    "pids": 0,
-    "last_seen_running_at": "2026-11-20T04:22:32Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
-    "note": "finished: its work is done, so nothing starts it again",
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4161,23 +4236,23 @@
     "name": "monitor",
     "label": "learning-curve monitor (silver S1)",
     "job": null,
-    "state": "running",
-    "running": true,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_restart": null,
+    "auto_by": null,
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-17T23:42:57Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 2,
-    "failed_starts": 0,
-    "watcher_running": true,
-    "pids": 1,
-    "last_seen_running_at": "2026-12-18T00:54:47Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
     "note": null,
     "commands": [
@@ -4207,25 +4282,25 @@
     "name": "labeling",
     "label": "owner labeling app (private over Tailscale)",
     "job": null,
-    "state": "stopped_on_purpose",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": false,
+    "auto_restart": null,
     "auto_by": null,
-    "stopped_on_purpose": true,
-    "last_restart_at": "2026-11-18T21:20:58Z",
+    "stopped_on_purpose": null,
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "owner",
-    "starts_today": 0,
-    "failed_starts": 0,
-    "watcher_running": false,
-    "pids": 0,
-    "last_seen_running_at": "2026-11-20T05:02:10Z",
-    "suggest": "lawrank start labeling",
-    "note": "stopped by the owner; not started again until lawrank start",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
+    "suggest": null,
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4253,25 +4328,25 @@
     "name": "leads",
     "label": "gap-journal leads lane",
     "job": null,
-    "state": "stopped_on_purpose",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": false,
+    "auto_restart": null,
     "auto_by": null,
-    "stopped_on_purpose": true,
-    "last_restart_at": "2026-12-01T16:16:01Z",
+    "stopped_on_purpose": null,
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "owner",
-    "starts_today": 0,
-    "failed_starts": 0,
-    "watcher_running": false,
-    "pids": 0,
-    "last_seen_running_at": "2026-12-01T18:11:49Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
-    "note": "finished: its work is done, so nothing starts it again",
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4299,25 +4374,25 @@
     "name": "cclane",
     "label": "Common Crawl lane",
     "job": null,
-    "state": "stopped_on_purpose",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": false,
+    "auto_restart": null,
     "auto_by": null,
-    "stopped_on_purpose": true,
-    "last_restart_at": "2026-11-21T16:42:56Z",
+    "stopped_on_purpose": null,
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "owner",
-    "starts_today": 0,
-    "failed_starts": 0,
-    "watcher_running": false,
-    "pids": 0,
-    "last_seen_running_at": "2026-11-23T22:20:45Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
-    "note": "finished: its work is done, so nothing starts it again",
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4345,25 +4420,25 @@
     "name": "ejclane",
     "label": "Early Journal Content lane",
     "job": null,
-    "state": "stopped_on_purpose",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": false,
+    "auto_restart": null,
     "auto_by": null,
-    "stopped_on_purpose": true,
-    "last_restart_at": "2026-11-25T00:43:19Z",
+    "stopped_on_purpose": null,
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "owner",
-    "starts_today": 0,
-    "failed_starts": 0,
-    "watcher_running": false,
-    "pids": 0,
-    "last_seen_running_at": "2026-11-25T21:11:15Z",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
     "suggest": null,
-    "note": "finished: its work is done, so nothing starts it again",
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4391,25 +4466,25 @@
     "name": "openlane",
     "label": "Open-sites PDF lane",
     "job": null,
-    "state": "waiting",
-    "running": false,
+    "state": "unknown",
+    "running": null,
     "seen_running": null,
-    "auto_restart": true,
-    "auto_by": "supervisor",
+    "auto_restart": null,
+    "auto_by": null,
     "stopped_on_purpose": null,
-    "last_restart_at": "2026-12-18T00:44:51Z",
+    "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-18T00:47:23Z",
+    "last_check_at": null,
     "pid_since": null,
     "next_try_at": null,
-    "last_start_by": "supervisor",
-    "starts_today": 2,
-    "failed_starts": 3,
-    "watcher_running": false,
-    "pids": 1,
-    "last_seen_running_at": "2026-11-28T15:42:17Z",
-    "suggest": "lawrank status openlane",
-    "note": "the job wrote STOPPED (a refusal or repeated errors), so a person must look; it starts by itself once the file is removed",
+    "last_start_by": null,
+    "starts_today": null,
+    "failed_starts": null,
+    "watcher_running": null,
+    "pids": null,
+    "last_seen_running_at": null,
+    "suggest": null,
+    "note": null,
     "commands": [
      {
       "id": "start",
@@ -4492,233 +4567,13 @@
   ],
   "counts": {
    "jobs": 13,
-   "running": 5,
-   "stopped": 8,
-   "stopped_on_purpose": 6,
-   "auto_restart_on": 7
+   "running": 3,
+   "stopped": 1,
+   "stopped_on_purpose": 0,
+   "auto_restart_on": 3
   }
  },
  "recent": [
-  {
-   "t": "2026-12-18T00:18:42Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 45,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 622,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 64.7,
-   "mem": 82.7,
-   "swap": 4.22,
-   "st": 195991,
-   "sl": 451140,
-   "run": 3,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-18T00:21:07Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 45,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 622,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 63.3,
-   "mem": 84.5,
-   "swap": 5.22,
-   "st": 195991,
-   "sl": 451140,
-   "run": 2,
-   "alerts": 2,
-   "team": 0
-  },
-  {
-   "t": "2026-12-18T00:22:11Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 45,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 622,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 63.2,
-   "mem": 82.4,
-   "swap": 5.08,
-   "st": 195991,
-   "sl": 451140,
-   "run": 2,
-   "alerts": 2,
-   "team": 0
-  },
-  {
-   "t": "2026-12-18T00:23:07Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 45,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 622,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 63.0,
-   "mem": 85.5,
-   "swap": 5.46,
-   "st": 195991,
-   "sl": 451140,
-   "run": 2,
-   "alerts": 3,
-   "team": 0
-  },
-  {
-   "t": "2026-12-18T00:24:08Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 45,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 622,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 61.8,
-   "mem": 81.3,
-   "swap": 5.73,
-   "st": 195991,
-   "sl": 451140,
-   "run": 2,
-   "alerts": 3,
-   "team": 0
-  },
   {
    "t": "2026-12-18T00:25:10Z",
    "h_rpm": 0.0,
@@ -5813,6 +5668,228 @@
    "disk": 56.2,
    "mem": 82.4,
    "swap": 4.83,
+   "st": 195991,
+   "sl": 451140,
+   "run": 2,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-18T00:58:17Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 45,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 61.2,
+   "mem": 76.4,
+   "swap": 4.73,
+   "st": 195991,
+   "sl": 451140,
+   "run": 2,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-18T00:59:18Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 45,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 68.6,
+   "mem": 84.8,
+   "swap": 4.59,
+   "st": 195991,
+   "sl": 451140,
+   "run": 2,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-18T01:02:05Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 45,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 68.8,
+   "mem": 85.4,
+   "swap": 5.18,
+   "st": 195991,
+   "sl": 451140,
+   "run": 3,
+   "alerts": 1,
+   "team": 0
+  },
+  {
+   "t": "2026-12-18T01:03:02Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 45,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 67.5,
+   "mem": 82.2,
+   "swap": 6.38,
+   "st": 195991,
+   "sl": 451140,
+   "run": 2,
+   "alerts": 2,
+   "team": 0
+  },
+  {
+   "t": "2026-12-18T01:06:08Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 45,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 622,
+   "te_fl": 0,
+   "te_h": 0,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 67.6,
+   "mem": 82.4,
+   "swap": 6.35,
    "st": 195991,
    "sl": 451140,
    "run": 2,
