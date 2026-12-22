@@ -1,6 +1,6 @@
 {
  "schema": "lawrank-progress status 2",
- "generated_at": "2026-12-22T21:25:00Z",
+ "generated_at": "2026-12-22T21:35:00Z",
  "project": {
   "name": "Law review subject tags",
   "tagline": "Every law review paper on our list gets its abstract or first pages; our own model then tags each paper with its subjects, and the tags go paper -> professor -> school on the law school rankings site.",
@@ -27,7 +27,7 @@
   ]
  },
  "headline": {
-  "sentence": "Phase 2 of 5 (Labels) is the focus now: Silver S1 coding at 317 of 317 units; TEST coding at 773 of 861 units. Phase 1 (Collect) and Phase 3 (Model) keep running beside it. 2 of 2 jobs that must keep running are running. Next milestone: the v0.9 beta, estimated 2026-11-22 to 2026-12-02.",
+  "sentence": "Phase 2 of 5 (Labels) is the focus now: TEST coding at 776 of 861 units, done about 2026-12-23 to 2026-12-24. Phase 1 (Collect) keeps running beside it. 2 of 2 jobs that must keep running are running. Next milestone: the v0.9 beta.",
   "focus_phase": "p2",
   "must_up": 2,
   "must_total": 2,
@@ -46,14 +46,14 @@
    "id": "p1",
    "n": 1,
    "name": "Collect",
-   "goal": "Every paper on the list (583,596 papers in 457 journals) gets its abstract, or the text of its first pages, from the journal's own site, its school's repository, a Wayback Machine copy, or an open scholarly source.",
+   "goal": "As many of the 583,596 papers on the list as possible (the goal is nearly all, with steady progress) get a title plus an abstract or their first pages: from journals' own sites, school repositories, Wayback copies, open scholarly sources, Common Crawl copies, HathiTrust and the owner's own downloads.",
    "status": "running",
    "estimate": {
     "id": "collection",
-    "what": "Collection finishes (harvest gaps queue and CORE lane)",
-    "from": "2026-11-27",
-    "to": "2026-12-18",
-    "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+    "what": "Collection finishes (the harvest's gaps queue; the CORE lane's list finished on 2026-12-13)",
+    "from": null,
+    "to": null,
+    "assumes": "No date. The CORE lane finished its list on 2026-12-13. The harvest's last step had 92,130 papers left on 2026-12-21, plus 3,989 set aside for now. In the two weeks to 2026-12-21 it tried about 72 of them a day and found a text for about 22 a day; the queue fell by only 30-40 a day, because each daily re-plan puts some papers back. Most of them need a Wayback listing page, and archive.org keeps answering busy. A date comes back when the pace changes. The beta does not wait for the collection."
    },
    "is_focus": false,
    "steps": [
@@ -118,12 +118,63 @@
      }
     },
     {
+     "id": "p1-cc",
+     "name": "Common Crawl copies",
+     "status": "done",
+     "job": "cclane",
+     "detail": "Copies of journal pages stored by Common Crawl: every one of its 57,713 papers was looked up.",
+     "needs": "",
+     "date": "2026-11-23",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": {
+       "done": 57713,
+       "total": 57713,
+       "unit": "papers",
+       "pct": 100.0
+      },
+      "eta": null,
+      "last_activity": "2026-11-23T22:21:36Z"
+     }
+    },
+    {
+     "id": "p1-ejc",
+     "name": "Early Journal Content (volumes from 1922 and earlier)",
+     "status": "done",
+     "job": "ejclane",
+     "detail": "Scanned volumes from 1922 and earlier on archive.org: 2,472 texts for the 2,673 papers it looked up.",
+     "needs": "",
+     "date": "2026-11-25",
+     "live": {
+      "state": "finished",
+      "health": "ok",
+      "progress": {
+       "done": 2673,
+       "total": 2673,
+       "unit": "targets",
+       "pct": 100.0
+      },
+      "eta": null,
+      "last_activity": "2026-11-25T21:12:48Z"
+     }
+    },
+    {
+     "id": "p1-hathi",
+     "name": "HathiTrust page word lists",
+     "status": "done",
+     "detail": "Word lists of each paper's own first 10 pages, found inside HathiTrust's digitized volumes by first-page number or by title, count as first pages, marked partial: 10,185 papers newly over the bar. A corrected second run is planned.",
+     "needs": "",
+     "date": "2026-12-02"
+    },
+    {
      "id": "p1-core",
      "name": "CORE lane",
-     "status": "running",
+     "status": "done",
      "job": "core",
-     "detail": "Looks up the papers still without a text in CORE, by OAI id, DOI or title.",
-     "needs": "Keeps running (the always-on supervisor restarts it); about 2-3 weeks at the pace of 2026-11-13.",
+     "detail": "Asked CORE about the papers still without a text: first the list of 11 November, then from 29 November a shorter list in a better order (121,457 papers; papers that already had a text from another source, and papers held out for the test, were left out). Every paper on it was settled by 2026-12-13. In all, CORE gave a text for 87,003 papers and a PDF link only for 17,486 more.",
+     "needs": "Nothing is queued. One optional step is the owner's: asking CORE, last, about the papers held out for the test (about 7,000; about half a day).",
+     "date": "2026-12-13",
      "live": {
       "state": "finished",
       "health": "ok",
@@ -142,8 +193,8 @@
      "name": "Journal harvest",
      "status": "running",
      "job": "harvest",
-     "detail": "Journals' own sites, school repositories and Wayback copies; one request at a time per site, about 15-25 requests a minute in all (archive.org allows about 15 a minute).",
-     "needs": "Keeps running until its gaps queue is empty (the always-on supervisor restarts it).",
+     "detail": "Journals' own sites, school repositories and Wayback copies, one request at a time per site. All 536 journal passes are done; only the gaps queue is left (92,130 papers, plus 3,989 set aside for now, on 2026-12-21). From 2026-12-09 to 2026-12-21 it made about 60 to 500 requests a day: archive.org keeps answering busy to the Wayback listing pages most of these papers need, and after each busy answer the harvest waits 10 minutes to 2 hours before asking for one again.",
+     "needs": "Keeps running (the always-on supervisor restarts it), but its queue falls by only 30-40 papers a day, so it has no end date until the pace changes.",
      "live": {
       "state": "running",
       "health": "critical",
@@ -153,32 +204,66 @@
      }
     },
     {
+     "id": "p1-open",
+     "name": "Open-sites lane",
+     "status": "later",
+     "job": "openlane",
+     "detail": "Polite downloads of papers' PDFs from open sites that allow robots (no Wayback copies).",
+     "needs": "The owner looks at it and restarts it: it stopped itself on 2026-11-28 when a second site blocked it within an hour (about 2,000 papers wait for it).",
+     "live": {
+      "state": "stopped",
+      "health": "warn",
+      "progress": null,
+      "eta": null,
+      "last_activity": "2026-11-28T15:38:37Z"
+     }
+    },
+    {
+     "id": "p1-leads",
+     "name": "Leads lane",
+     "status": "later",
+     "detail": "A few journal sites outside the harvest's reach, with checks at every redirect; one run on 2026-12-01.",
+     "needs": "A fix to its check that papers held out for the test are never read, paused until the TEST freeze."
+    },
+    {
      "id": "p1-gap",
      "name": "Count what is still missing",
-     "status": "next",
-     "detail": "The exact number of papers still without a text, by journal and reason; then decide on the last gap.",
-     "needs": "The harvest and the CORE lane finished."
+     "status": "running",
+     "detail": "Counted, and recounted every day by the harvest: on 2026-12-21, 321,028 of 583,596 papers (55.0%) had a usable abstract or first pages by its count. The project's fuller evidence count of 2026-12-02 found 336,955 (57.7%) over the bar, counting partial texts, with a reason for every paper below it. Then decide on the last gap.",
+     "needs": "The harvest finished (the CORE lane has finished); a daily refresh of the fuller count waits for the owner to switch it on.",
+     "date": "2026-12-02"
     }
    ],
    "current_steps": [
-    "p1-core",
-    "p1-harvest"
+    "p1-harvest",
+    "p1-gap"
    ],
-   "steps_done": 4,
-   "steps_total": 7
+   "steps_done": 8,
+   "steps_total": 12
   },
   {
    "id": "p2",
    "n": 2,
    "name": "Labels",
-   "goal": "Subject labels to train and test the model: taxonomy 0.2.2 (78 subjects in 15 groups), coded by independent Claude coders, with adjudication where three coders read a paper.",
+   "goal": "Subject labels to train and test the model: taxonomy 0.2.2 (78 subjects in 15 groups), coded by independent Claude coders, with adjudication where three coders read a paper. Claude also audits its own labels; nobody labels by hand.",
    "status": "running",
    "estimate": {
-    "id": "s1",
-    "what": "Silver S1 coded",
-    "from": "2026-11-17",
-    "to": "2026-11-21",
-    "assumes": "About 7 five-hour usage windows (5.6 for the 10,000 papers, 1.1 for the doubled 2,000), one or two dedicated windows a day."
+    "id": "test",
+    "what": "TEST coding finished",
+    "from": "2026-12-23",
+    "to": "2026-12-24",
+    "from_at": "2026-12-24T04:24:22Z",
+    "to_at": "2026-12-24T14:58:04Z",
+    "live": true,
+    "done": false,
+    "at": "2026-12-22T21:35:00Z",
+    "units_left": 85,
+    "units_total": 861,
+    "per_day": {
+     "last_24h": 79.0,
+     "last_48h": 65.0
+    },
+    "assumes": "Live from the coding run: 85 of 861 units left at 14:35 MST on 2026-12-22: 52 in test_only, then 33 in test_only_double. Pace: 79 units in the last 24 hours and 65 a day over the last 48 hours (the earlier date uses the faster pace, the later the slower). The 33 in test_only_double may start only 5 hours after the last test_only unit, then at the next scheduled relaunch (up to 5 hours more). The pace is set by the five-hour usage windows; more coders in parallel add nothing."
    },
    "is_focus": true,
    "steps": [
@@ -221,10 +306,11 @@
     {
      "id": "p2-s1",
      "name": "Silver S1 coding (training labels)",
-     "status": "running",
+     "status": "done",
      "job": "coding_s1",
-     "detail": "10,000 training papers, one coder each; 2,000 of them coded a second time in a later window (SILVER-VAL).",
-     "needs": "About 7-8 five-hour usage windows (about 40 units a window), one coding workflow per window; the doubled 2,000 only in a window after the first pass is final.",
+     "detail": "10,000 training papers, one coder each (264 batches, final on 2026-11-24); 2,000 of them coded a second time in a later window (53 batches, final on 2026-11-29; SILVER-VAL).",
+     "needs": "",
+     "date": "2026-11-29",
      "live": {
       "state": "finished",
       "health": "ok",
@@ -243,60 +329,66 @@
      "name": "TEST coding",
      "status": "running",
      "job": "coding_test",
-     "detail": "Paused on 2026-11-13 after its first 25 batches, then coded again beside silver S1. TEST stays sealed until the final report: only counts are shown.",
-     "needs": "About 14 more usage windows (an estimate).",
+     "detail": "Coded by Claude and sealed: only counts are shown. The main set (119 batches, 3 coders and an adjudicator each) is final since 2026-12-07, and its 5% retest since 2026-12-21. Left: the one-coder stage (test_only, 328 batches of 37-38 papers) and 10% of it coded a second time in a later window (test_only_double, 33 batches).",
+     "needs": "The rest of the one-coder stage, then the 33 batches coded a second time, which may start only 5 hours after its last unit, at the next scheduled relaunch. The live estimate on the TEST coding card follows the pace, which the five-hour usage windows set.",
      "live": {
       "state": "running",
       "health": "ok",
       "progress": {
-       "done": 773,
+       "done": 776,
        "total": 861,
        "unit": "coding units",
-       "pct": 89.78
+       "pct": 90.13
       },
       "eta": {
-       "seconds": 100042,
-       "at": "2026-12-24T01:12:22Z",
-       "basis": "units finished in the last 24 hours (usage windows decide)"
+       "seconds": 110961,
+       "at": "2026-12-24T04:24:22Z",
+       "basis": "the earliest day of the live estimate (2026-12-23 to 2026-12-24); usage windows decide"
       },
-      "last_activity": "2026-12-22T21:24:57Z"
+      "last_activity": "2026-12-22T21:28:18Z"
      }
+    },
+    {
+     "id": "p2-freeze",
+     "name": "TEST labels frozen",
+     "status": "next",
+     "detail": "The labels are fixed: TEST, its one-coder stage and their repeats final, and the checks the protocol requires done. Only then is the model's training package refreshed with the final labels.",
+     "needs": "TEST coding finished (see its live estimate), then the checks the protocol requires before the freeze; no date yet."
     },
     {
      "id": "p2-more",
      "name": "More silver (S2, S3)",
      "status": "later",
      "detail": "More training labels, coded the same way as S1; a fourth set only if the third still helps.",
-     "needs": "The contest's first results."
+     "needs": "After the TEST freeze (until then every Claude coding window goes to TEST); S2 and S3 feed the finalist stage of training."
     }
    ],
    "current_steps": [
-    "p2-s1",
     "p2-test"
    ],
-   "steps_done": 3,
-   "steps_total": 6
+   "steps_done": 4,
+   "steps_total": 7
   },
   {
    "id": "p3",
    "n": 3,
    "name": "Model",
-   "goal": "Our own model: an abstract or first pages in, ranked subject tags out. Four of our architectures compete; a pre-registered rule picks the winner on DEV.",
-   "status": "running",
+   "goal": "Our own model: an abstract or first pages in, ranked subject tags out. The candidates (our four designs, and CLARK on open backbones of up to 72 billion parameters) train only on Claude-coded labels, the big ones on a GPU cluster; a pre-registered rule picks the largest model in DEV's top set that passes every check.",
+   "status": "next",
    "estimate": {
     "id": "training",
-    "what": "Contest trained on S1 and the winner chosen on DEV",
-    "from": "2026-11-19",
-    "to": "2026-11-26",
-    "assumes": "2-4 days of training on this Mac after S1, one model job at a time. ULMFiT's language model pretrains first: it started on 2026-11-15, and its own estimate for the forward direction was about 20 h."
+    "what": "Model training on a GPU cluster, through the choice on DEV",
+    "from": null,
+    "to": null,
+    "assumes": "No date. By the owner's ruling, training starts only after TEST is frozen, and the freeze waits for TEST coding and for the checks the protocol requires, which have no measured pace. Then the training package is refreshed with the final labels (its training stages are still to be written), registered, and started by the owner after a measurement job, a smoke test and a cluster check. Nothing has run on the cluster yet, so there is no measured training pace."
    },
    "is_focus": false,
    "steps": [
     {
      "id": "p3-arch",
-     "name": "Four architectures built and tested",
+     "name": "Candidate models registered",
      "status": "done",
-     "detail": "CLARK, ULMFiT AWD-LSTM, GAN-BERT-CLARK and CLARK-G; none trained on real labels yet.",
+     "detail": "Our four designs (CLARK, ULMFiT AWD-LSTM, GAN-BERT-CLARK and CLARK-G) and CLARK on larger open backbones (from 7 to 72 billion parameters, plus two large encoders): 18 registered candidates may win. None is trained on real labels yet.",
      "needs": ""
     },
     {
@@ -320,16 +412,16 @@
      "name": "Preview model reviewed",
      "status": "done",
      "date": "2026-11-15",
-     "detail": "The no-pilot twin is the one served: cross-fitted DEV lenient rank-1 91.6% (95% interval 89.8-93.4%), and it read 10 real PDFs correctly. Never a contest entry; its numbers are never the paper's.",
+     "detail": "Preview v2 has served the private test page since 2026-11-17. It is trained on silver labels only (it never saw DEV) and replaced the first preview under the registered serving rule. Never a contest entry.",
      "needs": ""
     },
     {
      "id": "p3-private",
      "name": "Private test page over Tailscale",
-     "status": "running",
+     "status": "done",
      "date": "2026-11-15",
      "job": "preview",
-     "detail": "Opens only on the owner's own devices; the supervisor keeps it running. A Hugging Face Space was refused: it needs a paid plan, and the owner pays nothing extra.",
+     "detail": "Opens only on the owner's own devices; built on 2026-11-15, it keeps serving (the supervisor keeps it running). A Hugging Face Space was refused: it needs a paid plan, and the owner pays nothing extra.",
      "needs": "",
      "live": {
       "state": "serving",
@@ -342,10 +434,10 @@
     {
      "id": "p3-lm",
      "name": "Language-model pretraining (ULMFiT)",
-     "status": "running",
-     "date": "2026-11-17",
+     "status": "done",
+     "date": "2026-11-19",
      "job": "ulmfit_lm",
-     "detail": "ULMFiT's AWD-LSTM language models pretrain on the GPU on clean pool v3 (151,998 papers; every text with a near-duplicate of a held-out paper removed under the owner's strict leak rule, and the quality-flagged texts removed); restarted from scratch 2026-11-17 17:33, forward then backward, about a day each while the Mac is awake.",
+     "detail": "ULMFiT's AWD-LSTM language models, forward and backward, pretrained on the GPU on clean pool v3 (151,998 papers; every text with a near-duplicate of a held-out paper removed under the owner's strict leak rule, and the quality-flagged texts removed); finished on 2026-11-19 at 21:24 MST.",
      "needs": "",
      "live": {
       "state": "finished",
@@ -357,121 +449,100 @@
     },
     {
      "id": "p3-train",
-     "name": "Contest training on silver S1",
+     "name": "Training on a GPU cluster",
      "status": "next",
-     "detail": "Each architecture trained on the S1 labels.",
-     "needs": "Silver S1 coded and ULMFiT's language model pretrained; one model job at a time, and the harvest keeps memory priority. About 2-4 days on this Mac."
+     "detail": "The candidates train in registered stages: a first screen on silver S1, then finalists on more silver, and the final models. No candidate has been trained yet: on 2026-11-22 the owner sent model training to a GPU cluster, and an interim check of one design on this Mac was stopped before it finished. After that, only the learning curve's reference models were trained here, on silver S1, until the first pass of S1 was final on 2026-11-24.",
+     "needs": "The TEST freeze (the owner's ruling). Then the training package is refreshed with the final labels and registered, and the owner starts it; its training stages are still to be written. A measurement job, a smoke test and a check that the cluster matches this Mac come first."
     },
     {
      "id": "p3-choose",
      "name": "Choose the winner on DEV",
      "status": "next",
-     "detail": "The registered selection rule, on the complete DEV set.",
-     "needs": "Contest training done."
+     "detail": "The registered rule on DEV: the largest model in DEV's top set that passes every check wins; the cheapest eligible one becomes the compact model.",
+     "needs": "The finalists trained (they need silver S2 and S3, not coded yet)."
     },
     {
      "id": "p3-tag",
-     "name": "Tag every paper that has a text",
+     "name": "Tag every paper over the bar",
      "status": "next",
-     "detail": "The winner tags every paper that has a text.",
-     "needs": "The winner. Papers that get a text later are tagged when the collection ends."
+     "detail": "The chosen model tags every paper with a title plus an abstract or its first 10 pages; title-only papers get no model tag.",
+     "needs": "The chosen model; papers held out for the test only after the TEST freeze. Papers that get a text later are tagged when the collection ends."
     }
    ],
-   "current_steps": [
-    "p3-private",
-    "p3-lm"
-   ],
-   "steps_done": 4,
+   "current_steps": [],
+   "steps_done": 6,
    "steps_total": 9
   },
   {
    "id": "p4",
    "n": 4,
    "name": "Beta release (v0.9)",
-   "goal": "A working product to audit: the contest winner, trained on silver S1 and chosen on DEV, tags every paper that has a text; served on the private test page (over Tailscale), with its DEV numbers; the owner's audit opens.",
+   "goal": "A first working product on the rankings site: the preview model's subject tags for every paper over the bar (a title plus an abstract or its first 10 pages), marked preview, with coverage shown. Papers held out for the test are tagged only after the TEST freeze. Claude checks the tags with its own pre-registered audit; nobody labels by hand.",
    "status": "next",
    "estimate": {
     "id": "beta",
-    "what": "v0.9 beta",
-    "from": "2026-11-22",
-    "to": "2026-12-02",
-    "assumes": "S1 and the contest as above; then about a day to tag every paper that has a text by then and a day to serve it with its DEV numbers. It does not wait for the collection: papers that get a text later are tagged again when the collection ends."
+    "what": "v0.9 beta: preview tags from our own model on the rankings site",
+    "from": null,
+    "to": null,
+    "assumes": "No date. Built after the TEST freeze: until then every Claude coding window goes to TEST, and papers held out for the test stay untagged. The freeze comes after TEST coding (see its live estimate) and the checks the protocol requires, which have no measured pace yet. Guessed, not measured: about half a day of Claude work, with 10 hours of encoding on the Mac, for the papers already in the corpus (about 183,600 tags); then, once a protocol amendment is registered, about a day, with 12 hours of encoding, for about 90,000 more texts."
    },
    "is_focus": false,
    "steps": [
     {
-     "id": "p4-model",
-     "name": "Winner trained on silver S1, chosen on DEV",
-     "status": "next",
-     "needs": "Phase 3 training and choice."
-    },
-    {
      "id": "p4-tags",
-     "name": "Tags for every paper that has a text by then",
+     "name": "Preview tags for every paper over the bar",
      "status": "next",
-     "needs": "The winner (papers that get a text later are tagged again for v1.0)."
+     "needs": "The TEST freeze: until then every Claude coding window goes to TEST, and papers held out for the test stay untagged."
     },
     {
      "id": "p4-serve",
-     "name": "Served on the private test page (Tailscale)",
+     "name": "Tags on the rankings site, marked preview, with coverage shown",
      "status": "next",
-     "needs": "The winner. The test page already runs; a Hugging Face Space needs a paid plan, so there is none."
-    },
-    {
-     "id": "p4-numbers",
-     "name": "DEV numbers published with the beta",
-     "status": "next",
-     "needs": "The choice on DEV."
+     "needs": "The preview tags (the owner approved preview tags on the site)."
     },
     {
      "id": "p4-audit",
-     "name": "The owner's audit opened",
+     "name": "Claude's self-audit of the preview tags",
      "status": "next",
-     "needs": "The beta served; the audit frames are already designed."
+     "needs": "The tags. Designed and registered before any result is seen; reported as agreement with Claude's own labels, never as accuracy. The owner reviews nothing (his own check at the end is optional)."
     }
    ],
    "current_steps": [],
    "steps_done": 0,
-   "steps_total": 5
+   "steps_total": 3
   },
   {
    "id": "p5",
    "n": 5,
    "name": "v1.0 public release",
-   "goal": "The finished, public version: TEST numbers, the paper, the model and dataset on Hugging Face, and the public site with the tags.",
+   "goal": "The finished, public version: the chosen model scored once on TEST, the rankings site tagged with it, and the model released on Hugging Face with model and data cards after the release checks and the owner's go. Texts are never released.",
    "status": "later",
    "estimate": {
     "id": "v1",
     "what": "v1.0 public release",
-    "from": "2027-01",
-    "to": "2027-04",
-    "assumes": "TEST scored once, the owner's audit, the paper written; the original 26-week plan froze the labels by 2027-04-04."
+    "from": null,
+    "to": null,
+    "assumes": "No date. It needs everything in the training estimate, then the finalist stages (after more silver coding), the final models, one scoring on TEST and tags for every paper over the bar; then the release checks and the owner's go. An older plan (2026-11-30) put the TEST scoring about mid-February 2027, but it assumed a freeze on 2026-12-11 to 12-20 with the training package built before it; neither holds now."
    },
    "is_focus": false,
    "steps": [
     {
      "id": "p5-test",
-     "name": "TEST coded and scored once",
+     "name": "Final model scored once on TEST",
      "status": "later",
-     "needs": "TEST coding finished; the final model frozen."
+     "needs": "The TEST freeze (it now comes before training) and the final model chosen and frozen."
     },
     {
      "id": "p5-audit",
-     "name": "Audit corrections folded in",
+     "name": "Claude's self-audit reported",
      "status": "later",
-     "needs": "The owner's audit."
-    },
-    {
-     "id": "p5-paper",
-     "name": "The paper",
-     "status": "later",
-     "needs": "TEST numbers and the audit."
+     "needs": "The final tags. The owner labels nothing; his own check at the end is optional."
     },
     {
      "id": "p5-hf",
-     "name": "Model and dataset on Hugging Face",
+     "name": "Model on Hugging Face with model and data cards",
      "status": "later",
-     "needs": "The paper's numbers; the dataset shares texts only as licensing allows."
+     "needs": "An extraction and membership probe, the licence table and the owner's go; texts are never released."
     },
     {
      "id": "p5-site",
@@ -482,19 +553,19 @@
    ],
    "current_steps": [],
    "steps_done": 0,
-   "steps_total": 5
+   "steps_total": 4
   }
  ],
  "beta": {
   "version": "v0.9",
   "name": "Beta",
-  "definition": "The contest winner, trained on silver S1 and chosen on DEV, tagging every paper that has a text; served on the private test page (over Tailscale), with its DEV numbers; and the owner's audit opened.",
+  "definition": "The preview model's subject tags for every paper over the bar (a title plus an abstract or its first 10 pages) on the rankings site, marked preview, with coverage shown; papers held out for the test tagged only after the TEST freeze; and Claude's own audit of the tags reported.",
   "estimate": {
    "id": "beta",
-   "what": "v0.9 beta",
-   "from": "2026-11-22",
-   "to": "2026-12-02",
-   "assumes": "S1 and the contest as above; then about a day to tag every paper that has a text by then and a day to serve it with its DEV numbers. It does not wait for the collection: papers that get a text later are tagged again when the collection ends."
+   "what": "v0.9 beta: preview tags from our own model on the rankings site",
+   "from": null,
+   "to": null,
+   "assumes": "No date. Built after the TEST freeze: until then every Claude coding window goes to TEST, and papers held out for the test stay untagged. The freeze comes after TEST coding (see its live estimate) and the checks the protocol requires, which have no measured pace yet. Guessed, not measured: about half a day of Claude work, with 10 hours of encoding on the Mac, for the papers already in the corpus (about 183,600 tags); then, once a protocol amendment is registered, about a day, with 12 hours of encoding, for about 90,000 more texts."
   },
   "checklist": [
    {
@@ -516,29 +587,25 @@
     "auto_met": true
    },
    {
-    "text": "Contest models trained on silver S1",
+    "text": "TEST coding finished (sealed until scored)",
     "done": false,
-    "auto": "contest_trained",
+    "auto": "test_complete",
     "auto_met": false
    },
    {
-    "text": "Winner chosen on DEV by the registered rule",
+    "text": "TEST labels frozen (after the checks the protocol requires)",
     "done": false
    },
    {
-    "text": "Every paper that has a text tagged",
+    "text": "Preview tags for every paper over the bar",
     "done": false
    },
    {
-    "text": "Served on the private test page (Tailscale)",
+    "text": "Tags on the rankings site, marked preview, with coverage shown",
     "done": false
    },
    {
-    "text": "DEV numbers written up with the beta",
-    "done": false
-   },
-   {
-    "text": "The owner's audit opened",
+    "text": "Claude's self-audit of the preview tags reported (as agreement with Claude's labels)",
     "done": false
    }
   ],
@@ -547,13 +614,13 @@
  "v1": {
   "version": "v1.0",
   "name": "Public release",
-  "definition": "TEST numbers, the paper, the model and dataset on Hugging Face, and the public site.",
+  "definition": "The chosen model scored once on TEST, every paper over the bar tagged with it on the public rankings site, and the model on Hugging Face with model and data cards (never the texts), after the release checks and the owner's go.",
   "estimate": {
    "id": "v1",
    "what": "v1.0 public release",
-   "from": "2027-01",
-   "to": "2027-04",
-   "assumes": "TEST scored once, the owner's audit, the paper written; the original 26-week plan froze the labels by 2027-04-04."
+   "from": null,
+   "to": null,
+   "assumes": "No date. It needs everything in the training estimate, then the finalist stages (after more silver coding), the final models, one scoring on TEST and tags for every paper over the bar; then the release checks and the owner's go. An older plan (2026-11-30) put the TEST scoring about mid-February 2027, but it assumed a freeze on 2026-12-11 to 12-20 with the training package built before it; neither holds now."
   },
   "checklist": [
    {
@@ -563,33 +630,45 @@
     "auto_met": false
    },
    {
-    "text": "Papers that got a text after the beta tagged",
+    "text": "Training package refreshed with the final labels, registered and started on a GPU cluster",
     "done": false
    },
    {
-    "text": "TEST coding finished (sealed until scored)",
+    "text": "Bring-up checks passed: a measurement job, a smoke test and a check that the cluster matches this Mac",
+    "done": false
+   },
+   {
+    "text": "Candidates trained on silver S1 (the first screen)",
     "done": false,
-    "auto": "test_complete",
+    "auto": "contest_trained",
     "auto_met": false
+   },
+   {
+    "text": "More silver coded (S2, S3) for the finalists",
+    "done": false
+   },
+   {
+    "text": "Model chosen on DEV by the registered rule",
+    "done": false
    },
    {
     "text": "Final model scored once on TEST",
     "done": false
    },
    {
-    "text": "Audit corrections folded in",
+    "text": "Every paper over the bar tagged with the chosen model",
     "done": false
    },
    {
-    "text": "The paper written",
+    "text": "Release checks passed (an extraction and membership probe, the licence table) and the owner's go",
     "done": false
    },
    {
-    "text": "Model and dataset cards on Hugging Face",
+    "text": "Model on Hugging Face with model and data cards (no texts)",
     "done": false
    },
    {
-    "text": "Tags on the public rankings site",
+    "text": "Final tags on the public rankings site",
     "done": false
    }
   ],
@@ -598,52 +677,73 @@
  "estimates": [
   {
    "id": "s2",
-   "what": "Semantic Scholar read finishes",
+   "what": "Semantic Scholar read finished",
    "from": "2026-11-13",
-   "to": "2026-11-14",
-   "assumes": "5 of the 330 full-text parts were left at 16:15 MST on 11-13 (35-70 s a part when the API is not pausing the read), then the pairing step writes the side store."
+   "to": "2026-11-13",
+   "done": true,
+   "assumes": "Finished on 2026-11-13: all 420 parts read and paired; 249,098 papers matched."
   },
   {
    "id": "collection",
-   "what": "Collection finishes (harvest gaps queue and CORE lane)",
-   "from": "2026-11-27",
-   "to": "2026-12-18",
-   "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+   "what": "Collection finishes (the harvest's gaps queue; the CORE lane's list finished on 2026-12-13)",
+   "from": null,
+   "to": null,
+   "assumes": "No date. The CORE lane finished its list on 2026-12-13. The harvest's last step had 92,130 papers left on 2026-12-21, plus 3,989 set aside for now. In the two weeks to 2026-12-21 it tried about 72 of them a day and found a text for about 22 a day; the queue fell by only 30-40 a day, because each daily re-plan puts some papers back. Most of them need a Wayback listing page, and archive.org keeps answering busy. A date comes back when the pace changes. The beta does not wait for the collection."
+  },
+  {
+   "id": "core_list",
+   "what": "The CORE lane's list",
+   "from": "2026-12-13",
+   "to": "2026-12-13",
+   "done": true,
+   "assumes": "Finished: every paper on its list (121,457 papers, in place since 2026-11-29) was settled by 2026-12-13; each start since then finds nothing left and sends no request. Not counted: the owner's optional last step, which asks CORE about the papers held out for the test."
   },
   {
    "id": "s1",
    "what": "Silver S1 coded",
-   "from": "2026-11-17",
-   "to": "2026-11-21",
-   "assumes": "About 7 five-hour usage windows (5.6 for the 10,000 papers, 1.1 for the doubled 2,000), one or two dedicated windows a day."
+   "from": "2026-11-29",
+   "to": "2026-11-29",
+   "done": true,
+   "assumes": "Finished: the first pass (10,000 papers in 264 batches, one coder each) was final on 2026-11-24, and the 2,000 papers coded a second time in a later window (53 batches) on 2026-11-29: 317 of 317 units."
   },
   {
    "id": "training",
-   "what": "Contest trained on S1 and the winner chosen on DEV",
-   "from": "2026-11-19",
-   "to": "2026-11-26",
-   "assumes": "2-4 days of training on this Mac after S1, one model job at a time. ULMFiT's language model pretrains first: it started on 2026-11-15, and its own estimate for the forward direction was about 20 h."
+   "what": "Model training on a GPU cluster, through the choice on DEV",
+   "from": null,
+   "to": null,
+   "assumes": "No date. By the owner's ruling, training starts only after TEST is frozen, and the freeze waits for TEST coding and for the checks the protocol requires, which have no measured pace. Then the training package is refreshed with the final labels (its training stages are still to be written), registered, and started by the owner after a measurement job, a smoke test and a cluster check. Nothing has run on the cluster yet, so there is no measured training pace."
   },
   {
    "id": "beta",
-   "what": "v0.9 beta",
-   "from": "2026-11-22",
-   "to": "2026-12-02",
-   "assumes": "S1 and the contest as above; then about a day to tag every paper that has a text by then and a day to serve it with its DEV numbers. It does not wait for the collection: papers that get a text later are tagged again when the collection ends."
+   "what": "v0.9 beta: preview tags from our own model on the rankings site",
+   "from": null,
+   "to": null,
+   "assumes": "No date. Built after the TEST freeze: until then every Claude coding window goes to TEST, and papers held out for the test stay untagged. The freeze comes after TEST coding (see its live estimate) and the checks the protocol requires, which have no measured pace yet. Guessed, not measured: about half a day of Claude work, with 10 hours of encoding on the Mac, for the papers already in the corpus (about 183,600 tags); then, once a protocol amendment is registered, about a day, with 12 hours of encoding, for about 90,000 more texts."
   },
   {
    "id": "test",
    "what": "TEST coding finished",
-   "from": "2026-11-26",
-   "to": "2026-12-10",
-   "assumes": "About 14 more usage windows after S1 (102 of 861 TEST units were done on 11-13)."
+   "from": "2026-12-23",
+   "to": "2026-12-24",
+   "from_at": "2026-12-24T04:24:22Z",
+   "to_at": "2026-12-24T14:58:04Z",
+   "live": true,
+   "done": false,
+   "at": "2026-12-22T21:35:00Z",
+   "units_left": 85,
+   "units_total": 861,
+   "per_day": {
+    "last_24h": 79.0,
+    "last_48h": 65.0
+   },
+   "assumes": "Live from the coding run: 85 of 861 units left at 14:35 MST on 2026-12-22: 52 in test_only, then 33 in test_only_double. Pace: 79 units in the last 24 hours and 65 a day over the last 48 hours (the earlier date uses the faster pace, the later the slower). The 33 in test_only_double may start only 5 hours after the last test_only unit, then at the next scheduled relaunch (up to 5 hours more). The pace is set by the five-hour usage windows; more coders in parallel add nothing."
   },
   {
    "id": "v1",
    "what": "v1.0 public release",
-   "from": "2027-01",
-   "to": "2027-04",
-   "assumes": "TEST scored once, the owner's audit, the paper written; the original 26-week plan froze the labels by 2027-04-04."
+   "from": null,
+   "to": null,
+   "assumes": "No date. It needs everything in the training estimate, then the finalist stages (after more silver coding), the final models, one scoring on TEST and tags for every paper over the bar; then the release checks and the owner's go. An older plan (2026-11-30) put the TEST scoring about mid-February 2027, but it assumed a freeze on 2026-12-11 to 12-20 with the training package built before it; neither holds now."
   }
  ],
  "jobs": [
@@ -662,7 +762,7 @@
    "health": "critical",
    "running": true,
    "watcher_running": true,
-   "uptime_s": 81870,
+   "uptime_s": 82470,
    "last_activity": "2026-12-22T20:41:25Z",
    "rate": {
     "unit": "requests a minute",
@@ -698,7 +798,7 @@
    "progress": null,
    "queue": null,
    "eta": null,
-   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 238 requests, 111 records, 110 abstracts; gaps phase: 169 papers done (111 texts), 92,111 left, about 442.2 days left at 414.7 s each (3,992 skipped for now); workers: 1 working of 50; memory 81%, aiming at 90-95%",
+   "line": "passes 536 done, 0 running, 0 waiting (of 536); last 10 min: 0 requests (0 a minute), 0 records, 0 abstracts; this run: 238 requests, 111 records, 110 abstracts; gaps phase: 169 papers done (111 texts), 92,111 left, about 446.0 days left at 418.3 s each (3,992 skipped for now); workers: 1 working of 50; memory 76%, aiming at 90-95%",
    "details": [
     {
      "k": "journal passes",
@@ -706,7 +806,7 @@
     },
     {
      "k": "workers",
-     "v": "1 working of 50 (memory 77.6%, aiming at 90-95%)"
+     "v": "1 working of 50 (memory 75.4%, aiming at 90-95%)"
     },
     {
      "k": "sites paused or left alone",
@@ -725,13 +825,13 @@
    "spark": "h_left",
    "estimate": {
     "id": "collection",
-    "what": "Collection finishes (harvest gaps queue and CORE lane)",
-    "from": "2026-11-27",
-    "to": "2026-12-18",
-    "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+    "what": "Collection finishes (the harvest's gaps queue; the CORE lane's list finished on 2026-12-13)",
+    "from": null,
+    "to": null,
+    "assumes": "No date. The CORE lane finished its list on 2026-12-13. The harvest's last step had 92,130 papers left on 2026-12-21, plus 3,989 set aside for now. In the two weeks to 2026-12-21 it tried about 72 of them a day and found a text for about 22 a day; the queue fell by only 30-40 a day, because each daily re-plan puts some papers back. Most of them need a Wayback listing page, and archive.org keeps answering busy. A date comes back when the pace changes. The beta does not wait for the collection."
    },
    "now": {
-    "at": "2026-12-22T21:24:48Z",
+    "at": "2026-12-22T21:34:50Z",
     "step": "journal passes 536 of 536 done (0 running, 0 waiting); gaps beside the passes: ? papers left (? asked this run, ? texts); 1 of 50 workers working; archive.org at x4.0 of today's pace",
     "bars": [
      {
@@ -753,10 +853,10 @@
      {
       "id": "memory",
       "label": "memory in use (the pool aims at 90-95%)",
-      "done": 77.6,
+      "done": 75.4,
       "total": 100,
       "unit": "%",
-      "pct": 77.6
+      "pct": 75.4
      }
     ],
     "facts": [
@@ -825,7 +925,7 @@
      "parked": 0,
      "peak": 50,
      "start": 30,
-     "memory_pct": 77.6,
+     "memory_pct": 75.4,
      "aim_low_pct": 90.0,
      "aim_high_pct": 95.0,
      "adaptive": true
@@ -873,22 +973,22 @@
       "running": true,
       "state": "sleeping",
       "next_at": "2026-12-22T22:38:09Z",
-      "detail": "asks the harvest to save and plan again in 1 h 13 min (every 24 h), so new side-store lines are used",
+      "detail": "asks the harvest to save and plan again in 1 h 03 min (every 24 h), so new side-store lines are used",
       "pids": 1,
       "every_s": 86400
      }
     ]
    },
-   "line_at": "2026-12-22T21:20:17Z"
+   "line_at": "2026-12-22T21:30:19Z"
   },
   {
    "id": "core",
    "label": "CORE lane",
    "phase": "p1",
-   "what": "CORE lookups for papers still without a text.",
+   "what": "CORE lookups for papers still without a text; its list finished on 2026-12-13.",
    "must_keep_running": true,
    "must_continue": false,
-   "expected": "running",
+   "expected": "finished",
    "kept_alive_by": "the supervisor (restarts it within a few minutes; by hand: lawrank start core)",
    "check": "cd .recovery/s18/build/core && python3 -B -m corelane status",
    "stop": "lawrank stop core (nothing restarts it until lawrank start core)",
@@ -951,11 +1051,12 @@
    "notes": [],
    "spark": "c_done",
    "estimate": {
-    "id": "collection",
-    "what": "Collection finishes (harvest gaps queue and CORE lane)",
-    "from": "2026-11-27",
-    "to": "2026-12-18",
-    "assumes": "Rates measured on 2026-11-13: the harvest's gaps queue (about 207,500 papers) falls fast enough for about 2026-12-01, while the harvest's own estimate at 14 s a paper is about 2026-12-17 (it was 7 s a paper at noon; archive.org allows about 15 requests a minute); the CORE lane does 14-18 papers a minute for about 368,000 papers (2026-11-27 to 2026-12-02). About 10 days only if both run at their best measured pace. No long outage and no reinstall pause."
+    "id": "core_list",
+    "what": "The CORE lane's list",
+    "from": "2026-12-13",
+    "to": "2026-12-13",
+    "done": true,
+    "assumes": "Finished: every paper on its list (121,457 papers, in place since 2026-11-29) was settled by 2026-12-13; each start since then finds nothing left and sends no request. Not counted: the owner's optional last step, which asks CORE about the papers held out for the test."
    },
    "now": {
     "at": "2026-12-13T09:47:31Z",
@@ -1097,8 +1198,8 @@
       "name": "keep_core.sh",
       "running": true,
       "state": "sleeping",
-      "next_at": "2026-12-22T21:29:08Z",
-      "detail": "the CORE lane finished its list; it checks the list again in 4 min 8 s",
+      "next_at": "2026-12-22T21:39:22Z",
+      "detail": "the CORE lane finished its list; it checks the list again in 4 min 22 s",
       "pids": 1
      }
     ]
@@ -1108,7 +1209,7 @@
     "unit": "papers with a text found",
     "of": 355817
    },
-   "line_at": "2026-12-22T21:24:03Z"
+   "line_at": "2026-12-22T21:34:17Z"
   },
   {
    "id": "s2",
@@ -1173,10 +1274,11 @@
    "spark": "s2_parts",
    "estimate": {
     "id": "s2",
-    "what": "Semantic Scholar read finishes",
+    "what": "Semantic Scholar read finished",
     "from": "2026-11-13",
-    "to": "2026-11-14",
-    "assumes": "5 of the 330 full-text parts were left at 16:15 MST on 11-13 (35-70 s a part when the API is not pausing the read), then the pairing step writes the side store."
+    "to": "2026-11-13",
+    "done": true,
+    "assumes": "Finished on 2026-11-13: all 420 parts read and paired; 249,098 papers matched."
    },
    "now": {
     "at": "2026-11-14T00:31:43Z",
@@ -1260,11 +1362,11 @@
    "id": "coding_s1",
    "label": "Silver S1 coding",
    "phase": "p2",
-   "what": "One coder per paper; a unit is one coder agent reading one batch of 37-38 papers. Claude coding workflows, one per usage window.",
+   "what": "One coder per paper; a unit is one coder agent reading one batch of 37-38 papers. Coded by Claude coding workflows, one per usage window; finished on 2026-11-29.",
    "must_keep_running": false,
-   "must_continue": true,
-   "expected": "running",
-   "kept_alive_by": "a coding workflow launched at the start of each usage window (coding-run-v022, run silver_s1)",
+   "must_continue": false,
+   "expected": "finished",
+   "kept_alive_by": "nothing: it finished on 2026-11-29",
    "check": "python3 classifier/annotation/runs/coding_plan.py silver_s1",
    "stop": "",
    "state": "finished",
@@ -1286,6 +1388,10 @@
     {
      "label": "units (last 24 h)",
      "value": 0
+    },
+    {
+     "label": "units (last 48 h)",
+     "value": 0
     }
    ],
    "progress": {
@@ -1303,9 +1409,10 @@
    "estimate": {
     "id": "s1",
     "what": "Silver S1 coded",
-    "from": "2026-11-17",
-    "to": "2026-11-21",
-    "assumes": "About 7 five-hour usage windows (5.6 for the 10,000 papers, 1.1 for the doubled 2,000), one or two dedicated windows a day."
+    "from": "2026-11-29",
+    "to": "2026-11-29",
+    "done": true,
+    "assumes": "Finished: the first pass (10,000 papers in 264 batches, one coder each) was final on 2026-11-24, and the 2,000 papers coded a second time in a later window (53 batches) on 2026-11-29: 317 of 317 units."
    },
    "now": {
     "at": "2026-11-30T02:51:49Z",
@@ -1424,7 +1531,7 @@
       "items": 39
      }
     ],
-    "plan_at": "2026-12-22T15:34:54Z"
+    "plan_at": "2026-12-22T21:35:00Z"
    },
    "run": "silver_s1",
    "stages": [
@@ -1452,7 +1559,7 @@
    "id": "preview",
    "label": "Private test page (preview model)",
    "phase": "p3",
-   "what": "Paste an abstract or upload a PDF, see ranked tags, mark right or wrong. Reached privately over Tailscale from the owner's devices.",
+   "what": "Paste an abstract or upload a PDF, see ranked tags, mark right or wrong. It serves preview v2 (since 2026-11-17), reached privately over Tailscale from the owner's devices.",
    "must_keep_running": false,
    "must_continue": false,
    "expected": "optional",
@@ -1522,7 +1629,7 @@
     ],
     "serving": true,
     "port": 8765,
-    "port_checked_at": "2026-12-22T21:25:00Z",
+    "port_checked_at": "2026-12-22T21:35:00Z",
     "metrics_at": "2026-11-15T00:24:02Z",
     "model_card_at": "2026-11-15T05:35:12Z",
     "page_code": true
@@ -1594,7 +1701,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 1462,
+      "v": 2062,
       "unit": "s"
      }
     ],
@@ -1612,7 +1719,7 @@
      "unit": "final silver items",
      "note": "silver S1 is complete: the curve has its last point for monitor_v3; silver S1: 264 of 264 batches final, 264 coded",
      "at": "2026-12-22T21:00:38Z",
-     "age_s": 1462,
+     "age_s": 2062,
      "started_at": "2026-11-16T11:31:34Z",
      "seq": 938,
      "every_s": 3900,
@@ -1658,7 +1765,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 2094383,
+      "v": 2094983,
       "unit": "s"
      }
     ],
@@ -1676,7 +1783,7 @@
      "unit": "",
      "note": "",
      "at": "2026-11-28T15:38:37Z",
-     "age_s": 2094383,
+     "age_s": 2094983,
      "started_at": "2026-11-28T15:28:47Z",
      "seq": 9,
      "every_s": 60,
@@ -1752,7 +1859,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2333532,
+      "v": 2334132,
       "unit": "s"
      }
     ],
@@ -1770,7 +1877,7 @@
      "unit": "targets",
      "note": "",
      "at": "2026-11-25T21:12:48Z",
-     "age_s": 2333532,
+     "age_s": 2334132,
      "started_at": "2026-11-25T21:12:36Z",
      "seq": 2020,
      "every_s": 60,
@@ -1838,7 +1945,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 2502204,
+      "v": 2502804,
       "unit": "s"
      }
     ],
@@ -1856,7 +1963,7 @@
      "unit": "papers",
      "note": "",
      "at": "2026-11-23T22:21:36Z",
-     "age_s": 2502204,
+     "age_s": 2502804,
      "started_at": "2026-11-23T08:28:11Z",
      "seq": 5662,
      "every_s": 60,
@@ -1904,7 +2011,7 @@
     "facts": [
      {
       "k": "seconds since the last heartbeat",
-      "v": 2826061,
+      "v": 2826661,
       "unit": "s"
      }
     ],
@@ -1922,7 +2029,7 @@
      "unit": "",
      "note": "init_from of configs/ulmfit/o7_ulmfit.json",
      "at": "2026-11-20T04:23:59Z",
-     "age_s": 2826061,
+     "age_s": 2826661,
      "started_at": "2026-11-20T04:23:59Z",
      "seq": null,
      "every_s": 60,
@@ -2000,7 +2107,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 3069710,
+      "v": 3070310,
       "unit": "s"
      }
     ],
@@ -2018,7 +2125,7 @@
      "unit": "parts",
      "note": "bake-off and contest training refuse them (leakage gate check); learning-curve monitor v2 trains without them (2,868 of 2,884 silver items); next pretraining pool drops 1,556; held-out sets unchanged",
      "at": "2026-11-17T08:43:10Z",
-     "age_s": 3069710,
+     "age_s": 3070310,
      "started_at": "2026-11-16T11:19:24Z",
      "seq": 145,
      "every_s": null,
@@ -2088,7 +2195,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 3069856,
+      "v": 3070456,
       "unit": "s"
      }
     ],
@@ -2106,7 +2213,7 @@
      "unit": "checks",
      "note": "own code; near-duplicate pairs in scope 0, same-work titles 0, exact copies 0; tokens identical to pool v2 texts; counts only",
      "at": "2026-11-17T08:40:44Z",
-     "age_s": 3069856,
+     "age_s": 3070456,
      "started_at": "2026-11-17T02:55:00Z",
      "seq": null,
      "every_s": 1800,
@@ -2184,7 +2291,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 3125901,
+      "v": 3126501,
       "unit": "s"
      }
     ],
@@ -2202,7 +2309,7 @@
      "unit": "checks",
      "note": "attempt 3 (own code); 5 of 5 checks; counts only",
      "at": "2026-11-16T17:06:39Z",
-     "age_s": 3125901,
+     "age_s": 3126501,
      "started_at": "2026-11-16T11:33:07Z",
      "seq": null,
      "every_s": 1800,
@@ -2246,7 +2353,7 @@
    "queue": null,
    "eta": {
     "seconds": 1061,
-    "at": "2026-12-22T21:42:41Z",
+    "at": "2026-12-22T21:52:41Z",
     "basis": "its pace between its last two heartbeats"
    },
    "line": "weak_v1 finished: coverage, quality against silver S1 (95 of 264 batches final), R3/R4 recommendation",
@@ -2284,7 +2391,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 3127636,
+      "v": 3128236,
       "unit": "s"
      }
     ],
@@ -2302,7 +2409,7 @@
      "unit": "TRAIN rows whose weak labels may train",
      "note": "71 of 78 leaves reached; random part, train-use rows (n 1,033): precision 0.454 (0.370-0.521), recall 0.551 (0.494-0.596), silver rank-1 group among weak groups 0.822; 39,205 train-use rows incl. TRAIN_EXT",
      "at": "2026-11-16T16:37:44Z",
-     "age_s": 3127636,
+     "age_s": 3128236,
      "started_at": "2026-11-16T16:19:02Z",
      "seq": 9,
      "every_s": null,
@@ -2310,7 +2417,7 @@
      "rate_per_min": 1450.34,
      "eta": {
       "seconds": 1061,
-      "at": "2026-12-22T21:42:41Z",
+      "at": "2026-12-22T21:52:41Z",
       "basis": "its pace between its last two heartbeats"
      }
     }
@@ -2384,7 +2491,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 3212271,
+      "v": 3212871,
       "unit": "s"
      }
     ],
@@ -2402,7 +2509,7 @@
      "unit": "rows",
      "note": "245,499 rows; 162,098 abstracts and 160,514 titles encoded, the rest reused from corpus_v0",
      "at": "2026-11-15T17:07:09Z",
-     "age_s": 3212271,
+     "age_s": 3212871,
      "started_at": "2026-11-15T10:53:06Z",
      "seq": 377,
      "every_s": 60,
@@ -2472,7 +2579,7 @@
      },
      {
       "k": "seconds since the last heartbeat",
-      "v": 3231444,
+      "v": 3232044,
       "unit": "s"
      }
     ],
@@ -2490,7 +2597,7 @@
      "unit": "steps",
      "note": "corpus_v1 and split_v1_ext written",
      "at": "2026-11-15T11:47:36Z",
-     "age_s": 3231444,
+     "age_s": 3232044,
      "started_at": null,
      "seq": null,
      "every_s": null,
@@ -2518,7 +2625,7 @@
    "running": true,
    "watcher_running": true,
    "uptime_s": null,
-   "last_activity": "2026-12-22T21:24:00Z",
+   "last_activity": "2026-12-22T21:34:01Z",
    "rate": null,
    "rates": [],
    "progress": null,
@@ -2528,11 +2635,11 @@
    "details": [
     {
      "k": "last push of the page (main)",
-     "v": "2026-12-22T21:15:12Z (ok)"
+     "v": "2026-12-22T21:25:11Z (ok)"
     },
     {
      "k": "last push of the live data",
-     "v": "2026-12-22T21:24:03Z (ok)"
+     "v": "2026-12-22T21:34:03Z (ok)"
     },
     {
      "k": "last scan",
@@ -2540,20 +2647,20 @@
     },
     {
      "k": "cycles",
-     "v": "49,390"
+     "v": "49,400"
     }
    ],
    "notes": [],
    "spark": null,
    "estimate": null,
    "now": {
-    "at": "2026-12-22T21:24:00Z",
-    "step": "Cycle 49,390; live data pushed 57 s ago (ok); the page (main) pushed 9 min 48 s ago",
+    "at": "2026-12-22T21:34:01Z",
+    "step": "Cycle 49,400; live data pushed 57 s ago (ok); the page (main) pushed 9 min 49 s ago",
     "bars": [],
     "facts": [
      {
       "k": "cycles",
-      "v": 49390
+      "v": 49400
      },
      {
       "k": "seconds between cycles",
@@ -2562,7 +2669,7 @@
      },
      {
       "k": "live pushes so far",
-      "v": 47034
+      "v": 47044
      },
      {
       "k": "live pushes failed in a row",
@@ -2580,21 +2687,21 @@
     ],
     "live": {
      "branch": "live",
-     "at": "2026-12-22T21:24:03Z",
+     "at": "2026-12-22T21:34:03Z",
      "ok": true,
      "failures": 0,
-     "pushes": 47034,
+     "pushes": 47044,
      "secs": 2,
      "scan": "ok"
     },
     "main": {
-     "at": "2026-12-22T21:15:12Z",
+     "at": "2026-12-22T21:25:11Z",
      "ok": true,
      "failures": 0,
      "every_s": 600,
-     "next_at": "2026-12-22T21:25:12Z"
+     "next_at": "2026-12-22T21:35:11Z"
     },
-    "notes_read_at": "2026-12-22T21:23:01Z",
+    "notes_read_at": "2026-12-22T21:33:01Z",
     "watchers": [
      {
       "name": "keep_updater.sh",
@@ -2611,11 +2718,11 @@
    "id": "coding_test",
    "label": "TEST coding",
    "phase": "p2",
-   "what": "3 coders and an adjudicator per batch of 24-25 papers (4 units a batch), then one-coder stages; sealed: only counts are shown.",
+   "what": "3 coders and an adjudicator per batch of 24-25 papers (4 units a batch) for TEST and its 5% retest; then one coder per batch of 37-38 papers (test_only), and 10% of those batches coded again in a later window (test_only_double); sealed: only counts are shown.",
    "must_keep_running": false,
-   "must_continue": false,
-   "expected": "paused",
-   "kept_alive_by": "",
+   "must_continue": true,
+   "expected": "optional",
+   "kept_alive_by": "a Claude coding workflow, relaunched at the check-in after each five-hour usage reset (a workflow waits through at most two resets); between windows it shows idle",
    "check": "python3 classifier/annotation/runs/coding_plan.py test_coding",
    "stop": "",
    "state": "running",
@@ -2623,58 +2730,71 @@
    "running": null,
    "watcher_running": null,
    "uptime_s": null,
-   "last_activity": "2026-12-22T21:24:57Z",
+   "last_activity": "2026-12-22T21:28:18Z",
    "rate": {
     "unit": "units an hour",
     "last10": null,
-    "last60": 5.0
+    "last60": 8.0
    },
    "rates": [
     {
      "label": "units (last 60 min)",
-     "value": 5
+     "value": 8
     },
     {
      "label": "units (last 24 h)",
-     "value": 76
+     "value": 79
+    },
+    {
+     "label": "units (last 48 h)",
+     "value": 130
     }
    ],
    "progress": {
-    "done": 773,
+    "done": 776,
     "total": 861,
     "unit": "coding units",
-    "pct": 89.78
+    "pct": 90.13
    },
    "queue": null,
    "eta": {
-    "seconds": 100042,
-    "at": "2026-12-24T01:12:22Z",
-    "basis": "units finished in the last 24 hours (usage windows decide)"
+    "seconds": 110961,
+    "at": "2026-12-24T04:24:22Z",
+    "basis": "the earliest day of the live estimate (2026-12-23 to 2026-12-24); usage windows decide"
    },
-   "line": "stage test_only: 273 of 328 units (328 batches, 1 coder(s))",
+   "line": "stage test_only: 276 of 328 units (328 batches, 1 coder(s))",
    "details": [],
-   "notes": [
-    "2 unit(s) partly written (cut off; re-run fresh next time)."
-   ],
+   "notes": [],
    "spark": "te",
    "estimate": {
     "id": "test",
     "what": "TEST coding finished",
-    "from": "2026-11-26",
-    "to": "2026-12-10",
-    "assumes": "About 14 more usage windows after S1 (102 of 861 TEST units were done on 11-13)."
+    "from": "2026-12-23",
+    "to": "2026-12-24",
+    "from_at": "2026-12-24T04:24:22Z",
+    "to_at": "2026-12-24T14:58:04Z",
+    "live": true,
+    "done": false,
+    "at": "2026-12-22T21:35:00Z",
+    "units_left": 85,
+    "units_total": 861,
+    "per_day": {
+     "last_24h": 79.0,
+     "last_48h": 65.0
+    },
+    "assumes": "Live from the coding run: 85 of 861 units left at 14:35 MST on 2026-12-22: 52 in test_only, then 33 in test_only_double. Pace: 79 units in the last 24 hours and 65 a day over the last 48 hours (the earlier date uses the faster pace, the later the slower). The 33 in test_only_double may start only 5 hours after the last test_only unit, then at the next scheduled relaunch (up to 5 hours more). The pace is set by the five-hour usage windows; more coders in parallel add nothing."
    },
    "now": {
-    "at": "2026-12-22T21:24:57Z",
-    "step": "stage test_only: 273 of 328 units final; 3 unit(s) in flight: b402 c1 (13 min 38 s), b403 c1 (11 min 59 s), b404 c1 (7 min 2 s)",
+    "at": "2026-12-22T21:28:18Z",
+    "step": "stage test_only: 276 of 328 units final; 3 unit(s) in flight: b405 c1 (8 min 46 s), b406 c1 (8 min 26 s), b407 c1 (6 min 59 s)",
     "bars": [
      {
       "id": "units",
       "label": "coding units final",
-      "done": 773,
+      "done": 776,
       "total": 861,
       "unit": "units",
-      "pct": 89.78
+      "pct": 90.13
      },
      {
       "id": "stage_test",
@@ -2695,10 +2815,10 @@
      {
       "id": "stage_test_only",
       "label": "stage test_only",
-      "done": 273,
+      "done": 276,
       "total": 328,
       "unit": "units",
-      "pct": 83.23
+      "pct": 84.15
      },
      {
       "id": "stage_test_only_double",
@@ -2716,44 +2836,65 @@
      },
      {
       "k": "units finished (last 60 min)",
-      "v": 5
+      "v": 8
      },
      {
       "k": "units finished (last 24 h)",
-      "v": 76
+      "v": 79
      }
     ],
     "in_flight": [
      {
-      "unit": "b402:c1",
-      "batch": "b402",
+      "unit": "b405:c1",
+      "batch": "b405",
       "coder": "c1",
       "stage": "test_only",
-      "started_at": "2026-12-22T21:11:21Z",
-      "running_s": 818,
-      "quiet_s": 800
+      "started_at": "2026-12-22T21:26:13Z",
+      "running_s": 526,
+      "quiet_s": 511
      },
+     {
+      "unit": "b406:c1",
+      "batch": "b406",
+      "coder": "c1",
+      "stage": "test_only",
+      "started_at": "2026-12-22T21:26:33Z",
+      "running_s": 506,
+      "quiet_s": 488
+     },
+     {
+      "unit": "b407:c1",
+      "batch": "b407",
+      "coder": "c1",
+      "stage": "test_only",
+      "started_at": "2026-12-22T21:28:00Z",
+      "running_s": 419,
+      "quiet_s": 401
+     }
+    ],
+    "finished_last_hour": 8,
+    "recent_units": [
      {
       "unit": "b403:c1",
       "batch": "b403",
       "coder": "c1",
-      "stage": "test_only",
-      "started_at": "2026-12-22T21:13:00Z",
-      "running_s": 719,
-      "quiet_s": 2
+      "at": "2026-12-22T21:27:47Z",
+      "items": 40
+     },
+     {
+      "unit": "b402:c1",
+      "batch": "b402",
+      "coder": "c1",
+      "at": "2026-12-22T21:26:22Z",
+      "items": 40
      },
      {
       "unit": "b404:c1",
       "batch": "b404",
       "coder": "c1",
-      "stage": "test_only",
-      "started_at": "2026-12-22T21:17:57Z",
-      "running_s": 422,
-      "quiet_s": 48
-     }
-    ],
-    "finished_last_hour": 5,
-    "recent_units": [
+      "at": "2026-12-22T21:26:01Z",
+      "items": 40
+     },
      {
       "unit": "b401:c1",
       "batch": "b401",
@@ -2802,30 +2943,9 @@
       "coder": "c1",
       "at": "2026-12-22T16:59:27Z",
       "items": 40
-     },
-     {
-      "unit": "b392:c1",
-      "batch": "b392",
-      "coder": "c1",
-      "at": "2026-12-22T16:54:02Z",
-      "items": 40
-     },
-     {
-      "unit": "b393:c1",
-      "batch": "b393",
-      "coder": "c1",
-      "at": "2026-12-22T16:53:13Z",
-      "items": 40
-     },
-     {
-      "unit": "b391:c1",
-      "batch": "b391",
-      "coder": "c1",
-      "at": "2026-12-22T16:52:21Z",
-      "items": 40
      }
     ],
-    "plan_at": "2026-12-22T21:25:00Z"
+    "plan_at": "2026-12-22T21:35:00Z"
    },
    "run": "test_coding",
    "stages": [
@@ -2852,9 +2972,9 @@
      "batches": 328,
      "n_coders": 1,
      "adjudicated": false,
-     "done": 273,
+     "done": 276,
      "total": 328,
-     "pct": 83.23
+     "pct": 84.15
     },
     {
      "stage": "test_only_double",
@@ -3006,6 +3126,10 @@
     },
     {
      "label": "units (last 24 h)",
+     "value": 0
+    },
+    {
+     "label": "units (last 48 h)",
      "value": 0
     }
    ],
@@ -3427,16 +3551,16 @@
   {
    "severity": "critical",
    "job": "harvest",
-   "text": "No harvest request in 43 minutes.",
+   "text": "No harvest request in 53 minutes.",
    "since": "2026-12-22T20:41:25Z"
   }
  ],
  "events": [
   {
-   "t": "2026-12-22T21:17:41Z",
+   "t": "2026-12-22T21:27:47Z",
    "job": "coding_test",
    "kind": "progress",
-   "text": "TEST coding: 48 unit(s) finished on 2026-12-22"
+   "text": "TEST coding: 51 unit(s) finished on 2026-12-22"
   },
   {
    "t": "2026-12-22T20:27:38Z",
@@ -3794,11 +3918,11 @@
   }
  ],
  "machine": {
-  "disk_free_gb": 53.6,
-  "memory_pct": 78.8,
+  "disk_free_gb": 53.5,
+  "memory_pct": 76.3,
   "memory_source": "the harvest's own reading",
-  "swap_used_gb": 2.71,
-  "load_1m": 4.58
+  "swap_used_gb": 3.15,
+  "load_1m": 4.91
  },
  "links": [
   {
@@ -3881,8 +4005,8 @@
  "collector": {
   "version": "2",
   "mode": "full",
-  "seconds": 4.42,
-  "max_rss_mb": 63.3,
+  "seconds": 7.22,
+  "max_rss_mb": 58.1,
   "errors": [],
   "history_points": 3600,
   "note": "read-only; a cycle every minute when the updater runs (data on the live branch every minute, the page on GitHub Pages every 10 minutes)"
@@ -3893,7 +4017,7 @@
   "main_every_s": 600,
   "poll_s": 75,
   "notes_every_s": 300,
-  "seq": 49391
+  "seq": 49401
  },
  "team": {
   "agents_in_flight": 4,
@@ -3917,7 +4041,7 @@
   "items": [],
   "count": 0,
   "withheld": 0,
-  "read_at": "2026-12-22T21:23:00Z",
+  "read_at": "2026-12-22T21:33:00Z",
   "read_ok": true,
   "every_s": 300
  },
@@ -3927,8 +4051,8 @@
   "how": "To run a command by hand: open Terminal on the Mac, paste the command, press Return.",
   "supervisor": {
    "state": "running",
-   "at": "2026-12-22T21:24:32Z",
-   "age_s": 28,
+   "at": "2026-12-22T21:32:56Z",
+   "age_s": 124,
    "every_s": 120,
    "restart_within_s": 240,
    "auto_restart": true,
@@ -3952,7 +4076,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-20T22:38:06Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": "2026-12-21T22:40:30Z",
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -3960,7 +4084,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 4,
-    "last_seen_running_at": "2026-12-22T21:25:00Z",
+    "last_seen_running_at": "2026-12-22T21:35:00Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -3998,7 +4122,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-22T20:27:38Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4006,7 +4130,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 1,
-    "last_seen_running_at": "2026-12-22T21:24:32Z",
+    "last_seen_running_at": "2026-12-22T21:32:56Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4044,7 +4168,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-20T22:38:07Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": "2026-12-20T22:38:08Z",
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4052,7 +4176,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 1,
-    "last_seen_running_at": "2026-12-22T21:25:00Z",
+    "last_seen_running_at": "2026-12-22T21:35:00Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4090,7 +4214,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-20T22:38:07Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": "2026-12-20T22:38:09Z",
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4098,7 +4222,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 2,
-    "last_seen_running_at": "2026-12-22T21:25:00Z",
+    "last_seen_running_at": "2026-12-22T21:35:00Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4136,7 +4260,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": null,
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": null,
@@ -4182,7 +4306,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-20T22:38:09Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4190,7 +4314,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 2,
-    "last_seen_running_at": "2026-12-22T21:25:00Z",
+    "last_seen_running_at": "2026-12-22T21:35:00Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4228,7 +4352,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-20T04:24:41Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4274,7 +4398,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-20T22:38:10Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4282,7 +4406,7 @@
     "failed_starts": 0,
     "watcher_running": true,
     "pids": 1,
-    "last_seen_running_at": "2026-12-22T21:25:00Z",
+    "last_seen_running_at": "2026-12-22T21:35:00Z",
     "suggest": null,
     "note": null,
     "commands": [
@@ -4320,7 +4444,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-18T21:20:58Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4366,7 +4490,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-12-01T16:16:01Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4412,7 +4536,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-21T16:42:56Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4458,7 +4582,7 @@
     "stopped_on_purpose": true,
     "last_restart_at": "2026-11-25T00:43:19Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "owner",
@@ -4504,7 +4628,7 @@
     "stopped_on_purpose": null,
     "last_restart_at": "2026-12-20T22:38:13Z",
     "restarts_24h": null,
-    "last_check_at": "2026-12-22T21:24:32Z",
+    "last_check_at": "2026-12-22T21:32:56Z",
     "pid_since": null,
     "next_try_at": null,
     "last_start_by": "supervisor",
@@ -4604,456 +4728,6 @@
   }
  },
  "recent": [
-  {
-   "t": "2026-12-22T20:55:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 54.0,
-   "mem": 76.2,
-   "swap": 2.74,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-22T20:56:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 54.0,
-   "mem": 75.8,
-   "swap": 2.74,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-22T20:58:00Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 54.0,
-   "mem": 76.6,
-   "swap": 2.74,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-22T20:58:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 54.0,
-   "mem": 75.5,
-   "swap": 2.74,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-22T20:59:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.9,
-   "mem": 76.5,
-   "swap": 2.74,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-22T21:00:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 0,
-   "te_h": 0,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.9,
-   "mem": 77.7,
-   "swap": 2.74,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 0
-  },
-  {
-   "t": "2026-12-22T21:01:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 3,
-   "te_h": 1,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.9,
-   "mem": 76.8,
-   "swap": 2.73,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 5
-  },
-  {
-   "t": "2026-12-22T21:03:00Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 3,
-   "te_h": 1,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.9,
-   "mem": 78.3,
-   "swap": 2.73,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 5
-  },
-  {
-   "t": "2026-12-22T21:03:59Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 768,
-   "te_fl": 3,
-   "te_h": 2,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.9,
-   "mem": 74.4,
-   "swap": 2.73,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 5
-  },
-  {
-   "t": "2026-12-22T21:05:00Z",
-   "h_rpm": 0.0,
-   "h_arpm": 0.0,
-   "h_err": 0,
-   "h_rec": 0,
-   "h_abs": 0,
-   "h_pass": 536,
-   "h_wk": 1,
-   "h_ws": 50,
-   "c_done": 355817,
-   "c_txt": 87003,
-   "c_ppm": 0.0,
-   "c_req": 289037,
-   "c_rpm": 0.0,
-   "c_match": 114811,
-   "s2_parts": 420,
-   "s2_match": 249098,
-   "s1": 317,
-   "s1_fl": 0,
-   "s1_h": 0,
-   "te": 770,
-   "te_fl": 3,
-   "te_h": 2,
-   "dv": 252,
-   "dv_fl": 0,
-   "dv_h": 0,
-   "b_model_curve": 7959,
-   "b_ejclane": 2673,
-   "b_cclane": 57713,
-   "b_quality_v1": 3,
-   "b_verify_pool_v2": 5,
-   "b_review_pretrain": 5,
-   "b_weak_v1": 27168,
-   "b_embed_v1": 322612,
-   "b_corpus_v1": 3,
-   "disk": 53.8,
-   "mem": 77.6,
-   "swap": 2.73,
-   "st": 196149,
-   "sl": 451298,
-   "run": 2,
-   "alerts": 1,
-   "team": 5
-  },
   {
    "t": "2026-12-22T21:05:59Z",
    "h_rpm": 0.0,
@@ -5948,6 +5622,456 @@
    "disk": 53.6,
    "mem": 78.8,
    "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:26:01Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 5,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.6,
+   "mem": 78.8,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:27:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 7,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.6,
+   "mem": 78.0,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:28:01Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.5,
+   "mem": 76.6,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:29:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.5,
+   "mem": 76.5,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:30:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.6,
+   "mem": 76.8,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:31:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.5,
+   "mem": 75.8,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:32:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.5,
+   "mem": 76.3,
+   "swap": 2.71,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:33:01Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.4,
+   "mem": 76.1,
+   "swap": 3.15,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:34:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 773,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.5,
+   "mem": 77.9,
+   "swap": 3.15,
+   "st": 196149,
+   "sl": 451298,
+   "run": 2,
+   "alerts": 1,
+   "team": 4
+  },
+  {
+   "t": "2026-12-22T21:35:00Z",
+   "h_rpm": 0.0,
+   "h_arpm": 0.0,
+   "h_err": 0,
+   "h_rec": 0,
+   "h_abs": 0,
+   "h_pass": 536,
+   "h_wk": 1,
+   "h_ws": 50,
+   "c_done": 355817,
+   "c_txt": 87003,
+   "c_ppm": 0.0,
+   "c_req": 289037,
+   "c_rpm": 0.0,
+   "c_match": 114811,
+   "s2_parts": 420,
+   "s2_match": 249098,
+   "s1": 317,
+   "s1_fl": 0,
+   "s1_h": 0,
+   "te": 776,
+   "te_fl": 3,
+   "te_h": 8,
+   "dv": 252,
+   "dv_fl": 0,
+   "dv_h": 0,
+   "b_model_curve": 7959,
+   "b_ejclane": 2673,
+   "b_cclane": 57713,
+   "b_quality_v1": 3,
+   "b_verify_pool_v2": 5,
+   "b_review_pretrain": 5,
+   "b_weak_v1": 27168,
+   "b_embed_v1": 322612,
+   "b_corpus_v1": 3,
+   "disk": 53.5,
+   "mem": 76.3,
+   "swap": 3.15,
    "st": 196149,
    "sl": 451298,
    "run": 2,

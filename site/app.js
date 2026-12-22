@@ -187,10 +187,17 @@
     if (m[3]) return new Date(+m[1], +m[2] - 1, +m[3], end ? 23 : 12).getTime();
     return end ? new Date(+m[1], +m[2], 0, 23).getTime() : new Date(+m[1], +m[2] - 1, 1, 12).getTime();
   }
-  function rangeText(e) {
+  function rangeText(e) {   // done true: finished; live true: recomputed every cycle from the job's own data; no dates: no honest date yet
     if (!isObj(e)) return "–";
-    var a = ymdText(e.from), b = ymdText(e.to);
-    return a === b ? a : a + " – " + b;
+    var a = str(e.from) ? ymdText(e.from) : "", b = str(e.to) ? ymdText(e.to) : "";
+    var r = a && b ? (a === b ? a : a + " – " + b) : a || b;
+    if (e.done === true) return r ? "finished " + r : "finished";
+    if (!r) return "no date yet";
+    return e.live === true ? r + " (live)" : r;
+  }
+  function liveDay(j) {   // a job whose estimate is live: the range's first day as rangeText shows it, the same in every time zone (the day of eta.at is not); "" otherwise
+    var e = isObj(j) && isObj(j.estimate) ? j.estimate : null;
+    return e && e.live === true && e.done !== true && str(e.from) ? ymdText(e.from) : "";
   }
 
   // ------------------------------------------------------------------ data access
@@ -791,7 +798,7 @@
     var bd = cl.filter(function (c) { return c.done || c.auto_met; }).length;
     out.push({ phase: "Beta " + (str(beta.version) || "v0.9"), word: cl.length && bd >= cl.length ? "Ready" : "Not yet", frac: cl.length ? bd / cl.length : null, crew: null,
       note: cl.length ? bd + " of " + cl.length + " checklist items" : "",
-      needs: isObj(beta.estimate) ? "Estimated " + rangeText(beta.estimate) + " (an estimate)." : "" });
+      needs: isObj(beta.estimate) ? "Estimate: " + rangeText(beta.estimate) + "." : "" });
     return out;
   }
   function renderReadiness() {
@@ -1366,7 +1373,7 @@
     if (isObj(j.rate) && (isNum(j.rate.last10) || isNum(j.rate.last60))) eta.appendChild(h("span", null, "pace ", h("b", null, (isNum(j.rate.last10) ? f1(j.rate.last10) + " (10 min)" : "") + (isNum(j.rate.last10) && isNum(j.rate.last60) ? ", " : "") + (isNum(j.rate.last60) ? f1(j.rate.last60) + " (60 min)" : "")), " " + str(j.rate.unit)));
     // a heartbeat's estimate is when its own count is full (for the pretraining: this epoch's batches), not the whole job: say which, with the time
     var hbAll = j.source === "heartbeat" && isObj(j.progress) && isNum(j.progress.total) && str(j.progress.unit) ? "all " + fInt(j.progress.total) + " " + str(j.progress.unit) + " done about " : "";
-    if (isObj(j.eta) && ms(j.eta.at)) eta.appendChild(h("span", { title: str(j.eta.basis) }, hbAll || "finishes ", h("b", null, hbAll ? fDayTime(ms(j.eta.at)) : fDay(ms(j.eta.at))), " ", estChip(), " ", h("span", { "class": "muted" }, str(j.eta.basis))));
+    if (isObj(j.eta) && ms(j.eta.at)) eta.appendChild(h("span", { title: str(j.eta.basis) }, hbAll || "finishes ", h("b", null, hbAll ? fDayTime(ms(j.eta.at)) : liveDay(j) || fDay(ms(j.eta.at))), " ", estChip(), " ", h("span", { "class": "muted" }, str(j.eta.basis))));
     if (isObj(j.eta_alt) && ms(j.eta_alt.at)) eta.appendChild(h("span", { title: str(j.eta_alt.basis) }, "or ", h("b", null, fDay(ms(j.eta_alt.at))), " ", h("span", { "class": "muted" }, "(" + str(j.eta_alt.basis) + ")")));
     if (isNum(j.uptime_s) && j.running) eta.appendChild(h("span", null, "up ", h("b", null, fDurShort(j.uptime_s))));
     if (eta.childNodes.length) card.appendChild(eta);
@@ -2008,7 +2015,7 @@
           var mm = h("div", { "class": "meter thin" }); var sp2 = h("span"); sp2.style.width = clamp(pr.pct, 0, 100) + "%"; mm.appendChild(sp2); mm.style.setProperty("--meter", crewVar(crewOf(s.job)));
           row.appendChild(mm);
           var sj = job(s.job), sstep = sj && sj.source === "heartbeat" ? clause(nowOf(sj).step) : "";   // a heartbeat's count belongs to its current step (an epoch, say)
-          row.appendChild(h("span", { "class": "step-detail" }, (sstep ? sstep + ": " : "") + fInt(pr.done) + " of " + fInt(pr.total) + " " + str(pr.unit) + " (" + fPct(pr.pct) + ")" + (lv && isObj(lv.eta) && ms(lv.eta.at) ? ", " + (sstep ? "all done about " + fDayTime(ms(lv.eta.at)) : "about " + fDay(ms(lv.eta.at))) + " (estimate)" : "")));
+          row.appendChild(h("span", { "class": "step-detail" }, (sstep ? sstep + ": " : "") + fInt(pr.done) + " of " + fInt(pr.total) + " " + str(pr.unit) + " (" + fPct(pr.pct) + ")" + (lv && isObj(lv.eta) && ms(lv.eta.at) ? ", " + (sstep ? "all done about " + fDayTime(ms(lv.eta.at)) : "about " + (liveDay(sj) || fDay(ms(lv.eta.at)))) + " (estimate)" : "")));
         } else if (s.status === "done" && ymdMs(str(s.date)) && s.detail) row.appendChild(h("span", { "class": "step-detail" }, str(s.detail)));   // a dated step that is done says what it left
         else if (s.status !== "done" && (s.needs || s.detail)) row.appendChild(h("span", { "class": "step-detail" }, s.status === "running" ? str(s.detail) : "Needs: " + (str(s.needs) || str(s.detail))));
         steps.appendChild(row);
@@ -2185,6 +2192,7 @@
     if (!anyChange && !newEv.length) box.appendChild(h("p", { "class": "placeholder" }, "Nothing changed since then."));
   }
   function estimateDone(id) {   // an estimate whose work is already finished is not "coming up"
+    if (arr(st().estimates).some(function (e) { return isObj(e) && e.id === id && e.done === true; })) return true;
     function fin(jid) { var j = job(jid); if (!j) return false; var p = isObj(j.progress) ? j.progress : null; return j.state === "finished" || (p && isNum(p.done) && isNum(p.total) && p.total > 0 && p.done >= p.total); }
     if (id === "s2") return fin("s2");
     if (id === "s1") return fin("coding_s1");
