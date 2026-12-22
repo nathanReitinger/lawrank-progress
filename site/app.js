@@ -463,9 +463,30 @@
     { id: "desktop", label: "Or double-click", cmd: null, what: "double-click Start LawRank on the Mac's Desktop (the same as lawrank start all)" }
   ];
   var KA_SENTENCE = "This page cannot start programs on the Mac; the supervisor restarts anything that stops within a few minutes, unless you stopped it on purpose.";
+  // a row whose job says "finished" is not down between the runs its keep-alive still starts (the CORE lane at the
+  // end of its list: each run asks nothing and exits): it reads finished, as in the fallback below. A row that is
+  // running, or whose starts keep failing, stays as it is.
+  var KA_AS_FINISHED = ["restarting", "waiting", "stopped"];
+  function kaFinishedRows(k) {
+    var changed = false;
+    var rows = arr(k.jobs).map(function (r) {
+      var j = isObj(r) && r.job ? job(r.job) : null;
+      if (!j || j.state !== "finished" || r.running === true || KA_AS_FINISHED.indexOf(r.state) < 0) return r;
+      var c = {};
+      Object.keys(r).forEach(function (x) { c[x] = r[x]; });
+      c.state = "finished";
+      changed = true;
+      return c;
+    });
+    if (!changed) return k;
+    var out = {};
+    Object.keys(k).forEach(function (x) { out[x] = k[x]; });
+    out.jobs = rows;
+    return out;
+  }
   function keepalive() {
     var k = st().keepalive;
-    if (isObj(k)) return { k: k, fallback: false };
+    if (isObj(k)) return { k: kaFinishedRows(k), fallback: false };
     // schema 1 (or no data): the same panel from the job list, with a warning
     var rows = KA_FALLBACK.map(function (r) {
       var j = job(r.job), running = null;
@@ -747,12 +768,12 @@
     var hv_left = g(job("harvest") || {}, "queue.left"), core = job("core"), coreP = core && isObj(core.progress) ? core.progress : null;
     var p1 = arr(s.phases).filter(function (p) { return isObj(p) && p.id === "p1"; })[0];
     var collectFrac = cov && isNum(cov.papers) && cov.papers ? cov.low / cov.papers : null;
-    var needs1 = [];
+    var needs1 = [], coreFin = !!core && core.state === "finished";   // finished (e.g. at the end of its pruned list): no lookups to go
     if (isNum(hv_left)) needs1.push(fInt(hv_left) + " papers in the harvest's gaps queue");
-    if (coreP && isNum(coreP.total)) needs1.push(fInt(coreP.total - coreP.done) + " CORE lookups");
+    if (coreP && isNum(coreP.total) && !coreFin) needs1.push(fInt(coreP.total - coreP.done) + " CORE lookups");
     out.push({ phase: "Collect", word: p1 && p1.status === "done" ? "Done" : "Collecting", frac: collectFrac, crew: CREW_BY.harvest,
       note: collectFrac !== null ? "at least " + fPct(100 * collectFrac) + " of papers have a text" : "",
-      needs: needs1.length ? "Still to go: " + needs1.join(" and ") + "." : "" });
+      needs: [needs1.length ? "Still to go: " + needs1.join(" and ") + "." : "", coreFin ? "The CORE lane has finished its list." : ""].filter(Boolean).join(" ") });
     var s1 = codingTotals("coding_s1"), f2v = s1 && isNum(s1.done) && s1.total ? s1.done / s1.total : null;
     var w2 = f2v === null ? "Unknown" : f2v >= 1 ? "Done" : f2v >= 0.75 ? "Nearly there" : f2v >= 0.5 ? "Over halfway" : f2v >= 0.1 ? "Under way" : "Starting";
     var dv = codingTotals("coding_dev");
@@ -933,15 +954,16 @@
       { id: "pace", label: "archive.org pace against today's", v: g(hn, "archive.pace.x"), unit: "×", fmt: "x" }
     ] });
     var w = isObj(cn.window) ? cn.window : {}, rq = isObj(cn.requests) ? cn.requests : {}, cp = core && isObj(core.progress) ? core.progress : {};
+    var cfin = !!core && core.state === "finished";   // finished (e.g. at the end of its pruned list): nothing left to look up, no window now
     groups.push({ id: "core", short: "CORE", crew: CREW_BY.core, title: "CORE lane", note: "twenty papers a window", tiles: [
       { id: "c_done", label: "Papers looked up", v: pick(cp.done, hv("c_done")), unit: "of " + fInt(cp.total), key: "c_done", good: "up" },
-      { id: "c_left", label: "Papers still to look up", v: isNum(cp.total) && isNum(cp.done) ? cp.total - cp.done : null, unit: "papers", good: "down" },
+      { id: "c_left", label: "Papers still to look up", v: cfin ? 0 : isNum(cp.total) && isNum(cp.done) ? cp.total - cp.done : null, unit: cfin ? "papers (finished its list)" : "papers", good: "down" },
       { id: "c_txt", label: "Looked up and got a text", v: pick(g(core || {}, "found.with_text"), hv("c_txt")), unit: "papers", key: "c_txt", good: "up" },
       { id: "c_match", label: "Matched papers", v: pick(hv("c_match"), factOf(core, /^matched/)), unit: "papers", key: "c_match", good: "up" },
       { id: "c_ppm", label: "Papers a minute (60 min)", v: pick(g(core || {}, "rate.last60"), hv("c_ppm")), unit: "/min", fmt: "1", key: "c_ppm", good: "up" },
       { id: "c_rpm", label: "Requests a minute (10 min)", v: pick(hv("c_rpm"), factOf(core, /^requests a minute/)), unit: "/min", fmt: "1", key: "c_rpm" },
       { id: "c_req", label: "Requests to CORE in all", v: pick(rq.total, hv("c_req")), unit: "requests", key: "c_req" },
-      { id: "c_win", label: "Window now", v: isNum(w.n) ? w.n : null, unit: "of " + fInt(w.of) },
+      { id: "c_win", label: "Window now", v: isNum(w.n) && !cfin ? w.n : null, unit: cfin ? "finished its list" : "of " + fInt(w.of) },
       { id: "c_err", label: "Answers 400 or above (60 min)", v: pick(rq.errors60, factOf(core, /400 or above/)), unit: "answers", good: "down" },
       { id: "c_429", label: "Rate-limit answers (60 min)", v: pick(rq.rate_limited60, factOf(core, /429/)), unit: "answers", good: "down" },
       { id: "c_5xx", label: "Server errors handed back (60 min)", v: factOf(core, /server errors/), unit: "errors", good: "down" },
@@ -1275,7 +1297,7 @@
       if (n.network_down === true) body.appendChild(h("p", { "class": "banner warn" }, icon("alert"), h("span", { "class": "b-body" }, "The harvest reports the network down.")));
     }
     if (j.id === "core") {
-      var w = isObj(n.window) ? n.window : null;
+      var w = isObj(n.window) && j.state !== "finished" ? n.window : null;   // a finished lane has no window now
       if (w) body.appendChild(kvList([["window now", fInt(w.n) + " of " + fInt(w.of)], ["papers in it", "#" + fInt(w.first) + " to #" + fInt(w.last) + " (" + fInt(w.size) + " a window)"]]));
       var rq = isObj(n.requests) ? n.requests : null;
       if (rq) body.appendChild(kvList([["requests in all", fInt(rq.total)], ["requests (10 / 60 min)", fInt(rq.last10) + " / " + fInt(rq.last60)], ["answers 400 or above (60 min)", fInt(rq.errors60)], ["rate-limit answers (60 min)", fInt(rq.rate_limited60)], ["seconds between requests", f2(rq.gap_s)], ["CORE's allowance left", isNum(rq.remaining) ? fInt(rq.remaining) + " of " + fInt(rq.limit) : null]]));
@@ -1909,19 +1931,23 @@
       card2.appendChild(h("p", { "class": "chart-sub" }, "Journals are not named here. Beside the passes, the gaps queue holds " + fInt(g(job("harvest") || {}, "queue.left")) + " papers."));
       box.appendChild(card2);
     }
-    // CORE windows
+    // CORE windows (finished, e.g. at the end of its pruned list: the cells past the done ones are papers left out of
+    // its list on purpose, not windows still to do)
     var w = g(nowOf(job("core")), "window");
     if (isObj(w) && isNum(w.of) && isNum(w.n)) {
       any = true;
-      var dn = Math.max(0, w.n - 1), cur = job("core").state === "running" ? 1 : 0;
-      var card3 = h("div", { "class": "card" }, h("div", { "class": "card-head" }, crewDot(CREW_BY.core), h("h3", { "class": "card-title" }, "CORE windows"), h("span", { "class": "card-note" }, fInt(dn) + " of " + fInt(w.of) + " done")));
-      card3.appendChild(cellsBlock("one cell per window of " + fInt(w.size) + " papers", fPct(100 * dn / w.of) + " done; window " + fInt(w.n) + (cur ? " now" : " next"), w.of,
-        function (i) { return i < dn ? "done" : i === dn ? (cur ? "fly" : "todo") : "todo"; },
+      var cfin = job("core").state === "finished", cdone = g(job("core"), "progress.done");
+      var dn = cfin && isNum(cdone) ? Math.min(w.of, Math.ceil(cdone / (w.size || 20))) : Math.max(0, w.n - 1), cur = job("core").state === "running" ? 1 : 0;
+      var card3 = h("div", { "class": "card" }, h("div", { "class": "card-head" }, crewDot(CREW_BY.core), h("h3", { "class": "card-title" }, "CORE windows"), h("span", { "class": "card-note" }, cfin ? "finished its list" : fInt(dn) + " of " + fInt(w.of) + " done")));
+      card3.appendChild(cellsBlock("one cell per window of " + fInt(w.size) + " papers", cfin ? fPct(100 * dn / w.of) + " looked up" + (dn < w.of ? "; the rest left out of its list on purpose" : "") : fPct(100 * dn / w.of) + " done; window " + fInt(w.n) + (cur ? " now" : " next"), w.of,
+        function (i) { return i < dn ? "done" : i === dn && !cfin ? (cur ? "fly" : "todo") : "todo"; },
         function (i) {
           var first = i * (w.size || 20) + 1;
+          if (cfin && i >= dn) return [tipT("window " + fInt(i + 1) + " of " + fInt(w.of)), tipRow("left out", "papers left out of its list on purpose (a text from another source, or held out)", "var(--c2)")];
           return [tipT("window " + fInt(i + 1) + " of " + fInt(w.of)), tipRow(i < dn ? "done" : i === dn ? (cur ? "being looked up" : "next") : "to do", "papers #" + fInt(first) + " to #" + fInt(first + (w.size || 20) - 1), "var(--c2)")];
         }, { done: "--c2", fly: "--ink", todo: "--inset-2" }, 200));
-      card3.appendChild(legendCells([{ label: "done", color: "var(--c2)" }, { label: "now", color: "var(--ink)", cls: "fly" }, { label: "to do", color: "var(--inset-2)", cls: "todo" }]));
+      card3.appendChild(legendCells(cfin ? [{ label: "done", color: "var(--c2)" }, { label: "left out of its list", color: "var(--inset-2)", cls: "todo" }] :
+        [{ label: "done", color: "var(--c2)" }, { label: "now", color: "var(--ink)", cls: "fly" }, { label: "to do", color: "var(--inset-2)", cls: "todo" }]));
       var core = job("core"), eta = core && isObj(core.eta) ? ms(core.eta.at) : null;
       if (eta) card3.appendChild(h("p", { "class": "chart-sub" }, estChip(), " the last window at this pace: about " + fDay(eta) + " (" + str(core.eta.basis) + ")"));
       box.appendChild(card3);
@@ -2105,7 +2131,7 @@
     arr(nowOf(job("harvest")).lanes).filter(isObj).forEach(function (l) { if (isObj(l.last) && ms(l.last.at)) items.push({ t: ms(l.last.at), c: CREW_BY.harvest, text: "Harvest " + str(l.id) + ": " + laneLast(l) }); });
     codingJobs().forEach(function (j) { arr(nowOf(j).in_flight).filter(isObj).forEach(function (u) { var st0 = ms(u.started_at); items.push({ t: st0, c: CREW_BY.coders, text: runName(j.id) + " " + str(u.batch) + " " + str(u.coder) + " started coding" }); }); });
     var cw = g(nowOf(job("core")), "window");
-    if (isObj(cw) && ms(nowOf(job("core")).at)) items.push({ t: ms(nowOf(job("core")).at), c: CREW_BY.core, text: "CORE window " + fInt(cw.n) + " of " + fInt(cw.of) + ": papers #" + fInt(cw.first) + " to #" + fInt(cw.last) });
+    if (isObj(cw) && ms(nowOf(job("core")).at) && job("core").state !== "finished") items.push({ t: ms(nowOf(job("core")).at), c: CREW_BY.core, text: "CORE window " + fInt(cw.n) + " of " + fInt(cw.of) + ": papers #" + fInt(cw.first) + " to #" + fInt(cw.last) });
     items = items.filter(function (x) { return isNum(x.t); }).sort(function (a, b) { return b.t - a.t; }).slice(0, 18);
     if (!items.length) { tr.appendChild(h("span", { "class": "tk" }, S.status ? "No events yet." : "Waiting for the first status…")); tr.classList.remove("run"); return; }
     function build(hidden) {
@@ -2443,8 +2469,9 @@
     if (isObj(ps) && isNum(ps.done)) { bits.push("passes " + fInt(ps.done) + "/" + fInt(ps.planned)); keys.push("p=" + ps.done); }
     var w = g(nowOf(job("core")), "window");
     if (isObj(w) && isNum(w.n)) {
-      bits.push("CORE window " + fInt(w.n) + "/" + fInt(w.of));
-      keys.push("w=" + Math.floor(w.n / 100));   // a dot every 100 windows (2,000 papers), not every window
+      var cfin = job("core").state === "finished";
+      bits.push(cfin ? "CORE finished its list" : "CORE window " + fInt(w.n) + "/" + fInt(w.of));
+      keys.push(cfin ? "w=fin" : "w=" + Math.floor(w.n / 100));   // a dot every 100 windows (2,000 papers), not every window
       var ct = ms(nowOf(job("core")).at);
       if (ct && ct > (t || 0)) t = ct;
     }
